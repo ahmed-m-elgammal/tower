@@ -10,8 +10,8 @@
       "id": "repair",
       "label": "A repair",
       "label_ar": "تصليح",
-      "body": "{name} writes that the window in {room} no longer closes and the rain comes in. He is asking whether it can be seen to.",
-      "body_ar": "{name} بيقول إن شباك {room} مش بيقفل والشتا بيدخل منه، وبيسأل لو ينفع يتصلح.",
+      "body": "{name} writes that the window in {room} no longer closes and the rain comes in, and asks whether it can be seen to.",
+      "body_ar": "من {name}: شباك {room} مش بيقفل والشتا بيدخل منه. ينفع يتصلح؟",
       "cost": 90,
       "answer": {
         "mood": 6,
@@ -23,7 +23,8 @@
         "mood": -10,
         "reputation": -3,
         "condition": -6,
-        "text": "the window in {room} was never mended and the damp has reached the wall"
+        "text": "the window in {room} was never seen to, and the damp got into the wall",
+        "text_ar": "شباك {room} فضل زي ما هو، والرطوبة وصلت للحيطة."
       }
     }
   ]

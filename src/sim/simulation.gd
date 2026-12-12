@@ -398,7 +398,10 @@ func _schedule_post_consequence(tenant: Tenant, kind: Dictionary, today: int) ->
         "day": today + int(ignore.get("delay_days", 30)),
         "floor": tenant.floor_number, "tenant_id": tenant.id,
         "mood": int(ignore.get("mood", 0)), "reputation": int(ignore.get("reputation", 0)),
-        "condition": int(ignore.get("condition", 0)), "text": str(ignore.get("text", "")),
+        "condition": int(ignore.get("condition", 0)),
+        # The memory is read years later, so it is stored in the language the
+        # player is playing in rather than translated at the point of reading.
+        "text": registry.localized(ignore, "text"),
     })
 
 
@@ -442,8 +445,11 @@ func _intent_ignore_post(payload: Dictionary) -> bool:
     if letter == null:
         return false
     # Taking the letter out of the box without answering it changes nothing:
-    # the consequence was scheduled when the letter arrived. This intent exists
-    # for a player who clears the paper away, and it is deliberately a no-op.
+    # the consequence was scheduled when the letter arrived, and only answering
+    # cancels it. This intent exists so that clearing the paper away is a thing
+    # the UI can do without inventing a decision, and it is deliberately a
+    # no-op. Do not make it schedule anything: if it did, ignoring would become
+    # a tap, and the whole mechanic is that it is the tap he did not make.
     state.post.erase(letter)
     return true
 
