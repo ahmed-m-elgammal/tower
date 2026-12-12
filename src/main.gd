@@ -25,9 +25,12 @@ func _ready() -> void:
         UIDir.force_rtl = true
     # The capture harness goes straight to the building; a player meets the
     # front door first.
-    if _bench_requested(args):
+    var bench_wanted := _bench_requested(args)
+    if bench_wanted:
         _start_bench()
-    if not args.has("--shot") or args.has("--title"):
+    # A bench measures the building, not the front door: the title screen is
+    # skipped so the numbers describe the screen the player actually plays.
+    if (not args.has("--shot") and not bench_wanted) or args.has("--title"):
         title = TitleScreen.new()
         add_child(title)
         title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -35,6 +38,8 @@ func _ready() -> void:
         if args.has("--shot"):
             _capture(args)
         return
+    if bench_wanted:
+        Game.new_game(0)
     _open_tower()
     _capture(args)
 
@@ -93,7 +98,10 @@ func _bench_requested(args: PackedStringArray) -> bool:
         return true
     if not OS.has_feature("web"):
         return false
-    return str(JavaScriptBridge.eval("location.hash", true)).contains("bench")
+    var raw: Variant = JavaScriptBridge.eval("String(window.location.hash || '')", true)
+    var hash := "" if raw == null else str(raw)
+    print("BENCHHASH '%s'" % hash)
+    return hash.contains("bench")
 
 
 func _start_bench() -> void:
