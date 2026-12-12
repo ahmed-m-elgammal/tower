@@ -1,0 +1,232 @@
+class_name Simulation
+extends RefCounted
+## The only code allowed to mutate StateStore. Resolves intents, advances time,
+## and hands the actual effects to Effects and Roster. No nodes, no files, no UI.
+
+signal state_changed(reason: StringName)
+signal notice(text: String)
+
+var state: StateStore
+var registry: DataRegistry
+var rng: GameRng
+var factory: TenantFactory
+var events: EventEngine
+var ledger: Ledger
+var archive: Archive
+var roster: Roster
+var effects: Effects
+
+
+func _init(p_state: StateStore, p_registry: DataRegistry) -> void:
+    state = p_state
+    registry = p_registry
+    rng = GameRng.new(state.seed_value, state.rng_state)
+    factory = TenantFactory.new(registry, rng)
+    events = EventEngine.new(registry, rng)
+    ledger = Ledger.new(registry)
+    archive = Archive.new(registry)
+    roster = Roster.new(state, registry, rng, factory, archive)
+    effects = Effects.new(state, registry, rng, roster)
+    roster.notice.connect(func(text: String) -> void: notice.emit(text))
+    effects.notice.connect(func(text: String) -> void: notice.emit(text))
+
+
+## Fills the starting building: a shop at street level, flats above it, and the
+## first two problems already waiting. Idempotent.
+func populate() -> void:
+    if not state.tenants.is_empty():
+        return
+    var let_floors := int((registry.economy.get("building", {}) as Dictionary).get("start_let_floors", 6))
+    for floor in state.building.floors:
+        if floor.number > let_floors:
+            break
+        floor.room_id = "shop" if floor.number == 1 else "studio"
+        floor.rent = rent_for(floor.room_id)
+        floor.condition = 100
+        var tenant := factory.make_applicant(state, floor)
+        if tenant != null:
+            roster.move_in(tenant, floor)
+    var target := int((registry.economy.get("events", {}) as Dictionary).get("target_live", 2))
+    events.open_events(state, target)
+
+
+func rent_for(room_id: String) -> int:
+    var base := float(registry.room(room_id).get("base_rent", 0))
+    return int(round(base * registry.rent_index(state.calendar_year()) / 10.0)) * 10
+
+
+## The one write path. Returns false when the intent is refused.
+func resolve(intent: StringName, payload: Dictionary) -> bool:
+    var accepted := false
+    match intent:
+        &"build_room":
+            accepted = _intent_build_room(payload)
+        &"resolve_event":
+            accepted = _intent_resolve_event(payload)
+        &"collect_rent":
+            accepted = _intent_collect_rent(payload)
+        &"end_day":
+            accepted = _intent_end_day()
+        _:
+            accepted = false
+    if accepted:
+        state.rng_state = rng.get_state()
+        state_changed.emit(intent)
+    return accepted
+
+
+func _intent_build_room(payload: Dictionary) -> bool:
+    var floor := state.floor(int(payload.get("floor", 0)))
+    var room_id := str(payload.get("room_id", ""))
+    if floor == null:
+        return false
+    if floor.is_built():
+        notice.emit(registry.fmt("notices.occupied"))
+        return false
+    var room := registry.room(room_id)
+    if room.is_empty():
+        return false
+    var cost := int(room.get("cost", 0))
+    if state.money < cost:
+        notice.emit(registry.fmt("notices.no_money"))
+        return false
+    state.money -= cost
+    floor.room_id = room_id
+    floor.rent = rent_for(room_id)
+    floor.condition = 100
+    notice.emit(registry.fmt("notices.built", {"floor": floor.number, "room": str(room.get("label", ""))}))
+    if bool(room.get("let", false)):
+        var tenant := factory.make_applicant(state, floor)
+        if tenant != null:
+            roster.move_in(tenant, floor)
+    return true
+
+
+func _intent_resolve_event(payload: Dictionary) -> bool:
+    var event_id := str(payload.get("event_id", ""))
+    var index := -1
+    for i in range(state.active_events.size()):
+        if str(state.active_events[i].get("id", "")) == event_id:
+            index = i
+            break
+    if index < 0:
+        return false
+    var instance: Dictionary = state.active_events[index]
+    var result := events.resolve(state, instance, int(payload.get("choice_index", -1)))
+    if not bool(result.get("ok", false)):
+        return false
+    var cost := int(result.get("cost", 0))
+    if cost > 0 and state.money < cost:
+        notice.emit(registry.fmt("notices.no_money"))
+        return false
+    if cost > 0:
+        state.money -= cost
+    var choice: Dictionary = result["choice"]
+    var tenant := state.tenant(str(instance.get("tenant_id", "")))
+    var floor := state.floor(int(instance.get("floor", 0)))
+    for effect in choice.get("effects", []):
+        effects.apply(effect, tenant, floor)
+    state.active_events.remove_at(index)
+    notice.emit(str(result.get("outcome", "")))
+    return true
+
+
+func _intent_collect_rent(payload: Dictionary) -> bool:
+    var floor := state.floor(int(payload.get("floor", 0)))
+    if floor == null or not floor.is_let():
+        return false
+    var tenant := state.tenant(floor.tenant_id)
+    if tenant == null or tenant.rent_owed <= 0:
+        notice.emit(registry.fmt("notices.nothing_to_collect"))
+        return false
+    var amount := tenant.rent_owed
+    state.money += amount
+    tenant.rent_owed = 0
+    tenant.mood = clampi(tenant.mood - 8, 0, 100)
+    tenant.note(state.calendar_year(), registry.fmt("archive.arrears_collected"))
+    notice.emit(registry.fmt("notices.rent_collected", {"name": tenant.name, "amount": amount}))
+    return true
+
+
+func _intent_end_day() -> bool:
+    if state.game_over:
+        return false
+    var rolled := state.clock.advance_day()
+    ledger.run_day(state)
+    _wear_building()
+    if rolled:
+        _advance_year()
+    _maybe_open_events()
+    return true
+
+
+func _wear_building() -> void:
+    var decay := int((registry.economy.get("tenant", {}) as Dictionary).get("condition_decay_per_day", 1))
+    for floor in state.building.floors:
+        if floor.is_built():
+            floor.condition = clampi(floor.condition - decay, 0, 100)
+    state.building.set_system("lift_condition", state.building.lift_condition - 1)
+    state.building.set_system("roof_condition", state.building.roof_condition - 1)
+
+
+func _advance_year() -> void:
+    var cfg: Dictionary = registry.economy.get("tenant", {})
+    var year := state.calendar_year()
+    var ids: Array = []
+    for tenant in state.active_tenants():
+        ids.append(tenant.id)
+    for tenant_id in ids:
+        var tenant := state.tenant(str(tenant_id))
+        if tenant == null or not tenant.is_active():
+            continue
+        tenant.age += 1
+        var drift := rng.range_i(-3, 3) + int(cfg.get("mood_drift", 0))
+        if tenant.rent_owed > 0:
+            drift -= 1
+        tenant.mood = clampi(tenant.mood + drift, 0, 100)
+        var floor := state.floor(tenant.floor_number)
+        var leave_owed := int(cfg.get("leave_rent_owed_years", 2)) * maxi(1, floor.rent if floor != null else 0)
+        if tenant.age >= int(cfg.get("death_age", 82)):
+            roster.close(tenant, floor, "deceased")
+        elif tenant.mood < int(cfg.get("leave_mood", 18)) or tenant.rent_owed >= leave_owed:
+            roster.close(tenant, floor, "left")
+    _let_empty_floors()
+    _check_failure()
+    notice.emit(registry.fmt("notices.year_closed", {"year": year}))
+
+
+func _let_empty_floors() -> void:
+    for floor in state.building.floors:
+        if floor.is_let() or not floor.is_built():
+            continue
+        if not bool(registry.room(floor.room_id).get("let", false)):
+            continue
+        if rng.chance(0.6):
+            var tenant := factory.make_applicant(state, floor)
+            if tenant != null:
+                roster.move_in(tenant, floor)
+
+
+func _check_failure() -> void:
+    var cfg: Dictionary = registry.economy.get("failure", {})
+    if state.money <= int(cfg.get("debt_limit", -1500)):
+        state.years_in_debt += 1
+    else:
+        state.years_in_debt = 0
+    if state.years_in_debt >= int(cfg.get("years_in_debt", 2)) and not state.game_over:
+        state.game_over = true
+        state.game_over_reason = registry.fmt("notices.failure", {
+            "year": state.calendar_year(), "money": state.money,
+        })
+
+
+func _maybe_open_events() -> void:
+    var cfg: Dictionary = registry.economy.get("events", {})
+    var live := state.active_events.size()
+    var target := int(cfg.get("target_live", 2))
+    var max_live := int(cfg.get("max_live", 3))
+    if live >= target:
+        return
+    if not rng.chance(float(cfg.get("open_chance_per_day", 0.85))):
+        return
+    events.open_events(state, mini(target - live, max_live - live))
