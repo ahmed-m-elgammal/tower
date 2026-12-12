@@ -165,7 +165,6 @@ func _build() -> void:
     # The tint that marks a day closing or a year turning. Above everything, and
     # transparent until it plays, so nothing sits between the player and a tap.
     _fade = ColorRect.new()
-    _fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     _fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _fade.color = Color(1, 1, 1, 0)
     _fade.modulate.a = 0.0
@@ -200,6 +199,12 @@ func _play_transition(kind: String) -> void:
     var spec: Dictionary = Atmosphere.transitions().get(kind, {})
     if spec.is_empty():
         return
+    # Clipped to the building: the interface changing colour reads as a state
+    # change rather than as weather, so the HUD keeps its own colours.
+    if _rows_box != null:
+        var rect := _rows_box.get_global_rect()
+        _fade.position = rect.position
+        _fade.size = rect.size
     _fade.color = Color(str(spec.get("color", "#443643")))
     var peak := float(spec.get("peak", 0.3))
     var seconds := maxf(0.12, float(spec.get("seconds", 0.6)))
