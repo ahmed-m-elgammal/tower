@@ -1025,6 +1025,11 @@
       "x": 32,
       "y": 188
     },
+    "cast": {
+      "_note": "Who a household can be, by the gender its name carries. The figure is picked from the household's own id inside that pool, never from what they earn or what they are hiding: a silhouette must not become a way to remember who pays. Four men, four women.",
+      "male": ["01", "03", "05", "07"],
+      "female": ["02", "04", "06", "08"]
+    },
     "feet": {
       "04": { "x": 28.5, "frame_x": [28.5, 28.5, 28.5, 27.5] }
     },
@@ -1034,7 +1039,9 @@
       "04": "assets/art/door-figure-04.png",
       "02": "assets/art/door-figure-02.png",
       "05": "assets/art/door-figure-05.png",
-      "06": "assets/art/door-figure-06.png"
+      "06": "assets/art/door-figure-06.png",
+      "07": "assets/art/door-figure-07.png",
+      "08": "assets/art/door-figure-08.png"
     },
     "tints": [
       [

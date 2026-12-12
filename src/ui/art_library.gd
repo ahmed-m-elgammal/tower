@@ -112,11 +112,26 @@ static func door_figure_ids() -> Array:
 
 ## Which figure stands for a given person, until the archetype table is authored.
 ## Stable per tenant id, so the same household is the same figure every time.
-static func door_figure_for(tenant_id: String) -> String:
-    var ids := door_figure_ids()
-    if ids.is_empty():
-        return ""
-    return str(ids[absi(tenant_id.hash()) % ids.size()])
+## Which figure a household wears. The rule lives in DataRegistry so it can be
+## tested without a screen; this is only the door into it.
+static func door_figure_for(tenant_id: String, gender: String = "") -> String:
+    return Game.registry.door_figure_for(tenant_id, gender) if Game.registry != null else ""
+
+
+## The head and shoulders of a figure, for the small round badges that used to
+## draw the same generic person for everybody. Same art, no faces invented.
+static func door_figure_bust(figure_id: String) -> AtlasTexture:
+    var tex := door_figure_texture(figure_id)
+    if tex == null:
+        return null
+    var cfg: Dictionary = data().get("door_figures", {})
+    var frame_cfg: Dictionary = cfg.get("frame", {})
+    var fw := float(frame_cfg.get("w", 64))
+    var fh := float(frame_cfg.get("h", 192))
+    var atlas := AtlasTexture.new()
+    atlas.atlas = tex
+    atlas.region = Rect2(0, 0, fw, floor(fh * 0.54))
+    return atlas
 
 
 static func door_figure_frame(figure_id: String, frame: int) -> AtlasTexture:

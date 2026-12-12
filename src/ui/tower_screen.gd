@@ -382,11 +382,18 @@ func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
             if strip != null:
                 var door_floor := _applicant_floor()
                 var waiting: Array = []
+                var taken := {}
                 for person in state.pending.get(door_floor, []) if door_floor > 0 else []:
                     var shown: Dictionary = (person as Dictionary).duplicate()
                     shown["name"] = registry.name_text(str(shown.get("name", "")))
                     if not shown.has("figure"):
-                        shown["figure"] = ArtLibrary.door_figure_for(str(shown.get("id", "")))
+                        var gender := str(shown.get("gender", ""))
+                        var figure := ArtLibrary.door_figure_for(str(shown.get("id", "")), gender)
+                        # Two people at one door should not be the same person twice.
+                        if taken.has(figure):
+                            figure = registry.door_figure_next(figure, gender)
+                        shown["figure"] = figure
+                    taken[str(shown["figure"])] = true
                     waiting.append(shown)
                 strip.refresh(light, str(state.building.name), state.building.lift_floor,
                     state.tenants.size(), floor.condition, waiting, door_floor)

@@ -571,6 +571,43 @@ func test_decade_soak(registry: DataRegistry) -> void:
         "move-in notice uses the authored spelling but leaves the saved name untouched")
     _check(blank.localize_saved_name("From Kamal Hassanein.", arabic_tenant.name) == "From كمال Hassanein.",
         "filled prose from an older save uses the same name map")
+    # The cast. Four men and four women, each household wearing one of them for
+    # good, and the pick independent of what they earn or what they hide.
+    var cast: Dictionary = name_registry.art["door_figures"].get("cast", {})
+    var men: Array = cast.get("male", [])
+    var women: Array = cast.get("female", [])
+    var all_figures: Array = (name_registry.art["door_figures"]["files"] as Dictionary).keys()
+    all_figures.sort()
+    _check(men.size() == 4 and women.size() == 4 and all_figures.size() == 8,
+        "eight figures, four men and four women: %d / %d" % [men.size(), women.size()])
+    var covered: Array = men.duplicate()
+    covered.append_array(women)
+    covered.sort()
+    _check(covered == all_figures, "every figure belongs to a pool, and no figure is in both: %s" % str(covered))
+    var wrong_pool: Array = []
+    var variety := {}
+    for index in range(240):
+        var male_id := "t%d" % index
+        var female_id := "f%d" % index
+        if not men.has(name_registry.door_figure_for(male_id, "male")):
+            wrong_pool.append(male_id)
+        if not women.has(name_registry.door_figure_for(female_id, "female")):
+            wrong_pool.append(female_id)
+        variety[name_registry.door_figure_for(male_id, "male")] = true
+    _check(wrong_pool.is_empty(), "a household only ever wears a figure from its own pool: %s" % str(wrong_pool))
+    _check(variety.size() == men.size(), "the men's pool is actually used, not one face for everyone: %s" % str(variety.keys()))
+    _check(name_registry.door_figure_for("t7", "male") == name_registry.door_figure_for("t7", "male"),
+        "the same household wears the same figure every time they stand at the door")
+    var next_man: String = name_registry.door_figure_next(name_registry.door_figure_for("t7", "male"), "male")
+    _check(next_man != name_registry.door_figure_for("t7", "male") and men.has(next_man),
+        "a second man at the same door is given a different figure: %s" % next_man)
+    _check(name_registry.door_figure_for("old_save_entry", "").length() == 2,
+        "a household saved before the cast existed still gets a figure")
+    var payer := {"id": "t99", "gender": "male", "hidden": {"pays": true}, "offer_rent": 400}
+    var chancer := {"id": "t99", "gender": "male", "hidden": {"pays": false}, "offer_rent": 120}
+    _check(name_registry.door_figure_for(str(payer["id"]), str(payer["gender"])) == name_registry.door_figure_for(str(chancer["id"]), str(chancer["gender"])),
+        "the figure does not change with what they offer or what they are hiding")
+
     # Every given name against every family name, with a marker spelling on
     # every part, so a boundary that gets swallowed shows up as a name that is
     # not a name rather than as a spelling somebody has to notice years later.

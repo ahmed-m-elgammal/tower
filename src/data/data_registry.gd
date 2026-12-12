@@ -229,6 +229,49 @@ func localize_saved_name(text: String, full_name: String) -> String:
     return text.replace(full_name, name_text(full_name)) if not full_name.is_empty() else text
 
 
+## Which figure a household wears. The pool comes from art.json by the gender
+## the name carries; the pick comes from the household's own id. Nothing about
+## pay, rent or what the person is hiding goes into it, so a silhouette can
+## never become the way a player remembers who is worth letting in.
+func door_figure_for(tenant_id: String, gender: String = "") -> String:
+    var cfg: Dictionary = art.get("door_figures", {})
+    var files: Dictionary = cfg.get("files", {})
+    var ids: Array = files.keys()
+    ids.sort()
+    if ids.is_empty():
+        return ""
+    var cast: Dictionary = cfg.get("cast", {})
+    var pool: Array = []
+    for candidate in cast.get("female" if gender == "female" else "male", []):
+        if ids.has(str(candidate)):
+            pool.append(str(candidate))
+    if pool.is_empty():
+        pool = ids
+    return str(pool[absi(tenant_id.hash()) % pool.size()])
+
+
+## The next figure in the same pool, for the case where two people at the door
+## would otherwise be the same silhouette standing twice.
+func door_figure_next(figure_id: String, gender: String = "") -> String:
+    var pool := door_figure_pool(gender)
+    if pool.is_empty():
+        return figure_id
+    var at := pool.find(figure_id)
+    return str(pool[(at + 1) % pool.size()])
+
+
+func door_figure_pool(gender: String = "") -> Array:
+    var cfg: Dictionary = art.get("door_figures", {})
+    var files: Dictionary = cfg.get("files", {})
+    var ids: Array = files.keys()
+    ids.sort()
+    var pool: Array = []
+    for candidate in (cfg.get("cast", {}) as Dictionary).get("female" if gender == "female" else "male", []):
+        if ids.has(str(candidate)):
+            pool.append(str(candidate))
+    return pool if not pool.is_empty() else ids
+
+
 func _spelled(spellings: Dictionary, key: String, fallback: String) -> String:
     var value := str(spellings.get(key, ""))
     return value if value != "" else fallback

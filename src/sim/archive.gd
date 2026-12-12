@@ -20,6 +20,7 @@ func close_entry(state: StateStore, tenant: Tenant, reason: String) -> Dictionar
     var entry := {
         "id": tenant.id,
         "name": tenant.name,
+        "gender": tenant.gender,
         "job": tenant.job,
         "age": tenant.age,
         "floor": tenant.floor_number,
@@ -44,6 +45,7 @@ func open_entries(state: StateStore) -> Array:
         out.append({
             "id": tenant.id,
             "name": tenant.name,
+            "gender": tenant.gender,
             "job": tenant.job,
             "age": tenant.age,
             "floor": tenant.floor_number,
