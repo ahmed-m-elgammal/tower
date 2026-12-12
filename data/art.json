@@ -8,14 +8,19 @@
   "band_for_room": {
     "studio": [
       "studio-a",
+      "studio-b",
+      "studio-c",
       "studio-d",
       "studio-e"
     ],
     "shop": [
       "shop",
+      "shop-b",
       "shop-c"
     ],
     "workshop": [
+      "workshop",
+      "workshop-b",
       "workshop-c"
     ],
     "lift": [
@@ -23,7 +28,9 @@
       "lift-b"
     ],
     "empty": [
-      "empty"
+      "empty",
+      "empty-b",
+      "empty-c"
     ]
   },
   "band_files": {
@@ -38,7 +45,9 @@
     "studio-e": "assets/art/floor-band-studio-e.png",
     "shop-c": "assets/art/floor-band-shop-c.png",
     "workshop-c": "assets/art/floor-band-workshop-c.png",
-    "lift-b": "assets/art/floor-band-lift-b.png"
+    "lift-b": "assets/art/floor-band-lift-b.png",
+    "empty-b": "assets/art/floor-band-empty-b.png",
+    "empty-c": "assets/art/floor-band-empty-c.png"
   },
   "glazing": {
     "studio-a": [
@@ -77,31 +86,31 @@
       {
         "id": "A",
         "pixels": {
-          "x": 121,
-          "y": 58,
-          "w": 481,
-          "h": 146
+          "x": 132,
+          "y": 60,
+          "w": 463,
+          "h": 142
         },
         "fraction": {
-          "x": 0.0641,
-          "y": 0.1859,
-          "w": 0.2548,
-          "h": 0.4679
+          "x": 0.0699,
+          "y": 0.1923,
+          "w": 0.2452,
+          "h": 0.4551
         }
       },
       {
         "id": "B",
         "pixels": {
-          "x": 1643,
-          "y": 62,
-          "w": 141,
-          "h": 136
+          "x": 1642,
+          "y": 60,
+          "w": 136,
+          "h": 142
         },
         "fraction": {
-          "x": 0.8702,
-          "y": 0.1987,
-          "w": 0.0747,
-          "h": 0.4359
+          "x": 0.8697,
+          "y": 0.1923,
+          "w": 0.072,
+          "h": 0.4551
         }
       }
     ],
@@ -109,31 +118,31 @@
       {
         "id": "A",
         "pixels": {
-          "x": 121,
-          "y": 58,
-          "w": 481,
-          "h": 146
+          "x": 132,
+          "y": 60,
+          "w": 463,
+          "h": 142
         },
         "fraction": {
-          "x": 0.0641,
-          "y": 0.1859,
-          "w": 0.2548,
-          "h": 0.4679
+          "x": 0.0699,
+          "y": 0.1923,
+          "w": 0.2452,
+          "h": 0.4551
         }
       },
       {
         "id": "B",
         "pixels": {
-          "x": 1635,
-          "y": 62,
-          "w": 144,
-          "h": 136
+          "x": 1642,
+          "y": 60,
+          "w": 136,
+          "h": 142
         },
         "fraction": {
-          "x": 0.866,
-          "y": 0.1987,
-          "w": 0.0763,
-          "h": 0.4359
+          "x": 0.8697,
+          "y": 0.1923,
+          "w": 0.072,
+          "h": 0.4551
         }
       }
     ],
@@ -173,31 +182,31 @@
       {
         "id": "A",
         "pixels": {
-          "x": 122,
-          "y": 58,
-          "w": 488,
-          "h": 146
+          "x": 132,
+          "y": 60,
+          "w": 463,
+          "h": 142
         },
         "fraction": {
-          "x": 0.0646,
-          "y": 0.1859,
-          "w": 0.2585,
-          "h": 0.4679
+          "x": 0.0699,
+          "y": 0.1923,
+          "w": 0.2452,
+          "h": 0.4551
         }
       },
       {
         "id": "B",
         "pixels": {
-          "x": 1654,
-          "y": 62,
-          "w": 143,
-          "h": 136
+          "x": 1660,
+          "y": 60,
+          "w": 138,
+          "h": 142
         },
         "fraction": {
-          "x": 0.8761,
-          "y": 0.1987,
-          "w": 0.0757,
-          "h": 0.4359
+          "x": 0.8792,
+          "y": 0.1923,
+          "w": 0.0731,
+          "h": 0.4551
         }
       }
     ],
@@ -262,6 +271,70 @@
           "y": 0.1987,
           "w": 0.0747,
           "h": 0.4359
+        }
+      }
+    ],
+    "shop-b": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 122,
+          "y": 60,
+          "w": 476,
+          "h": 143
+        },
+        "fraction": {
+          "x": 0.0646,
+          "y": 0.1923,
+          "w": 0.2521,
+          "h": 0.4583
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1632,
+          "y": 62,
+          "w": 141,
+          "h": 141
+        },
+        "fraction": {
+          "x": 0.8644,
+          "y": 0.1987,
+          "w": 0.0747,
+          "h": 0.4519
+        }
+      }
+    ],
+    "workshop-b": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 132,
+          "y": 60,
+          "w": 514,
+          "h": 142
+        },
+        "fraction": {
+          "x": 0.0699,
+          "y": 0.1923,
+          "w": 0.2722,
+          "h": 0.4551
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1662,
+          "y": 60,
+          "w": 136,
+          "h": 142
+        },
+        "fraction": {
+          "x": 0.8803,
+          "y": 0.1923,
+          "w": 0.072,
+          "h": 0.4551
         }
       }
     ]
@@ -446,16 +519,6 @@
       }
     }
   },
-  "_held": {
-    "reason": "owner review: canvas-edge strip in last 13 rows, or no alpha in the glazing",
-    "ids": [
-      "floor-band-shop-b",
-      "floor-band-workshop-b",
-      "floor-band-workshop",
-      "floor-band-studio-b",
-      "floor-band-studio-c"
-    ]
-  },
   "portraits": {
     "files": {
       "young-female": "assets/art/portrait-young-woman.png",
@@ -507,5 +570,9 @@
       1024,
       1024
     ]
+  },
+  "_pending": {
+    "empty-b": "reserved id, file not delivered yet; that floor draws the coded interior until it lands",
+    "empty-c": "same"
   }
 }
