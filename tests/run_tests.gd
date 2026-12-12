@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless test runner. Proves the rules, not the code paths.
 ##   godot --headless --path . --script res://tests/run_tests.gd
 
-const EXPECTED_ASSERTIONS := 170
+const EXPECTED_ASSERTIONS := 174
 
 var failures: int = 0
 var passes: int = 0
@@ -26,6 +26,7 @@ func _initialize() -> void:
     test_event_cooldown()
     test_vacating_choice_leaves_other_events()
     test_reputation_empties_the_building()
+    test_lobby_is_the_buildings_own()
     _run_content_checks()
     UITests.new().run(_ui_report)
     print("---")
@@ -36,6 +37,27 @@ func _initialize() -> void:
         print("FAIL [suite] %d assertions ran, %d expected" % [passes + failures - 1, EXPECTED_ASSERTIONS])
     print("%d passed, %d failed" % [passes, failures])
     quit(1 if failures > 0 else 0)
+
+
+## The ground floor belongs to the building: it is there, it is never let, it
+## costs upkeep, and it is not one of the lettings the economy counts.
+func test_lobby_is_the_buildings_own() -> void:
+    current_test = "lobby"
+    var game := _new_game(7)
+    var state: StateStore = game["state"]
+    var sim: Simulation = game["sim"]
+    var lobby := state.building.floor(0)
+    _check(lobby != null and lobby.room_id == "lobby", "floor zero is the lobby")
+    _check(lobby != null and not lobby.is_let(), "the lobby is never let")
+    for _i in range(state.clock.days_per_year):
+        sim.resolve(&"end_day", {})
+    _check(state.building.floor(0) != null and not state.building.floor(0).is_let(),
+        "a year of letting passes the lobby by")
+    var lobby_upkeep := int((game["registry"] as DataRegistry).room("lobby").get("upkeep", 0))
+    var charged := 0
+    if not state.ledger.is_empty():
+        charged = int((state.ledger[state.ledger.size() - 1] as Dictionary).get("upkeep", 0))
+    _check(charged >= lobby_upkeep, "the lobby's upkeep is charged: %d of %d" % [charged, lobby_upkeep])
 
 
 func _run_content_checks() -> void:
