@@ -25,6 +25,7 @@ func move_in(tenant: Tenant, floor: Floor) -> void:
     tenant.moved_in_year = state.calendar_year()
     floor.tenant_id = tenant.id
     state.tenants[tenant.id] = tenant
+    state.building.call_lift(floor.number)
     notice.emit(registry.fmt("notices.moved_in", {"name": tenant.name, "floor": floor.number}))
 
 
@@ -34,6 +35,7 @@ func close(tenant: Tenant, floor: Floor, reason: String) -> void:
     archive.close_entry(state, tenant, reason)
     if floor != null:
         floor.tenant_id = ""
+        state.building.call_lift(floor.number)
     var kept: Array = []
     for instance in state.active_events:
         if str(instance.get("tenant_id", "")) != tenant.id:

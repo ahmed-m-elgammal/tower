@@ -231,6 +231,7 @@ func _intent_collect_rent(payload: Dictionary) -> bool:
 func _intent_end_day() -> bool:
     if state.game_over:
         return false
+    state.building.step_lift()
     var rolled := state.clock.advance_day()
     ledger.run_day(state)
     _wear_building()

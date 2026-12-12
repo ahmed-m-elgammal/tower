@@ -333,7 +333,7 @@ func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
         if floor.number == 0:
             var strip: LobbyStrip = rows.get(0, null)
             if strip != null:
-                strip.refresh(light, str(state.building.name), _lift_floor(state),
+                strip.refresh(light, str(state.building.name), state.building.lift_floor,
                     state.tenants.size(), floor.condition)
             continue
         var row: FloorRow = rows.get(floor.number, null)

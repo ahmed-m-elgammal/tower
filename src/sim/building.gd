@@ -6,6 +6,10 @@ var name: String = ""
 var floors: Array[Floor] = []
 var lift_condition: int = 100
 var roof_condition: int = 100
+## Where the car is, and where it was last called. The car travels one floor a
+## day, so the lobby can show it arriving rather than only reporting a number.
+var lift_floor: int = 0
+var lift_target: int = 0
 
 
 func floor(number: int) -> Floor:
@@ -39,6 +43,18 @@ func add_floor(number: int) -> Floor:
     return f
 
 
+## Somebody called the car to this floor: a move in, a move out, a repair.
+func call_lift(number: int) -> void:
+    lift_target = maxi(0, number)
+
+
+## One day of travel: the car moves a floor toward where it was called.
+func step_lift() -> void:
+    if lift_floor == lift_target:
+        return
+    lift_floor += 1 if lift_target > lift_floor else -1
+
+
 func system(name_key: String) -> int:
     match name_key:
         "lift_condition":
@@ -67,6 +83,8 @@ func to_dict() -> Dictionary:
         "floors": floor_data,
         "lift_condition": lift_condition,
         "roof_condition": roof_condition,
+        "lift_floor": lift_floor,
+        "lift_target": lift_target,
     }
 
 
@@ -75,6 +93,8 @@ static func from_dict(data: Dictionary) -> Building:
     b.name = str(data.get("name", ""))
     b.lift_condition = int(data.get("lift_condition", 100))
     b.roof_condition = int(data.get("roof_condition", 100))
+    b.lift_floor = int(data.get("lift_floor", 0))
+    b.lift_target = int(data.get("lift_target", 0))
     for entry in data.get("floors", []):
         b.floors.append(Floor.from_dict(entry))
     return b

@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless test runner. Proves the rules, not the code paths.
 ##   godot --headless --path . --script res://tests/run_tests.gd
 
-const EXPECTED_ASSERTIONS := 174
+const EXPECTED_ASSERTIONS := 176
 
 var failures: int = 0
 var passes: int = 0
@@ -58,6 +58,14 @@ func test_lobby_is_the_buildings_own() -> void:
     if not state.ledger.is_empty():
         charged = int((state.ledger[state.ledger.size() - 1] as Dictionary).get("upkeep", 0))
     _check(charged >= lobby_upkeep, "the lobby's upkeep is charged: %d of %d" % [charged, lobby_upkeep])
+    var building := state.building
+    building.lift_floor = 0
+    building.call_lift(6)
+    building.step_lift()
+    _check(building.lift_floor == 1, "the car moves one floor a day toward the call: %d" % building.lift_floor)
+    for _i in range(20):
+        building.step_lift()
+    _check(building.lift_floor == 6, "the car arrives where it was called: %d" % building.lift_floor)
 
 
 func _run_content_checks() -> void:

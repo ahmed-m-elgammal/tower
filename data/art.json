@@ -886,10 +886,12 @@
     ]
   },
   "_pending": {
-    "lobby": "reserved id for the painted ground floor; until it lands the lobby draws itself in code"
+    "lobby": "reserved id for the painted ground floor; until it lands the lobby draws itself in code",
+    "sway_cloth": "the cloth strip: 5 cells in one PNG at assets/art/overlay-sway-cloth.png; the four placements in atmosphere.json already name their cell, so the file landing is the whole wiring"
   },
   "overlay_files": {
-    "sway_frond": "assets/art/overlay-sway-frond.png"
+    "sway_frond": "assets/art/overlay-sway-frond.png",
+    "sway_cloth": "assets/art/overlay-sway-cloth.png"
   },
   "gates": {
     "lift": [

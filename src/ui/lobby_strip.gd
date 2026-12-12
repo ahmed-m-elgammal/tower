@@ -69,6 +69,15 @@ func _draw() -> void:
     # A lit floor indicator over the lift, so the shaft is doing something.
     var lamp := Rect2(door.position.x + door.size.x * 0.32, door.position.y - h * 0.13, door.size.x * 0.36, h * 0.09)
     draw_rect(lamp, Color(light.glow, 0.9), true)
+    # The car's floor, in the lamp: the shaft is doing something, and the number
+    # is the one thing in this room that changes without anyone saying so.
+    if lift_floor >= 0:
+        var font_lift := get_theme_default_font()
+        var label := str(lift_floor)
+        var label_size := font_lift.get_string_size(label, HORIZONTAL_ALIGNMENT_CENTER, -1, 15)
+        draw_string(font_lift, Vector2(lamp.position.x + (lamp.size.x - label_size.x) * 0.5,
+            lamp.position.y + lamp.size.y * 0.82), label, HORIZONTAL_ALIGNMENT_CENTER, -1, 15,
+            Color(light.wall_shade, 0.95))
     # The street door, right: daylight, a step, and the way in.
     var out := Rect2(w * 0.76, h * 0.16, w * 0.17, h * 0.70)
     draw_rect(out, Color(light.sky_bottom, 0.85), true)
