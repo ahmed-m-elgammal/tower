@@ -468,12 +468,14 @@ func test_decade_soak(registry: DataRegistry) -> void:
         "opened_day": post_sim._day_index(), "year": post_state.calendar_year()})
     post_sim._schedule_post_consequence(post_tenant, post_sim._post_kind("repair"), post_sim._day_index())
     var post_kind: Dictionary = post_sim._post_kind("repair")
+    var cheap: Dictionary = post_sim._post_answer(post_kind, "send_porter")
     var money_before := post_state.money
-    var answered: bool = post_sim.resolve(&"answer_post", {"floor": 2})
+    var answered: bool = post_sim.resolve(&"answer_post", {"floor": 2, "answer": "send_porter"})
     _check(answered and post_state.post.is_empty(), "a letter that is answered leaves the box")
     _check(post_state.post_due.is_empty(), "and the bill comes off the calendar with it")
-    _check(post_state.money == money_before - int(post_kind.get("cost", 0)),
-        "answering costs what the letter said it would: %d" % (money_before - post_state.money))
+    _check(post_state.money == money_before - int(cheap.get("cost", 0)),
+        "the answer costs what that answer said it would: %d" % (money_before - post_state.money))
+    _check((post_kind.get("answers", []) as Array).size() == 2, "the letter offers two answers, not one")
 
     var post_state2 := StateStore.create_new(registry, 22)
     var post_sim2 := Simulation.new(post_state2, registry)

@@ -419,7 +419,10 @@ func _intent_answer_post(payload: Dictionary) -> bool:
     if letter == null:
         return false
     var kind := _post_kind(str(letter.get("kind", "")))
-    var cost := int(kind.get("cost", 0))
+    var chosen := _post_answer(kind, str(payload.get("answer", "")))
+    if chosen.is_empty():
+        return false
+    var cost := int(chosen.get("cost", 0))
     if state.money < cost:
         notice.emit(registry.fmt("notices.no_money"))
         return false
@@ -429,12 +432,12 @@ func _intent_answer_post(payload: Dictionary) -> bool:
     _cancel_post_consequence(number)
     var floor := state.floor(number)
     var tenant := state.tenant(str(letter.get("tenant_id", "")))
-    var answer: Dictionary = kind.get("answer", {})
+    var answer: Dictionary = chosen
     if floor != null:
         floor.condition = clampi(floor.condition + int(answer.get("condition", 0)), 0, 100)
     if tenant != null:
         tenant.mood = clampi(tenant.mood + int(answer.get("mood", 0)), 0, 100)
-        tenant.remember(state.calendar_year(), "answered", str(kind.get("label", "")))
+        tenant.remember(state.calendar_year(), "answered", registry.localized(chosen, "outcome"))
     reputation_shift(int(answer.get("reputation", 0)))
     return true
 
@@ -452,6 +455,13 @@ func _intent_ignore_post(payload: Dictionary) -> bool:
     # a tap, and the whole mechanic is that it is the tap he did not make.
     state.post.erase(letter)
     return true
+
+
+func _post_answer(kind: Dictionary, answer_id: String) -> Dictionary:
+    for answer in kind.get("answers", []):
+        if str(answer.get("id", "")) == answer_id:
+            return answer
+    return {}
 
 
 func _post_kind(kind_id: String) -> Dictionary:

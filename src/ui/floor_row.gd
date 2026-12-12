@@ -5,8 +5,11 @@ extends Control
 ## window and the balcony above them stay visible.
 
 signal tapped(floor_number: int)
+## The envelope on this row was tapped: open the letter in the box.
+signal post_tapped(floor_number: int)
 
 var floor_number: int = 0
+var _post: PostMarker
 
 ## Everything the atmosphere pass draws sits here, in one node, so a floor row
 ## stays one draw pass per effect rather than a pile of children.
@@ -215,11 +218,17 @@ func _build() -> void:
     _alert = UITheme.chip("", 15, UITheme.CREAM, UITheme.ALERT, 10)
     _alert.size_flags_horizontal = Control.SIZE_SHRINK_END
     right.add_child(price_panel)
+    _post = PostMarker.new()
+    _post.size_flags_horizontal = Control.SIZE_SHRINK_END
+    _post.visible = false
+    _post.pressed.connect(func() -> void: post_tapped.emit(floor_number))
+    right.add_child(_post)
     right.add_child(_alert)
     row.add_child(right)
 
 
-func refresh(floor: Floor, tenant: Tenant, registry: DataRegistry, has_event: bool, selected: bool, light: UILight) -> void:
+func refresh(floor: Floor, tenant: Tenant, registry: DataRegistry, has_event: bool, selected: bool, light: UILight,
+        has_post: bool = false) -> void:
     floor_number = floor.number
     _plate.text = str(floor.number)
     _apply_art(floor, registry, light)
@@ -246,6 +255,9 @@ func refresh(floor: Floor, tenant: Tenant, registry: DataRegistry, has_event: bo
     _rent_caption.text = " ".join(UIStrings.text(registry, "ui.row.per_year", {"amount": ""}).split(" "))
     _alert.text = UIStrings.text(registry, "ui.row.problem").to_upper()
     _alert.visible = has_event
+    if _post != null:
+        _post.visible = has_post
+        _post.queue_redraw()
 
     if tenant != null:
         _name.text = tenant.name

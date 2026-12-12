@@ -168,6 +168,20 @@ func _capture(args: PackedStringArray) -> void:
                 stored.append((person as Tenant).to_dict())
             Game.state.pending[4] = stored
         screen.refresh_now()
+    if args.has("--post"):
+        # A letter in a household's box, for a capture of the post.
+        var letter_floor := Game.state.floor(2)
+        if letter_floor != null:
+            letter_floor.room_id = "studio"
+            letter_floor.rent = Rent.for_room(Game.registry, Game.state, "studio", 2, letter_floor.condition)
+            var resident := Game.sim.factory.make_applicant(Game.state, letter_floor)
+            Game.sim.roster.move_in(resident, letter_floor)
+            Game.state.post.append({"floor": 2, "tenant_id": resident.id, "kind": "repair",
+                "opened_day": Game.sim._day_index(), "year": Game.state.calendar_year()})
+            Game.sim._schedule_post_consequence(resident, Game.sim._post_kind("repair"), Game.sim._day_index())
+        screen.refresh_now()
+    if args.has("--letter"):
+        screen.debug_open_letter()
     if args.has("--rain"):
         screen.debug_set_raining(true)
     if args.has("--card"):

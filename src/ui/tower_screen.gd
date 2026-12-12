@@ -21,6 +21,7 @@ var _dim: ColorRect
 var _center: CenterContainer
 var _tenant_card: TenantCard
 var _event_card: EventCard
+var _letter: LetterSheet
 var _archive: ArchiveScreen
 var _archive_holder: Control
 var _toast: Label
@@ -138,6 +139,12 @@ func _build() -> void:
     _event_card.visible = false
     _event_card.dismissed.connect(_close_cards)
     _center.add_child(_event_card)
+
+    _letter = LetterSheet.new()
+    _letter.visible = false
+    _letter.answered.connect(_on_letter_answered)
+    _letter.closed.connect(_close_cards)
+    _center.add_child(_letter)
 
     _archive_holder = Control.new()
     _archive_holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -367,6 +374,7 @@ func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
             var row := FloorRow.new()
             _rows_box.add_child(row)
             row.tapped.connect(_on_floor_tapped)
+            row.post_tapped.connect(open_letter)
             rows[floor.number] = row
     for floor in floors:
         if floor.number == 0:
@@ -389,8 +397,16 @@ func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
             registry,
             _event_on_floor(state, floor.number),
             selected_room != "" and not floor.is_built(),
-            light
+            light,
+            _post_on(floor.number)
         )
+
+
+func _post_on(number: int) -> bool:
+    for letter in Game.state.post:
+        if int(letter.get("floor", 0)) == number:
+            return true
+    return false
 
 
 func _event_on_floor(state: StateStore, number: int) -> bool:
@@ -428,6 +444,41 @@ func _open_tenant(floor: Floor) -> void:
     _event_card.visible = false
     _tenant_card.visible = true
     _dim.visible = true
+
+
+## A letter in a floor's box. It opens on paper over the building, and the
+## only ways out are one of the two answers or putting it down.
+func open_letter(floor_number: int) -> void:
+    var letter: Dictionary = {}
+    for candidate in Game.state.post:
+        if int(candidate.get("floor", 0)) == floor_number:
+            letter = candidate
+    if letter.is_empty():
+        return
+    var kind: Dictionary = Game.sim._post_kind(str(letter.get("kind", "")))
+    if kind.is_empty():
+        return
+    var tenant := Game.state.tenant(str(letter.get("tenant_id", "")))
+    var floor := Game.state.floor(floor_number)
+    var room := Game.registry.room(floor.room_id) if floor != null else {}
+    _letter.open(letter, kind, Game.registry, tenant.name if tenant != null else "",
+        str(room.get("label", "")).to_lower())
+    _tenant_card.visible = false
+    _event_card.visible = false
+    _dim.visible = true
+
+
+func _on_letter_answered(floor_number: int, answer_id: String) -> void:
+    Bus.intent(&"answer_post", {"floor": floor_number, "answer": answer_id})
+    _close_cards()
+
+
+func debug_open_letter() -> void:
+    var numbers: Array = []
+    for letter in Game.state.post:
+        numbers.append(int(letter.get("floor", 0)))
+    if not numbers.is_empty():
+        open_letter(int(numbers[0]))
 
 
 func _open_event() -> void:
