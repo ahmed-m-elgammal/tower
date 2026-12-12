@@ -1013,5 +1013,42 @@
   "alpha_floor": {
     "lobby": 12000,
     "_note": "A band's zero-alpha count is checked against a floor, because punched glazing is what makes the glow and the plate work. The flats carry a wide window, so 45000; the lobby's glass became a door, so its floor is 12000. A band with nothing punched fails at 0."
+  },
+  "door_figures": {
+    "_note": "A figure is a horizontal strip of four frames at 64x192 (2x), foot centre (32,188) inside each frame. The cloth is deliberately neutral so the household's tint is what colours it: eight figures times a few tints, and no two people at the same door in the same colour.",
+    "frame": {
+      "w": 64,
+      "h": 192
+    },
+    "frames": 4,
+    "foot": {
+      "x": 32,
+      "y": 188
+    },
+    "files": {
+      "01": "assets/art/door-figure-01.png"
+    },
+    "tints": [
+      [
+        1.1,
+        0.93,
+        0.78
+      ],
+      [
+        0.96,
+        0.97,
+        0.88
+      ],
+      [
+        1.04,
+        0.88,
+        0.74
+      ],
+      [
+        0.94,
+        0.95,
+        0.9
+      ]
+    ]
   }
 }

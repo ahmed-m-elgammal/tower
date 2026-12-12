@@ -96,6 +96,50 @@ static func lobby_dots(name: String) -> Array:
     return out
 
 
+## A painted applicant, as a strip of frames. Null until that figure lands.
+static func door_figure_texture(figure_id: String) -> Texture2D:
+    var files: Dictionary = (data().get("door_figures", {}) as Dictionary).get("files", {})
+    return _texture(str(files.get(figure_id, "")))
+
+
+static func door_figure_frame(figure_id: String, frame: int) -> AtlasTexture:
+    var tex := door_figure_texture(figure_id)
+    if tex == null:
+        return null
+    var cfg: Dictionary = data().get("door_figures", {})
+    var frame_cfg: Dictionary = cfg.get("frame", {})
+    var fw := float(frame_cfg.get("w", 64))
+    var fh := float(frame_cfg.get("h", 192))
+    var count := maxi(1, int(cfg.get("frames", 4)))
+    var atlas := AtlasTexture.new()
+    atlas.atlas = tex
+    atlas.region = Rect2(fw * float(frame % count), 0, fw, fh)
+    return atlas
+
+
+## Where the foot sits inside a frame, in design pixels.
+static func door_figure_foot() -> Vector2:
+    var foot: Dictionary = (data().get("door_figures", {}) as Dictionary).get("foot", {})
+    return Vector2(float(foot.get("x", 32)), float(foot.get("y", 188))) * band_scale()
+
+
+## The size a figure is drawn at, in design pixels.
+static func door_figure_size() -> Vector2:
+    var frame: Dictionary = (data().get("door_figures", {}) as Dictionary).get("frame", {})
+    return Vector2(float(frame.get("w", 64)), float(frame.get("h", 192))) * band_scale()
+
+
+## A household's tint. Picked from the person's own id, so the same tenant is
+## the same colour every time they stand at that door.
+static func door_tint(tenant_id: String) -> Color:
+    var tints: Array = (data().get("door_figures", {}) as Dictionary).get("tints", [])
+    if tints.is_empty():
+        return Color(1, 1, 1)
+    var slot := absi(tenant_id.hash()) % tints.size()
+    var tint: Array = tints[slot]
+    return Color(float(tint[0]), float(tint[1]), float(tint[2]), 1.0)
+
+
 ## The painted gate of a band that has one, in design pixels, for the glow that
 ## says the car is standing there.
 static func gate_rects(band_id: String) -> Array:
