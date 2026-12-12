@@ -60,7 +60,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "rent_three_weeks",
@@ -123,7 +124,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 22
   },
   {
     "id": "noise_complaint",
@@ -183,7 +185,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "lift_failing",
@@ -241,7 +244,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "wants_a_shop",
@@ -300,7 +304,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "family_needs_room",
@@ -354,7 +359,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "old_debt",
@@ -410,7 +416,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "roof_leak",
@@ -466,7 +473,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "child_applies",
@@ -508,7 +516,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "stove_fire",
@@ -565,7 +574,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "favour_called_in",
@@ -620,7 +630,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
   },
   {
     "id": "grudge_surfaces",
@@ -675,7 +686,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
   },
   {
     "id": "water_upstairs_off",
@@ -734,7 +746,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "gas_cylinder_runs_out",
@@ -784,7 +797,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "wedding_in_the_stairwell",
@@ -849,7 +863,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "exam_season",
@@ -898,7 +913,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "ramadan_hall_iftar",
@@ -953,7 +969,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "summer_without_ac",
@@ -1013,7 +1030,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "borrows_money",
@@ -1072,7 +1090,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "factory_closed",
@@ -1134,7 +1153,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "grandmother_moves_in",
@@ -1189,7 +1209,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "daughter_wants_to_work",
@@ -1239,7 +1260,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "pigeons_on_the_roof",
@@ -1309,7 +1331,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "doorbell_at_night",
@@ -1358,7 +1381,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "fight_in_the_hallway",
@@ -1423,7 +1447,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "roof_key",
@@ -1482,7 +1507,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "old_woman_third_floor",
@@ -1537,7 +1563,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "sewing_at_night",
@@ -1597,7 +1624,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "reference_for_a_job",
@@ -1652,7 +1680,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "painting_the_stairs",
@@ -1705,7 +1734,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "baby_at_night",
@@ -1760,7 +1790,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "son_leaves_for_the_gulf",
@@ -1810,7 +1841,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "phone_in_the_hall",
@@ -1861,7 +1893,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "stairwell_bulb",
@@ -1917,7 +1950,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "someone_pays_less",
@@ -1977,7 +2011,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_mother_in_law",
@@ -2027,7 +2062,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "shop_sign_too_big",
@@ -2081,7 +2117,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "shop_crates_in_the_hall",
@@ -2135,7 +2172,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "shop_burgled",
@@ -2189,7 +2227,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "shop_open_late",
@@ -2243,7 +2282,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "shop_wants_a_fridge",
@@ -2297,7 +2337,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "workshop_lathe",
@@ -2356,7 +2397,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "worker_sleeps_in_the_back",
@@ -2414,7 +2456,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "shop_closing_down",
@@ -2472,7 +2515,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "blackout_windows",
@@ -2522,7 +2566,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "cousins_from_the_canal",
@@ -2572,7 +2617,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "plaster_from_the_ceiling",
@@ -2630,7 +2676,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "wants_a_doorman",
@@ -2684,7 +2731,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "rent_law_changed",
@@ -2740,7 +2788,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "no_mains_water",
@@ -2795,7 +2844,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "school_second_shift",
@@ -2851,7 +2901,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "family_from_the_delta",
@@ -2894,7 +2945,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "video_club",
@@ -2949,7 +3001,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "dish_on_the_roof",
@@ -2998,7 +3051,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "the_son_comes_back",
@@ -3052,7 +3106,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_ground_shakes",
@@ -3114,7 +3169,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 40
   },
   {
     "id": "aluminium_balcony",
@@ -3173,7 +3229,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "private_line",
@@ -3232,7 +3289,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "tower_next_door",
@@ -3285,7 +3343,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "internet_cafe",
@@ -3340,7 +3399,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_first_mobile",
@@ -3405,7 +3465,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_front_painted",
@@ -3460,7 +3521,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "gas_to_the_building",
@@ -3514,7 +3576,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "gate_on_the_street",
@@ -3565,7 +3628,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "tenant_wants_to_buy",
@@ -3625,7 +3689,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "second_lift_petition",
@@ -3681,7 +3746,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "the_eighteen_days",
@@ -3745,7 +3811,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 40
   },
   {
     "id": "curfew_door",
@@ -3797,7 +3864,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 40
   },
   {
     "id": "electricity_cuts",
@@ -3857,7 +3925,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 40
   },
   {
     "id": "the_prices_double",
@@ -3921,7 +3990,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 40
   },
   {
     "id": "delivery_bikes",
@@ -3972,7 +4042,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_quiet_year",
@@ -4029,7 +4100,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 40
   },
   {
     "id": "solar_on_the_roof",
@@ -4086,7 +4158,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_papers_from_the_first_year",
@@ -4141,7 +4214,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_flat_is_too_big",
@@ -4196,7 +4270,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "the_widow",
@@ -4255,7 +4330,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "the_child_of_the_child",
@@ -4305,7 +4381,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "never_asked_for_anything",
@@ -4364,7 +4441,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_man_who_fixed_things",
@@ -4428,7 +4506,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "lift_stuck_with_someone_in_it",
@@ -4490,7 +4569,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "basement_under_water",
@@ -4545,7 +4625,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "tank_needs_cleaning",
@@ -4596,7 +4677,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_stairs_handrail",
@@ -4651,7 +4733,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "asks_to_sublet",
@@ -4710,7 +4793,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "children_fighting",
@@ -4774,7 +4858,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "accused_of_stealing",
@@ -4839,7 +4924,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "a_year_up_front",
@@ -4893,7 +4979,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "doctor_wants_the_ground",
@@ -4950,7 +5037,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "the_roof_for_a_young_couple",
@@ -5008,7 +5096,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "the_woman_who_takes_in_washing",
@@ -5068,7 +5157,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_oud_at_night",
@@ -5127,7 +5217,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_family_wants_the_flat",
@@ -5186,7 +5277,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "the_doorman_retires",
@@ -5238,7 +5330,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "parking_space",
@@ -5295,7 +5388,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_nameplate",
@@ -5345,7 +5439,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_sick_child",
@@ -5403,7 +5498,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "complains_to_the_office",
@@ -5466,7 +5562,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "fire_in_the_shop",
@@ -5528,7 +5625,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "water_through_the_ceiling",
@@ -5601,7 +5699,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "wants_a_written_contract",
@@ -5656,7 +5755,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_funeral",
@@ -5720,7 +5820,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "has_not_paid_in_a_year",
@@ -5782,7 +5883,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "bread_at_cost",
@@ -5833,7 +5935,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_balcony_garden",
@@ -5893,7 +5996,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_boy_who_plays_football",
@@ -5948,7 +6052,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_exam_results",
@@ -6003,7 +6108,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_sister_moves_in",
@@ -6058,7 +6164,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_marriage_ends",
@@ -6117,7 +6224,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "the_flat_sold_to_a_stranger",
@@ -6172,7 +6280,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_pavement_display",
@@ -6226,7 +6335,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "old_and_new_neighbours",
@@ -6291,7 +6401,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "no_fire_escape",
@@ -6352,7 +6463,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_cats",
@@ -6411,7 +6523,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "asks_for_a_lower_rent",
@@ -6475,7 +6588,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "new_neighbours_from_abroad",
@@ -6536,7 +6650,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_man_who_died_alone",
@@ -6595,7 +6710,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "nobody_can_pay_for_the_burial",
@@ -6650,7 +6766,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_shared_water_bill",
@@ -6701,7 +6818,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "the_night_worker",
@@ -6760,7 +6878,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_son_marries",
@@ -6808,7 +6927,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 30
   },
   {
     "id": "the_daughter_comes_back",
@@ -6863,7 +6983,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 16
   },
   {
     "id": "the_balcony_door",
@@ -6921,7 +7042,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_coffee_shop",
@@ -6975,7 +7097,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "wind_on_the_top_floor",
@@ -7033,7 +7156,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_sixtieth_year",
@@ -7089,7 +7213,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 12
   },
   {
     "id": "the_favour_for_a_brother",
@@ -7147,7 +7272,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
   },
   {
     "id": "the_grudge_in_the_stairwell",
@@ -7212,7 +7338,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
   },
   {
     "id": "the_promise_that_was_made",
@@ -7267,7 +7394,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
   },
   {
     "id": "the_anniversary",
@@ -7317,7 +7445,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
   },
   {
     "id": "the_rent_they_still_mention",
@@ -7379,7 +7508,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
   },
   {
     "id": "the_record_put_right",
@@ -7439,7 +7569,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
   },
   {
     "id": "the_pride_they_want_kept",
@@ -7498,7 +7629,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
   },
   {
     "id": "the_work_that_was_given",
@@ -7560,7 +7692,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
   },
   {
     "id": "the_two_households_together",
@@ -7621,7 +7754,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
   },
   {
     "id": "the_family_that_was_kept",
@@ -7680,7 +7814,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
   },
   {
     "id": "the_first_year_again",
@@ -7730,7 +7865,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
   },
   {
     "id": "the_one_who_came_back",
@@ -7785,6 +7921,1233 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown_years": 24
+  },
+  {
+    "id": "the_first_fridge",
+    "title": "A fridge on the landing",
+    "body": "{name} on floor {floor} has bought a second hand fridge. The wiring on that landing is one line for the whole floor and it will not carry it.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "max_calendar_year": 1988
+    },
+    "choices": [
+      {
+        "label": "Rewire the landing",
+        "cost": 150,
+        "outcome": "A new line up the wall and a switch by the door. The fridge runs, and so does everything else on that floor.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "condition",
+            "value": 7
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The landing was rewired for the first fridge on the floor."
+          },
+          {
+            "op": "history",
+            "text": "Landing rewired for a fridge."
+          }
+        ]
+      },
+      {
+        "label": "The fridge has to wait",
+        "cost": 0,
+        "outcome": "The fridge waits in the hall under a sheet. It is still under the sheet when they move out.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "The first fridge stayed under a sheet in the hall."
+          },
+          {
+            "op": "history",
+            "text": "Fridge left under a sheet."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_water_office_man",
+    "title": "The man from the water office",
+    "body": "A man from the water office has been round with a paper about the unpaid bill for the whole building. {name} on floor {floor} stopped him at the door.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "max_calendar_year": 1992
+    },
+    "choices": [
+      {
+        "label": "Pay it and settle the account",
+        "cost": 210,
+        "outcome": "The account is square and the paper is signed. The supply stays on and nobody has to carry water up the stairs.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The water bill was paid before the supply was cut."
+          },
+          {
+            "op": "history",
+            "text": "Water account settled."
+          }
+        ]
+      },
+      {
+        "label": "Let him cut it",
+        "cost": 0,
+        "outcome": "He cuts it on a Thursday. The building carries water for nine days and the smell of the yard tap stays in the stairwell for a month.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -14
+          },
+          {
+            "op": "condition",
+            "value": -6
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Carried water for nine days because the water office was left to cut the supply."
+          },
+          {
+            "op": "history",
+            "text": "Water supply cut."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_street_lamp",
+    "title": "The lamp outside is out",
+    "body": "The lamp outside the entrance has been out since the spring. {name} on floor {floor} walks home from the bus in the dark past the door.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "max_calendar_year": 1995
+    },
+    "choices": [
+      {
+        "label": "Wire a light over the door",
+        "cost": 80,
+        "outcome": "A light over the entrance that stays on until morning. The street is still dark and the doorway is not.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 9
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "A light went over the door so nobody came home to a dark entrance."
+          },
+          {
+            "op": "history",
+            "text": "Light fitted over the entrance."
+          }
+        ]
+      },
+      {
+        "label": "It is the council's lamp",
+        "cost": 0,
+        "outcome": "It is the council's lamp. It stays out for another two years and the doorway is dark every winter.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "history",
+            "text": "The dark entrance left as it was."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_first_television",
+    "title": "A television on the landing",
+    "body": "{name} on floor {floor} has a television, the first in the building, and by nine at night the landing outside the flat is full of neighbours sitting on the stairs.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "max_calendar_year": 1986
+    },
+    "choices": [
+      {
+        "label": "Give them chairs and an extension",
+        "cost": 70,
+        "outcome": "Four chairs and a cable down the stairs. The landing becomes the building's evening for years, and the man who owns the television never once complains.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 14
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The first television in the building sat on the landing with chairs for the neighbours."
+          },
+          {
+            "op": "history",
+            "text": "Chairs for the landing television."
+          }
+        ]
+      },
+      {
+        "label": "One household, one set",
+        "cost": 0,
+        "outcome": "One household, one set. The neighbours go back to their own doors and the landing is quiet by eight.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -8
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -8
+          },
+          {
+            "op": "history",
+            "text": "The landing television sent back inside."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_tutor",
+    "title": "Children on the stairs at six",
+    "body": "{name} on floor {floor} gives private lessons at home and there are eleven children on the stairs every evening at six, waiting for their turn.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home",
+        "trade"
+      ],
+      "max_calendar_year": 1999
+    },
+    "choices": [
+      {
+        "label": "Let them wait inside the entrance",
+        "cost": 60,
+        "outcome": "Two benches in the entrance and a rule about the noise. The children wait out of the weather and the stairs stay clear.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 6
+          },
+          {
+            "op": "memory",
+            "kind": "work",
+            "text": "Benches went into the entrance so the children could wait out of the weather."
+          },
+          {
+            "op": "history",
+            "text": "Benches for the evening lessons."
+          }
+        ]
+      },
+      {
+        "label": "The stairs are not a waiting room",
+        "cost": 0,
+        "outcome": "The stairs are not a waiting room. The children wait in the street and two mothers take their children elsewhere.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -8
+          },
+          {
+            "op": "history",
+            "text": "Children left waiting in the street."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_cousin_in_uniform",
+    "title": "A cousin posted to the city",
+    "body": "{name} on floor {floor} has a cousin in uniform posted to the city for a year with nowhere to sleep.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "max_calendar_year": 1990
+    },
+    "choices": [
+      {
+        "label": "Let him have the empty floor",
+        "cost": 0,
+        "outcome": "He takes the empty floor on six, keeps it spotless, and is at the door with a parcel every time he comes back from a posting.",
+        "effects": [
+          {
+            "op": "convert_room",
+            "value": "studio"
+          },
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The empty floor was given to a cousin posted to the city."
+          },
+          {
+            "op": "notice",
+            "text": "The cousin in uniform took the empty floor."
+          }
+        ]
+      },
+      {
+        "label": "He can sleep in the flat with them",
+        "cost": 0,
+        "outcome": "He sleeps in the flat with them, four to a room, for a year. Nobody complains and nobody is comfortable.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -6
+          },
+          {
+            "op": "history",
+            "text": "The cousin slept four to a room."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 30
+  },
+  {
+    "id": "the_grocer_credit",
+    "title": "The book by the till",
+    "body": "The grocer on floor {floor} has been giving the building credit since the spring. The book by the till is now longer than the shelf.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "trade"
+      ],
+      "max_calendar_year": 1995
+    },
+    "choices": [
+      {
+        "label": "Settle the building's book",
+        "cost": 260,
+        "outcome": "The book is cleared and a rule is agreed: credit for a month, in writing, no longer. The shop keeps its shelves full and the building keeps its grocer.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 13
+          },
+          {
+            "op": "money",
+            "value": -20
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The building's credit book was cleared in one afternoon."
+          },
+          {
+            "op": "history",
+            "text": "The grocer's credit book cleared."
+          }
+        ]
+      },
+      {
+        "label": "That is between him and them",
+        "cost": 0,
+        "outcome": "That is between him and them. He stops giving credit, two families stop shopping there, and the shop starts selling less of everything.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -8
+          },
+          {
+            "op": "history",
+            "text": "The credit book left to sort itself out."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_letter_from_abroad",
+    "title": "A letter with money in it",
+    "body": "{name} on floor {floor} has a letter from a brother abroad with money in it, and wants to give it to you for the rent before anything else.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_calendar_year": 1975
+    },
+    "choices": [
+      {
+        "label": "Take half and leave the rest",
+        "cost": 0,
+        "outcome": "Half goes on the rent and the rest stays with the family. They buy a bed and a heater before the winter.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 13
+          },
+          {
+            "op": "money",
+            "value": 60
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The money from abroad was halved, and the rest went on a bed and a heater."
+          },
+          {
+            "op": "history",
+            "text": "Half the money from abroad taken for rent."
+          }
+        ]
+      },
+      {
+        "label": "Take the whole rent",
+        "cost": 0,
+        "outcome": "The rent is taken in full and the receipt is written out. It is correct, and the flat is cold that winter.",
+        "effects": [
+          {
+            "op": "money",
+            "value": 140
+          },
+          {
+            "op": "mood",
+            "value": -8
+          },
+          {
+            "op": "history",
+            "text": "The whole of the money from abroad taken."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_yard_is_a_pitch",
+    "title": "The yard is a football pitch",
+    "body": "The yard behind the building has become a football pitch for every boy in the street and the ball has been in the windows twice this month.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "max_calendar_year": 1998
+    },
+    "choices": [
+      {
+        "label": "Put up a wall and a gate",
+        "cost": 170,
+        "outcome": "A low wall, a gate and a net. The boys keep their pitch, the windows keep their glass, and the noise has somewhere to go.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "condition",
+            "value": 5
+          },
+          {
+            "op": "memory",
+            "kind": "family",
+            "text": "The yard got a wall, a gate and a net for the boys of the street."
+          },
+          {
+            "op": "history",
+            "text": "The yard walled for the boys."
+          }
+        ]
+      },
+      {
+        "label": "No ball in the yard",
+        "cost": 0,
+        "outcome": "No ball in the yard. The boys play in the street and the ball goes under a car every week instead of through a window.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -7
+          },
+          {
+            "op": "history",
+            "text": "The yard closed to the ball."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_night_flat",
+    "title": "A different face every weekend",
+    "body": "The flat on floor {floor} has a different face at the door every weekend. {name} says the neighbours have started counting the suitcases.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_calendar_year": 2017
+    },
+    "choices": [
+      {
+        "label": "Put a stop to it",
+        "cost": 0,
+        "outcome": "It stops. The tenant pays the rent and is rarely there, and the landing goes back to being a landing.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 8
+          },
+          {
+            "op": "memory",
+            "kind": "neighbour",
+            "text": "The weekend flat was stopped and the landing went back to being a landing."
+          },
+          {
+            "op": "history",
+            "text": "The weekend lettings stopped."
+          }
+        ]
+      },
+      {
+        "label": "Take a share of it",
+        "cost": 0,
+        "outcome": "A share comes to the building every month and the neighbours keep counting suitcases for another two years.",
+        "effects": [
+          {
+            "op": "money",
+            "value": 260
+          },
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -10
+          },
+          {
+            "op": "history",
+            "text": "A share taken from the weekend lettings."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_group_chat",
+    "title": "A group for the building",
+    "body": "Somebody has made a group for the building on the telephone. By the second week there are forty one messages a day and two families have left it.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_calendar_year": 2015
+    },
+    "choices": [
+      {
+        "label": "Use it, and put the rules in it",
+        "cost": 0,
+        "outcome": "One page of rules at the top, complaints in one thread, the water man's number pinned. It becomes the building's noticeboard and the arguments move back to the stairs.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 9
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 6
+          },
+          {
+            "op": "memory",
+            "kind": "neighbour",
+            "text": "The group for the building got one page of rules and became the noticeboard."
+          },
+          {
+            "op": "history",
+            "text": "The building group given rules."
+          }
+        ]
+      },
+      {
+        "label": "Leave them to it",
+        "cost": 0,
+        "outcome": "They are left to it. The group turns into two groups and the second one is about the first one.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -7
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -10
+          },
+          {
+            "op": "history",
+            "text": "The building group left to itself."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_lift_quote",
+    "title": "A quote for a new lift",
+    "body": "The lift engineer has left a quote for a replacement on the table in the entrance. {name} on floor {floor} has read it twice and wants to know if the building can carry it.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 4,
+      "has_system": "lift",
+      "min_calendar_year": 2024
+    },
+    "choices": [
+      {
+        "label": "Take the quote and pay the deposit",
+        "cost": 650,
+        "outcome": "A new lift in eleven weeks. It is quiet, it is fast, and the whole building rides it for the first month without saying anything.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 16
+          },
+          {
+            "op": "building",
+            "target": "lift_condition",
+            "value": 45
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The building got a new lift and rode it in silence for a month."
+          },
+          {
+            "op": "history",
+            "text": "New lift paid for."
+          }
+        ]
+      },
+      {
+        "label": "Repair the old one again",
+        "cost": 180,
+        "outcome": "The old one is repaired again. The engineer writes the same list on the same paper and says he will be back.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -6
+          },
+          {
+            "op": "building",
+            "target": "lift_condition",
+            "value": 15
+          },
+          {
+            "op": "history",
+            "text": "The old lift repaired again."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_promise_they_tell_others",
+    "title": "It was not only them",
+    "body": "{name} on floor {floor} mentions {memory_year} to the neighbours at the door: {memory} They were not the only ones told, and the others have been waiting too.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "memory_kind": [
+        "promise"
+      ],
+      "memory_min_age": 3,
+      "min_floor": 2
+    },
+    "choices": [
+      {
+        "label": "Do it for the whole landing",
+        "cost": 300,
+        "outcome": "Whatever was promised goes in on every landing on that floor, not just the one that asked. The waiting stops on all of them.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 15
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 10
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The promise was kept for the whole landing, not just the flat that asked."
+          },
+          {
+            "op": "history",
+            "text": "An old promise kept on the whole landing."
+          }
+        ]
+      },
+      {
+        "label": "It was promised to them alone",
+        "cost": 0,
+        "outcome": "It was promised to them alone. The neighbours hear the distinction and remember who made it.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -12
+          },
+          {
+            "op": "history",
+            "text": "The promise narrowed to one flat."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 24
+  },
+  {
+    "id": "the_loss_they_want_named",
+    "title": "Say her name",
+    "body": "{name} on floor {floor} has been quiet since {memory_year}: {memory} They would like the building to say the name out loud once, in the entrance, on the right day.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "memory_kind": [
+        "loss"
+      ],
+      "memory_min_age": 2
+    },
+    "choices": [
+      {
+        "label": "Say it, on the right day",
+        "cost": 40,
+        "outcome": "A chair and a reading in the entrance on the anniversary. Eight neighbours come and the family stops being the flat nobody knows how to talk to.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 16
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 10
+          },
+          {
+            "op": "memory",
+            "kind": "family",
+            "text": "The building said the name out loud in the entrance on the right day."
+          },
+          {
+            "op": "history",
+            "text": "The name said in the entrance."
+          }
+        ]
+      },
+      {
+        "label": "Better not to open it",
+        "cost": 0,
+        "outcome": "Better not to open it. The family keeps the anniversary to themselves and the landing stays awkward for years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -12
+          },
+          {
+            "op": "history",
+            "text": "The anniversary left alone."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 24
+  },
+  {
+    "id": "the_shame_that_cost_a_marriage",
+    "title": "It is still costing them",
+    "body": "{name} on floor {floor} brings up {memory_year} again: {memory} It cost a marriage and the family still mentions it at every gathering.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "memory_kind": [
+        "shame"
+      ],
+      "memory_min_age": 4
+    },
+    "choices": [
+      {
+        "label": "Put it right, in writing",
+        "cost": 120,
+        "outcome": "A letter to the family, signed, saying what happened and who decided it. It gets read out at a gathering and the subject closes.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 15
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "A signed letter put the old shame right with the family."
+          },
+          {
+            "op": "history",
+            "text": "A letter written to settle the old shame."
+          }
+        ]
+      },
+      {
+        "label": "You cannot fix a marriage",
+        "cost": 0,
+        "outcome": "You cannot fix a marriage, you say. True, and it is heard as a refusal to try.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -13
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Was told the old shame could not be fixed."
+          },
+          {
+            "op": "history",
+            "text": "The old shame left alone."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 24
+  },
+  {
+    "id": "the_pride_that_is_now_a_business",
+    "title": "It turned into a trade",
+    "body": "What {name} on floor {floor} was proud of in {memory_year} has turned into a small trade: {memory} There is a queue at the door on Fridays and a neighbour with a complaint.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "memory_kind": [
+        "pride"
+      ],
+      "memory_min_age": 4,
+      "room_tags": [
+        "home",
+        "trade"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Make it a proper room",
+        "cost": 280,
+        "outcome": "A counter, a sign and a licence. The trade stays in the building and the neighbour gets a wall between them and the queue.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 14
+          },
+          {
+            "op": "money",
+            "value": 90
+          },
+          {
+            "op": "memory",
+            "kind": "work",
+            "text": "What began as a pride became a licensed room with a counter and a sign."
+          },
+          {
+            "op": "history",
+            "text": "The trade made a proper room."
+          }
+        ]
+      },
+      {
+        "label": "No trade in a flat",
+        "cost": 0,
+        "outcome": "No trade in a flat. It goes back to being a hobby and the family loses the extra income quietly.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -12
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "The trade that grew out of the old pride was shut down."
+          },
+          {
+            "op": "history",
+            "text": "The trade shut down."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 24
+  },
+  {
+    "id": "the_work_that_was_learned_here",
+    "title": "He wants to teach it",
+    "body": "{name} on floor {floor} learned the trade in {memory_year}: {memory} Now there are two boys from the street who want to learn it and nowhere to put them.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "memory_kind": [
+        "work"
+      ],
+      "memory_min_age": 3
+    },
+    "choices": [
+      {
+        "label": "Give them the room to teach in",
+        "cost": 240,
+        "outcome": "Two benches, two boys and a trade that gets handed on in the same building. The room smells of it for thirty years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 14
+          },
+          {
+            "op": "memory",
+            "kind": "work",
+            "text": "Two boys from the street learned the trade in a room in the building."
+          },
+          {
+            "op": "history",
+            "text": "The trade taught to two boys."
+          }
+        ]
+      },
+      {
+        "label": "Two boys is two problems",
+        "cost": 0,
+        "outcome": "Two boys is two problems. They learn it in a workshop two streets over and the building gets nothing out of it.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Asked to teach the trade in the building and was refused."
+          },
+          {
+            "op": "history",
+            "text": "The teaching refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 24
+  },
+  {
+    "id": "the_neighbour_who_still_comes",
+    "title": "They still eat together",
+    "body": "Since {memory_year} the two flats on that landing have eaten together on Fridays: {memory} Now one of them is leaving and asks whether the other can have the floor.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "memory_kind": [
+        "neighbour"
+      ],
+      "memory_min_age": 3,
+      "min_floor": 2
+    },
+    "choices": [
+      {
+        "label": "Keep the floor in the pair",
+        "cost": 0,
+        "outcome": "The floor goes to the other household's daughter. Friday dinner continues in the same building without a break.",
+        "effects": [
+          {
+            "op": "let_returning_tenant",
+            "value": 1
+          },
+          {
+            "op": "mood",
+            "value": 13
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 12
+          },
+          {
+            "op": "memory",
+            "kind": "neighbour",
+            "text": "The Friday table continued because the floor stayed in the pair."
+          },
+          {
+            "op": "history",
+            "text": "The floor kept in the pair."
+          }
+        ]
+      },
+      {
+        "label": "A floor is a floor",
+        "cost": 0,
+        "outcome": "A floor is a floor. It goes to whoever applies first and the Friday table moves to another street.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -8
+          },
+          {
+            "op": "history",
+            "text": "The floor let to a stranger."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 24
+  },
+  {
+    "id": "the_family_that_split_the_rent",
+    "title": "Two names on one rent",
+    "body": "The family on floor {floor} has held together since {memory_year}: {memory} The children are grown and want the flat in two names so it cannot be lost.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "memory_kind": [
+        "family"
+      ],
+      "memory_min_age": 4,
+      "room_tags": [
+        "home"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Put both names on it",
+        "cost": 60,
+        "outcome": "Two names, one rent, signed at the kitchen table. The flat cannot be lost to a single bad year.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 13
+          },
+          {
+            "op": "memory",
+            "kind": "family",
+            "text": "The flat was put in two names so the family could not lose it."
+          },
+          {
+            "op": "history",
+            "text": "Two names put on the flat."
+          }
+        ]
+      },
+      {
+        "label": "One name, as it has always been",
+        "cost": 0,
+        "outcome": "One name, as it has always been. The children hear it as a door being held half shut.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Asked for the flat in two names and was refused."
+          },
+          {
+            "op": "history",
+            "text": "The second name refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 24
+  },
+  {
+    "id": "the_anniversary_of_the_door",
+    "title": "The same date as the day they came",
+    "body": "It is the same date as {memory_year}, when {name} on floor {floor} first carried a bed up these stairs: {memory} They have asked whether the building keeps a record of the day people arrived.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "memory_kind": [
+        "move_in"
+      ],
+      "memory_min_age": 5
+    },
+    "choices": [
+      {
+        "label": "Start keeping the book",
+        "cost": 50,
+        "outcome": "A book in the entrance with the day every family arrived, going back to the ones still alive to remember it. It gets filled in for the next thirty years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 15
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The building started a book of the day each family arrived."
+          },
+          {
+            "op": "history",
+            "text": "The book of arrivals started."
+          }
+        ]
+      },
+      {
+        "label": "Nobody keeps a record like that",
+        "cost": 0,
+        "outcome": "Nobody keeps a record like that. The date passes every year and only that flat knows what it is.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "history",
+            "text": "The date passed unmarked."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 24
+  },
+  {
+    "id": "the_child_who_owes_the_building",
+    "title": "The one who came back",
+    "body": "{name} on floor {floor} came back to the building in {memory_year}: {memory} They have paid rent for years and are asking for the one thing the building promised them as a child.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "memory_kind": [
+        "return"
+      ],
+      "memory_min_age": 3,
+      "room_tags": [
+        "home"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Give it, whatever it is",
+        "cost": 200,
+        "outcome": "It is given. It costs money and it is what the building promised, and every child of the building hears about it.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 16
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The promise made to a child of the building was kept to the adult."
+          },
+          {
+            "op": "history",
+            "text": "The old promise to a child of the building kept."
+          }
+        ]
+      },
+      {
+        "label": "That was a promise to a child",
+        "cost": 0,
+        "outcome": "That was a promise to a child, you say. The adult hears exactly what that means.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -14
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Was told the promise made to a child did not count for the adult."
+          },
+          {
+            "op": "history",
+            "text": "A childhood promise disowned."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 24
   }
 ]

@@ -343,7 +343,9 @@ func test_event_cooldown() -> void:
             if str(instance.get("def_id", "")) == fired:
                 came_back = true
     _check(not came_back, "the same event does not return inside its cooldown")
-    state.clock.year += int((game["registry"] as DataRegistry).economy.get("events", {}).get("default_cooldown_years", 6))
+    var registry: DataRegistry = game["registry"]
+    var cooldown := int(registry.event(fired).get("cooldown_years", registry.economy.get("events", {}).get("default_cooldown_years", 6)))
+    state.clock.year += cooldown
     var returns_later := false
     for _attempt in range(200):
         state.active_events.clear()

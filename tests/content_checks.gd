@@ -128,11 +128,14 @@ func test_events_are_well_formed(registry: DataRegistry) -> void:
                 bad_requires += 1
         if requires.has("has_system") and not _system_exists(registry, str(requires.get("has_system", ""))):
             bad_requires += 1
+        var cooldown := int(event.get("cooldown_years", -1))
+        if cooldown < 1 or cooldown > 60:
+            bad_requires += 1
     _check(bad_choices == 0, "every event has at least two choices")
     _check(bad_text == 0, "every event, choice, outcome, memory and history line has text")
     _check(bad_kind == 0, "every memory uses a known kind")
     _check(bad_cost == 0, "weights are positive and costs are not negative")
-    _check(bad_requires == 0, "requires and effect targets are coherent")
+    _check(bad_requires == 0, "requires, effect targets and cooldowns are coherent")
     _check(no_memory == 0, "every event with a tenant leaves a memory: %d without one" % no_memory)
 
 
