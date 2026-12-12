@@ -104,15 +104,22 @@ func _draw() -> void:
         for index in range(mini(applicants.size(), slots.size())):
             var person: Dictionary = applicants[index]
             var foot: Vector2 = slots[index]
-            var body := Color(light.wall_shade, 0.95)
-            draw_circle(foot - Vector2(0, 74), 10.0, body)
-            draw_rect(Rect2(foot - Vector2(10, 63), Vector2(20, 46)), body, true)
-            draw_rect(Rect2(foot - Vector2(8, 18), Vector2(6, 18)), body, true)
-            draw_rect(Rect2(foot + Vector2(2, -18), Vector2(6, 18)), body, true)
-            # One row of tags above their heads. The slots are 120 apart and a
-            # tag is 116 wide, so they clear each other by four pixels and the
-            # door still reads as a door.
-            var tag_top := 128.0
+            # A person has to read as a person against a pale wall, so the
+            # figure is a dark coat with a warm rim rather than a tint of the
+            # wall, and the tags sit clear above their heads.
+            var coats := [Color(0.19, 0.15, 0.13, 0.92), Color(0.16, 0.22, 0.24, 0.92)]
+            var coat: Color = coats[index % coats.size()]
+            var rim := Color(0.99, 0.93, 0.80, 0.55)
+            # Not twins: a few pixels of height between them, so the two people
+            # read as two people at a glance.
+            var head := foot - Vector2(0, 82 - index * 4)
+            draw_circle(head, 12.5, rim)
+            draw_circle(head, 11.0, coat)
+            draw_rect(Rect2(head + Vector2(-13, 8), Vector2(26, 52)), rim, true)
+            draw_rect(Rect2(head + Vector2(-11, 10), Vector2(22, 48)), coat, true)
+            draw_rect(Rect2(foot - Vector2(10, 24), Vector2(8, 24)), coat, true)
+            draw_rect(Rect2(foot + Vector2(2, -24), Vector2(8, 24)), coat, true)
+            var tag_top := 146.0
             var tag := Rect2(foot - Vector2(58, tag_top), Vector2(116, 48))
             draw_rect(tag, Color(0.97, 0.93, 0.84, 0.95), true)
             draw_rect(tag, Color(0.42, 0.33, 0.24, 0.55), false, 1.0)
