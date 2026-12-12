@@ -269,7 +269,9 @@ func _gui_input(event: InputEvent) -> void:
 ## floor sways, which is three rows in a nine-floor tower.
 func _apply_sway(floor: Floor, light: UILight) -> void:
     _sway.clear()
-    if not Atmosphere.enabled("sway") or not floor.is_built():
+    # An abandoned room is exactly where a cloth on a rail says the most, so a
+    # vacant floor sways too: the gate is the feature switch, not is_built.
+    if not Atmosphere.enabled("sway"):
         return
     var sway: Dictionary = Atmosphere.sway()
     var every := maxi(1, int(sway.get("every", 3)))
