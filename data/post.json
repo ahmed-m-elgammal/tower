@@ -10,7 +10,7 @@
       "id": "repair",
       "label": "A repair",
       "label_ar": "تصليح",
-      "body": "{name} writes that the window in {room} no longer closes and the rain comes in, and asks whether it can be seen to.",
+      "body": "{name} writes that the window in the {room} no longer closes and the rain comes in, and asks whether it can be seen to.",
       "body_ar": "من {name}: شباك {room} مش بيقفل والشتا بيدخل منه. ينفع يتصلح؟",
       "cost": 90,
       "ignore": {
@@ -18,19 +18,20 @@
         "mood": -10,
         "reputation": -3,
         "condition": -6,
-        "text": "the window in {room} was never seen to, and the damp got into the wall",
+        "text": "the window in the {room} was never seen to, and the damp got into the wall",
         "text_ar": "شباك {room} فضل زي ما هو، والرطوبة وصلت للحيطة."
       },
       "answers": [
         {
           "id": "send_porter",
           "label": "Send the porter up to look at it",
-          "label_ar": "ابعت الفراش يشوفها",
+          "label_ar": "أرسل الفراش للفحص",
           "cost": 25,
           "mood": 2,
           "reputation": 0,
           "condition": 1,
-          "outcome": "the porter packs the frame with putty and it holds, for now"
+          "outcome": "the porter packs the frame with putty and it holds, for now",
+          "outcome_ar": "الفراش حشا الحلقة بالمعجون، وصمدت. مؤقتًا."
         },
         {
           "id": "replace_window",
@@ -40,7 +41,8 @@
           "mood": 6,
           "reputation": 2,
           "condition": 4,
-          "outcome": "a new frame goes in and the room is dry again"
+          "outcome": "a new frame goes in and the room is dry again",
+          "outcome_ar": "شباك جديد دخل مكانه، والأوضة رجعت ناشفة."
         }
       ]
     }

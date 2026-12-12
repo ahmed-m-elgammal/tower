@@ -394,6 +394,10 @@ func _post_on(floor_number: int) -> Variant:
 
 func _schedule_post_consequence(tenant: Tenant, kind: Dictionary, today: int) -> void:
     var ignore: Dictionary = kind.get("ignore", {})
+    var floor := state.floor(tenant.floor_number)
+    var room_label := ""
+    if floor != null:
+        room_label = str(registry.room(floor.room_id).get("label", "")).to_lower()
     state.post_due.append({
         "day": today + int(ignore.get("delay_days", 30)),
         "floor": tenant.floor_number, "tenant_id": tenant.id,
@@ -401,7 +405,9 @@ func _schedule_post_consequence(tenant: Tenant, kind: Dictionary, today: int) ->
         "condition": int(ignore.get("condition", 0)),
         # The memory is read years later, so it is stored in the language the
         # player is playing in rather than translated at the point of reading.
-        "text": registry.localized(ignore, "text"),
+        # Finished here, not at read time: a record written in 1979 should not
+        # change its wording because the player switched language in 1985.
+        "text": registry.localized(ignore, "text").replace("{room}", room_label),
     })
 
 
