@@ -585,6 +585,18 @@ func debug_open_archive() -> void:
     _open_archive()
 
 
+## A capture hook for the art review. It does not add tenants or choices.
+func debug_show_lobby_cast(ids: PackedStringArray, with_letter: bool = false) -> void:
+    var strip: LobbyStrip = rows.get(0, null)
+    if strip != null:
+        strip.debug_cast = ids
+        strip.queue_redraw()
+        # Keep the sender label below the sheet when both need to be visible.
+        var bar := _scroll.get_v_scroll_bar()
+        var scroll_end := maxi(0, int(bar.max_value - bar.page))
+        _scroll.set_deferred("scroll_vertical", maxi(0, scroll_end - 66) if with_letter else scroll_end)
+
+
 ## A capture hook: which figures stand at the door, in slot order.
 func debug_set_door_figures(ids: Array) -> void:
     var door_floor := _applicant_floor()

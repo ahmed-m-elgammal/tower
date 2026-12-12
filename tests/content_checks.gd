@@ -558,6 +558,19 @@ func test_decade_soak(registry: DataRegistry) -> void:
         name_registry.set_locale("ar")
         _check(name_registry.name_text("Kamal Hassanein").begins_with(str(spellings["Kamal"])),
             "the real map is what the game uses: %s" % name_registry.name_text("Kamal Hassanein"))
+    var arabic_state := StateStore.create_new(blank, 11)
+    var arabic_sim := Simulation.new(arabic_state, blank)
+    var arabic_floor := arabic_state.floor(2)
+    var arabic_tenant := Tenant.new()
+    arabic_tenant.id = "toast_test"
+    arabic_tenant.name = "Kamal Hassanein"
+    var notices: Array[String] = []
+    arabic_sim.notice.connect(func(text: String) -> void: notices.append(text))
+    arabic_sim.roster.move_in(arabic_tenant, arabic_floor)
+    _check(notices.size() == 1 and notices[0].contains("كمال Hassanein") and arabic_tenant.name == "Kamal Hassanein",
+        "move-in notice uses the authored spelling but leaves the saved name untouched")
+    _check(blank.localize_saved_name("From Kamal Hassanein.", arabic_tenant.name) == "From كمال Hassanein.",
+        "filled prose from an older save uses the same name map")
     # Every given name against every family name, with a marker spelling on
     # every part, so a boundary that gets swallowed shows up as a name that is
     # not a name rather than as a spelling somebody has to notice years later.
@@ -569,7 +582,7 @@ func test_decade_soak(registry: DataRegistry) -> void:
     split_registry.names["ar"] = marker
     split_registry.set_locale("ar")
     var swallowed: Array = []
-    for first in split_registry.names.get("first_male", []):
+    for first in split_registry.names.get("first_male", []) + split_registry.names.get("first_female", []):
         for family in split_registry.names.get("family", []):
             var got := split_registry.name_text(str(first) + " " + str(family))
             var want := "[" + str(first) + "] [" + str(family) + "]"

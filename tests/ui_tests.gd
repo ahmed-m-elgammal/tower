@@ -34,6 +34,16 @@ func _money(report: Callable) -> void:
     UIDir.set_language("en")
     report.call("ui: money", UIDir.money("E£", 2940) == "E£ 2,940", "money reads E£ 2,940: %s" % UIDir.money("E£", 2940))
     report.call("ui: money", UIDir.money("E£", 0) == "E£ 0", "zero is a real figure")
+    var registry := DataRegistry.new()
+    registry.load_all()
+    var figures: Dictionary = registry.art["door_figures"]
+    var adjusted: Dictionary = figures.get("feet", {}).get("04", {})
+    report.call("ui: figure anchors", figures["foot"]["x"] == 32.0 and adjusted.get("frame_x", []) == [28.5, 28.5, 28.5, 27.5],
+        "figure 04 has authored per-frame anchors and does not change the rest of the cast")
+    UIDir.set_language("ar")
+    report.call("ui: money", UIDir.signed_money(UIDir.ARABIC_CURRENCY, 2400) == "\u2066+2,400\u2069 " + UIDir.ARABIC_CURRENCY,
+        "Arabic floor price isolates the plus with the digits")
+    UIDir.set_language("en")
     report.call("ui: money", UIDir.signed_money("E£", 80) == "E£ +80", "a gain keeps its sign")
     report.call("ui: money", UIDir.signed_money("E£", -120) == "E£ -120", "a loss keeps its sign")
     UIDir.set_language("ar")

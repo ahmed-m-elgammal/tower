@@ -90,10 +90,10 @@ func refresh(state: StateStore, registry: DataRegistry) -> void:
         })
     for entry in state.archive:
         entries.append({
-            "name": str(entry.get("name", "")),
+            "name": registry.name_text(str(entry.get("name", ""))),
             "years": "%d – %d" % [int(entry.get("moved_in_year", 0)), int(entry.get("closed_year", 0))],
             "line": "%s · floor %d" % [str(entry.get("job", "")), int(entry.get("floor", 0))],
-            "closing": str(entry.get("closing", "")),
+            "closing": registry.localize_saved_name(str(entry.get("closing", "")), str(entry.get("name", ""))),
             "note": _last_line(entry.get("history", [])),
             "open": false,
         })

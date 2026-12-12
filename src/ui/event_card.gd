@@ -63,7 +63,9 @@ func _ready() -> void:
 func open(instance: Dictionary, registry: DataRegistry, index: int = 0, count: int = 1) -> void:
     _instance = instance
     _title.text = str(instance.get("title", ""))
-    _body.text = str(instance.get("body", ""))
+    var tenant := Game.state.tenant(str(instance.get("tenant_id", "")))
+    var body := str(instance.get("body", ""))
+    _body.text = registry.localize_saved_name(body, tenant.name if tenant != null else "")
     _counter.text = UIStrings.text(registry, "ui.event.counter", {"index": index + 1, "count": count}).to_upper()
     _counter.visible = count > 1
     for child in _choices.get_children():

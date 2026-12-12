@@ -80,10 +80,10 @@
     "new_game": "ابدأ من جديد",
     "lived_one": "سنة واحدة هنا",
     "building_line": "{name} · {let} من {floors} مؤجّر",
-    "raise_floor": "+ دور · {amount}",
+    "raise_floor": "دور · {amount}",
     "row": {
       "empty": "فاضي",
-      "empty_hint": "دوس عشان تبني",
+      "empty_hint": "اضغط للبناء",
       "per_year": "{amount} في السنة",
       "problem": "محتاج قرار",
       "to_let": "للتأجير",

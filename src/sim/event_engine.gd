@@ -66,7 +66,7 @@ func resolve(state: StateStore, instance: Dictionary, choice_index: int) -> Dict
     var floor := state.floor(int(instance.get("floor", 0)))
     var tenant := state.tenant(str(instance.get("tenant_id", "")))
     var vars := {
-        "name": tenant.name if tenant != null else "",
+        "name": registry.name_text(tenant.name) if tenant != null else "",
         "floor": floor.number if floor != null else 0,
         "year": state.calendar_year(),
     }
@@ -163,10 +163,10 @@ func _instantiate(state: StateStore, definition: Dictionary, context: Dictionary
     var tenant: Tenant = context.get("tenant", null)
     var memory: Dictionary = context.get("memory", {})
     var vars := {
-        "name": tenant.name if tenant != null else "",
+        "name": registry.name_text(tenant.name) if tenant != null else "",
         "floor": floor.number if floor != null else 0,
         "year": state.calendar_year(),
-        "memory": str(memory.get("text", "")),
+        "memory": registry.localize_saved_name(str(memory.get("text", "")), tenant.name if tenant != null else ""),
         "memory_year": int(memory.get("year", 0)),
     }
     var options: Array = []

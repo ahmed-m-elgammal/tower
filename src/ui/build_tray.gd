@@ -39,6 +39,7 @@ func _ready() -> void:
     _hint.horizontal_alignment = UIDir.align_end()
     _raise = Button.new()
     _raise.text = ""
+    _raise.text_direction = UIDir.text_direction()
     _raise.custom_minimum_size = Vector2(260, 58)
     _raise.add_theme_font_size_override("font_size", 20)
     _raise.pressed.connect(func() -> void: raise_floor_pressed.emit())
@@ -108,6 +109,8 @@ func refresh(state: StateStore, registry: DataRegistry, selected_room: String) -
     var at_max := state.building.floors.size() >= int(building_cfg.get("max_floors", 13))
     _raise.visible = not at_max
     if not at_max:
-        _raise.text = UIStrings.text(registry, "ui.raise_floor", {"amount": UIDir.money(currency, Game.sim.floor_cost())})
-        _raise.disabled = state.money < Game.sim.floor_cost()
+        var price := Game.sim.floor_cost()
+        var amount := UIDir.signed_money(currency, price) if UIDir.is_rtl() else UIDir.money(currency, price)
+        _raise.text = UIStrings.text(registry, "ui.raise_floor", {"amount": amount})
+        _raise.disabled = state.money < price
     _end_day.disabled = state.game_over

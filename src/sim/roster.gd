@@ -26,7 +26,7 @@ func move_in(tenant: Tenant, floor: Floor) -> void:
     floor.tenant_id = tenant.id
     state.tenants[tenant.id] = tenant
     state.building.call_lift(floor.number)
-    notice.emit(registry.fmt("notices.moved_in", {"name": tenant.name, "floor": floor.number}))
+    notice.emit(registry.fmt("notices.moved_in", {"name": registry.name_text(tenant.name), "floor": floor.number}))
 
 
 func close(tenant: Tenant, floor: Floor, reason: String) -> void:
@@ -46,9 +46,9 @@ func close(tenant: Tenant, floor: Floor, reason: String) -> void:
     elif reason == "evicted":
         state.reputation = clampi(state.reputation + int((registry.reputation.get("deltas", {}) as Dictionary).get("evicted", 0)), 0, 100)
     if reason == "deceased":
-        notice.emit(registry.fmt("notices.tenant_died", {"name": tenant.name, "age": tenant.age}))
+        notice.emit(registry.fmt("notices.tenant_died", {"name": registry.name_text(tenant.name), "age": tenant.age}))
     else:
-        notice.emit(registry.fmt("notices.tenant_left", {"name": tenant.name, "floor": tenant.floor_number}))
+        notice.emit(registry.fmt("notices.tenant_left", {"name": registry.name_text(tenant.name), "floor": tenant.floor_number}))
 
 
 ## Fills a free floor with a child of the building. Used by the "daughter from 4B"

@@ -313,7 +313,7 @@ func _intent_collect_rent(payload: Dictionary) -> bool:
     tenant.rent_owed = 0
     tenant.mood = clampi(tenant.mood - 8, 0, 100)
     tenant.note(state.calendar_year(), registry.fmt("archive.arrears_collected"))
-    notice.emit(registry.fmt("notices.rent_collected", {"name": tenant.name, "amount": amount}))
+    notice.emit(registry.fmt("notices.rent_collected", {"name": registry.name_text(tenant.name), "amount": amount}))
     return true
 
 
@@ -351,7 +351,7 @@ func _post_step() -> void:
         tenant.mood = clampi(tenant.mood + int(consequence.get("mood", 0)), 0, 100)
         reputation_shift(int(consequence.get("reputation", 0)))
         tenant.remember(state.calendar_year(), "unanswered", str(consequence.get("text", "")))
-        notice.emit(registry.fmt("notices.post_consequence", {"name": tenant.name, "text": str(consequence.get("text", ""))}))
+        notice.emit(registry.fmt("notices.post_consequence", {"name": registry.name_text(tenant.name), "text": str(consequence.get("text", ""))}))
     var cfg: Dictionary = registry.post.get("arrival", {})
     if today - state.last_post_day < int(cfg.get("min_days_between", 8)):
         return

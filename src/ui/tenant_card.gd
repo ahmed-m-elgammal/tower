@@ -104,7 +104,7 @@ func open(tenant: Tenant, floor: Floor, registry: DataRegistry, calendar_year: i
         # The memory text is written to be read alone, and it already names its
         # year when the year matters. Appending the year again read as a stray
         # "· 1972" at the end of the line.
-        _memory.text = str(last.get("text", ""))
+        _memory.text = registry.localize_saved_name(str(last.get("text", "")), tenant.name)
     _animate_in()
 
 

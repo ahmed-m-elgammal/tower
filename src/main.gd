@@ -175,12 +175,21 @@ func _capture(args: PackedStringArray) -> void:
             letter_floor.room_id = "studio"
             letter_floor.rent = Rent.for_room(Game.registry, Game.state, "studio", 2, letter_floor.condition)
             var resident := Game.sim.factory.make_applicant(Game.state, letter_floor)
+            # Use the supplied household when reproducing a copy issue.
+            var name_option := args.find("--post-name")
+            if name_option >= 0 and name_option + 1 < args.size():
+                resident.name = args[name_option + 1]
+            var previous := Game.state.tenant(letter_floor.tenant_id)
+            if previous != null:
+                Game.state.tenants.erase(previous.id)
             Game.sim.roster.move_in(resident, letter_floor)
             Game.state.post.append({"floor": 2, "tenant_id": resident.id, "kind": "repair",
                 "opened_day": Game.sim._day_index(), "year": Game.state.calendar_year()})
             Game.sim._schedule_post_consequence(resident, Game.sim._post_kind("repair"), Game.sim._day_index())
         screen.refresh_now()
     for index in range(args.size()):
+        if args[index] == "--cast" and index + 1 < args.size():
+            screen.debug_show_lobby_cast(args[index + 1].split(","), args.has("--letter"))
         if args[index] == "--figures" and index + 1 < args.size():
             screen.debug_set_door_figures(args[index + 1].split(","))
     if args.has("--letter"):

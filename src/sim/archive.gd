@@ -12,7 +12,7 @@ func _init(p_registry: DataRegistry) -> void:
 func close_entry(state: StateStore, tenant: Tenant, reason: String) -> Dictionary:
     var year := state.calendar_year()
     var years := tenant.years_in_building(year)
-    var vars := {"name": tenant.name, "floor": tenant.floor_number, "year": year, "years": years}
+    var vars := {"name": registry.name_text(tenant.name), "floor": tenant.floor_number, "year": year, "years": years}
     var key := "archive.closing_" + reason
     var closing := registry.fmt(key, vars)
     if closing == key:
@@ -52,7 +52,7 @@ func open_entries(state: StateStore) -> Array:
             "years": tenant.years_in_building(state.calendar_year()),
             "reason": "open",
             "closing": registry.fmt("archive.closing_open", {
-                "name": tenant.name, "floor": tenant.floor_number, "year": tenant.moved_in_year,
+                "name": registry.name_text(tenant.name), "floor": tenant.floor_number, "year": tenant.moved_in_year,
             }),
             "memories": tenant.memories,
             "relations": tenant.relations,

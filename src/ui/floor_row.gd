@@ -157,7 +157,7 @@ func _build() -> void:
     margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
     margin.add_theme_constant_override("margin_left", 16)
     margin.add_theme_constant_override("margin_right", 16)
-    margin.add_theme_constant_override("margin_top", 54)
+    margin.add_theme_constant_override("margin_top", 40 if UIDir.is_rtl() else 54)
     margin.add_theme_constant_override("margin_bottom", 8)
     add_child(margin)
 

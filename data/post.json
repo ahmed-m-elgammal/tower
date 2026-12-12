@@ -25,7 +25,7 @@
         {
           "id": "send_porter",
           "label": "Send the porter up to look at it",
-          "label_ar": "أرسل الفراش للفحص",
+          "label_ar": "أرسل الفرّاش للفحص",
           "cost": 25,
           "mood": 2,
           "reputation": 0,

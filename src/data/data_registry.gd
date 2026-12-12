@@ -223,6 +223,12 @@ func name_text(full_name: String) -> String:
     return full_name
 
 
+## Older saves already contain filled-in prose. Repair only the exact saved
+## household name, leaving the rest of the sentence unchanged.
+func localize_saved_name(text: String, full_name: String) -> String:
+    return text.replace(full_name, name_text(full_name)) if not full_name.is_empty() else text
+
+
 func _spelled(spellings: Dictionary, key: String, fallback: String) -> String:
     var value := str(spellings.get(key, ""))
     return value if value != "" else fallback
