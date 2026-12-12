@@ -10,16 +10,34 @@ func _ready() -> void:
         _show_boot_error(Game.boot_error)
         return
     var args := OS.get_cmdline_user_args()
-    # Reading direction comes from data; the flag exists for the RTL proof capture.
+    # Reading direction comes from data; the two flags exist for the language
+    # captures, and both go through the same UIStrings path the game uses.
     if Game.registry != null:
         UIDir.set_language(str(Game.registry.economy.get("language", "en")))
-    if args.has("--rtl"):
+    if args.has("--ar"):
+        UIDir.set_language("ar")
+        _load_arabic_strings()
+    elif args.has("--rtl"):
         UIDir.force_rtl = true
     screen = TowerScreen.new()
     add_child(screen)
     screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     if args.has("--shot"):
         _capture(args)
+
+
+## The Arabic mirror, loaded for the language capture. A real locale switch
+## belongs to the core: it would read this file once at boot.
+func _load_arabic_strings() -> void:
+    var path := "res://data/strings.ar.json"
+    var file := FileAccess.open(path, FileAccess.READ)
+    if file == null:
+        push_warning("THE TOWER: no Arabic strings at " + path)
+        return
+    var parsed: Variant = JSON.parse_string(file.get_as_text())
+    file.close()
+    if typeof(parsed) == TYPE_DICTIONARY:
+        UIStrings.apply_overrides(parsed)
 
 
 func _show_boot_error(message: String) -> void:

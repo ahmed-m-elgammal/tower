@@ -38,7 +38,7 @@ func _ready() -> void:
 func setup(room: Dictionary, currency: String) -> void:
     room_id = str(room.get("id", ""))
     _swatch.color = Color(str(room.get("tint", "#d9a66c")))
-    _title.text = str(room.get("label", "")).to_upper()
+    _title.text = UIStrings.field(room, "label").to_upper()
     _cost.text = UIDir.money(currency, int(room.get("cost", 0)))
     if bool(room.get("let", false)):
         _note.text = UIStrings.text(Game.registry, "ui.room.rents", {

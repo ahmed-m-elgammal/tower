@@ -68,7 +68,7 @@ func open(instance: Dictionary, registry: DataRegistry, index: int = 0, count: i
     _counter.visible = count > 1
     for child in _choices.get_children():
         child.queue_free()
-    var currency := str(registry.economy.get("currency", ""))
+    var currency := UIStrings.currency(registry)
     var money := Game.state.money
     var options: Array = instance.get("options", [])
     for option_index in range(options.size()):

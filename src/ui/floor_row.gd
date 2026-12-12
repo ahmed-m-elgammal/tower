@@ -119,7 +119,7 @@ func refresh(floor: Floor, tenant: Tenant, registry: DataRegistry, has_event: bo
         _alert.visible = false
         return
 
-    _rent.text = UIDir.money(str(registry.economy.get("currency", "")), floor.rent)
+    _rent.text = UIDir.money(UIStrings.currency(registry), floor.rent)
     _rent.add_theme_color_override("font_color", UITheme.INK)
     _rent_caption.text = UIStrings.text(registry, "ui.row.per_year")
     _alert.text = UIStrings.text(registry, "ui.row.problem").to_upper()
@@ -128,16 +128,16 @@ func refresh(floor: Floor, tenant: Tenant, registry: DataRegistry, has_event: bo
     if tenant != null:
         _name.text = tenant.name
         _name.add_theme_color_override("font_color", UITheme.INK)
-        _job.text = "%s · %d" % [tenant.job, tenant.age]
+        _job.text = "%s · %d" % [UIStrings.job(registry, tenant.archetype_id, tenant.job), tenant.age]
         if tenant.rent_owed > 0:
             _job.text += "  ·  " + UIStrings.text(registry, "ui.row.owes", {
-                "amount": UIDir.money(str(registry.economy.get("currency", "")), tenant.rent_owed),
+                "amount": UIDir.money(UIStrings.currency(registry), tenant.rent_owed),
             })
             _job.add_theme_color_override("font_color", UITheme.ALERT)
         else:
             _job.add_theme_color_override("font_color", UITheme.INK_SOFT)
     else:
-        _name.text = str(room.get("label", "")).to_upper()
+        _name.text = UIStrings.field(room, "label").to_upper()
         _name.add_theme_color_override("font_color", UITheme.INK_SOFT)
         _job.text = UIStrings.text(registry, "ui.row.to_let")
         _job.add_theme_color_override("font_color", UITheme.INK_SOFT)

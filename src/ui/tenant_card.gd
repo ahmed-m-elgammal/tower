@@ -81,16 +81,16 @@ func _ready() -> void:
 
 func open(tenant: Tenant, floor: Floor, registry: DataRegistry, calendar_year: int) -> void:
     _tenant = tenant
-    _currency = str(registry.economy.get("currency", ""))
+    _currency = UIStrings.currency(registry)
     _portrait.setup(tenant.name, UITheme.CLAY)
     _name.text = tenant.name
     _sub.text = UIStrings.text(registry, "ui.card.floor_line", {
-        "job": tenant.job, "age": tenant.age, "floor": floor.number,
+        "job": UIStrings.job(registry, tenant.archetype_id, tenant.job), "age": tenant.age, "floor": floor.number,
     })
     var years := maxi(1, calendar_year - tenant.moved_in_year)
-    _years.text = registry.fmt("ui.lived_one" if years == 1 else "ui.lived", {"years": years})
+    _years.text = UIStrings.text(registry, "ui.lived_one" if years == 1 else "ui.lived", {"years": years})
     if tenant.rent_owed > 0:
-        _owes.text = registry.fmt("ui.rent_owed", {"amount": UIDir.money(_currency, tenant.rent_owed)})
+        _owes.text = UIStrings.text(registry, "ui.rent_owed", {"amount": UIDir.money(_currency, tenant.rent_owed)})
         _owes.add_theme_color_override("font_color", UITheme.ALERT)
         _collect.visible = true
     else:
@@ -98,7 +98,7 @@ func open(tenant: Tenant, floor: Floor, registry: DataRegistry, calendar_year: i
         _owes.add_theme_color_override("font_color", UITheme.OK)
         _collect.visible = false
     if tenant.memories.is_empty():
-        _memory.text = registry.fmt("ui.no_memories")
+        _memory.text = UIStrings.text(registry, "ui.no_memories")
     else:
         var last: Dictionary = tenant.memories[tenant.memories.size() - 1]
         # The memory text is written to be read alone, and it already names its
