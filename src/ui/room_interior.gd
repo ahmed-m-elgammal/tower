@@ -76,9 +76,10 @@ func _draw_wall_depth(w: float, h: float) -> void:
 
 func _draw_window(w: float, h: float, frame: Rect2, with_tenant: bool) -> void:
     if occupied:
-        draw_rect(frame.grow(9.0), Color(light.window_glow, 0.10), true)
-    draw_rect(frame, Color(UITheme.INK, 0.34), true)
-    var inner := frame.grow(-4.0)
+        draw_rect(frame.grow(14.0), Color(light.window_glow, 0.07), true)
+        draw_rect(frame.grow(7.0), Color(light.window_glow, 0.12), true)
+    draw_rect(frame, Color(UITheme.INK, 0.42), true)
+    var inner := frame.grow(-5.0)
     var gap := 4.0
     var cell := Vector2((inner.size.x - gap) * 0.5, (inner.size.y - gap) * 0.5)
     var rng := RandomNumberGenerator.new()
@@ -89,10 +90,18 @@ func _draw_window(w: float, h: float, frame: Rect2, with_tenant: bool) -> void:
             var lit := occupied and rng.randf() < 0.70 + light.lit_bias * 0.30
             draw_rect(pane, light.pane(not lit), true)
             if lit:
+                draw_rect(pane.grow(-3.0), Color("#fff0cd", 0.22), true)
+                draw_rect(Rect2(pane.position.x, pane.position.y + pane.size.y * 0.72, pane.size.x, pane.size.y * 0.28),
+                    Color(light.window_glow, 0.30), true)
+            if lit:
                 draw_rect(Rect2(pane.position + Vector2(0, pane.size.y * 0.5),
                     Vector2(pane.size.x, pane.size.y * 1.9)), Color(light.window_glow, 0.12), true)
     draw_rect(Rect2(inner.position.x + inner.size.x * 0.5 - 2.0, inner.position.y, 4.0, inner.size.y),
-        Color(UITheme.INK, 0.24), true)
+        Color(UITheme.INK, 0.30), true)
+    draw_rect(Rect2(inner.position.x, inner.position.y + inner.size.y * 0.5 - 2.0, inner.size.x, 4.0),
+        Color(UITheme.INK, 0.30), true)
+    draw_rect(Rect2(frame.position.x - 6.0, frame.position.y + frame.size.y, frame.size.x + 12.0, 6.0),
+        Color(UITheme.CREAM, 0.42), true)
     if with_tenant and occupied:
         var head := Vector2(inner.position.x + inner.size.x * 0.5, inner.position.y + inner.size.y * 0.52)
         draw_circle(head, minf(cell.x, cell.y) * 0.22, Color(UITheme.INK, 0.55))
@@ -140,12 +149,14 @@ func _draw_balcony(w: float, h: float) -> void:
     for index in range(plants):
         var x := w * (0.06 + 0.16 * float(index)) + rng.randf_range(-8.0, 8.0)
         var top := rail_y - 4.0
-        draw_rect(Rect2(x - 8.0, top, 16.0, 12.0), Color(UITheme.BRICK, 0.85), true)
-        for leaf_index in range(3):
-            var angle := -1.1 + 0.55 * float(leaf_index)
-            var tip := Vector2(x + sin(angle) * 24.0, top - 16.0 - cos(angle) * 26.0)
-            draw_line(Vector2(x, top), tip, leaf, 5.0)
-            draw_circle(tip, 7.0, leaf)
+        draw_rect(Rect2(x - 10.0, top, 20.0, 14.0), Color(UITheme.BRICK, 0.90), true)
+        draw_rect(Rect2(x - 11.0, top, 22.0, 4.0), Color(UITheme.BRICK_LIGHT, 0.95), true)
+        for leaf_index in range(4):
+            var angle := -1.35 + 0.55 * float(leaf_index)
+            var tip := Vector2(x + sin(angle) * 26.0, top - 18.0 - cos(angle) * 30.0)
+            draw_line(Vector2(x, top), tip, leaf.darkened(0.12), 4.0)
+            draw_circle(tip, 8.0, leaf)
+            draw_circle(tip + Vector2(-4.0, 3.0), 5.0, leaf.darkened(0.08))
     if floor_number % 3 == 0:
         draw_line(Vector2(w * 0.66, rail_y - 2.0), Vector2(w * 0.66, rail_y - 26.0), Color(UITheme.INK, 0.22), 2.0)
         draw_rect(Rect2(w * 0.66 - 16.0, rail_y - 30.0, 32.0, 12.0), Color(UITheme.CREAM, 0.35), true)

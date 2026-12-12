@@ -3,15 +3,15 @@ extends RefCounted
 ## Time of day and decade, reduced to one light state. The tower is lit from
 ## outside, so sky, walls and windows agree with each other. Pure values.
 
-const MORNING := {"top": "#8fb4d6", "bottom": "#f8dcb4", "haze": "#f6d3a4",
-    "glow": "#fff3d6", "wall": "#b97049", "shade": "#8f4c2e",
-    "sil": "#7d7a92", "lit": "#ffc877"}
-const NOON := {"top": "#7fa8ce", "bottom": "#f3d4a4", "haze": "#f0d7b3",
-    "glow": "#fff6e2", "wall": "#b2653f", "shade": "#8a4728",
-    "sil": "#79758e", "lit": "#ffc46b"}
-const DUSK := {"top": "#5b5f8c", "bottom": "#f4b183", "haze": "#f2a273",
-    "glow": "#ffd9a0", "wall": "#a85a38", "shade": "#7d3f26",
-    "sil": "#5a5470", "lit": "#ffbd63"}
+const MORNING := {"top": "#83a9d0", "bottom": "#f9d9a9", "haze": "#f7cb98",
+    "glow": "#fff1cd", "wall": "#b76a44", "shade": "#8b492a",
+    "sil": "#78748d", "lit": "#ffc06a"}
+const NOON := {"top": "#6d92c2", "bottom": "#f6c98f", "haze": "#f4b878",
+    "glow": "#ffeecb", "wall": "#ab5c38", "shade": "#82411f",
+    "sil": "#736e88", "lit": "#ffc061"}
+const DUSK := {"top": "#4d4d82", "bottom": "#f2a06a", "haze": "#ef9463",
+    "glow": "#ffd49a", "wall": "#a0522f", "shade": "#733722",
+    "sil": "#4f4968", "lit": "#ffb44f"}
 const EVENING := {"top": "#2a3054", "bottom": "#7a5570", "haze": "#9a6470",
     "glow": "#f5c98f", "wall": "#8f4c30", "shade": "#653222",
     "sil": "#2f2c44", "lit": "#ffb85c"}
