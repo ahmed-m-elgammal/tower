@@ -385,6 +385,8 @@ func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
                 for person in state.pending.get(door_floor, []) if door_floor > 0 else []:
                     var shown: Dictionary = (person as Dictionary).duplicate()
                     shown["name"] = registry.name_text(str(shown.get("name", "")))
+                    if not shown.has("figure"):
+                        shown["figure"] = ArtLibrary.door_figure_for(str(shown.get("id", "")))
                     waiting.append(shown)
                 strip.refresh(light, str(state.building.name), state.building.lift_floor,
                     state.tenants.size(), floor.condition, waiting, door_floor)
@@ -581,6 +583,15 @@ func debug_open_event() -> void:
 
 func debug_open_archive() -> void:
     _open_archive()
+
+
+## A capture hook: which figures stand at the door, in slot order.
+func debug_set_door_figures(ids: Array) -> void:
+    var door_floor := _applicant_floor()
+    var waiting: Array = Game.state.pending.get(door_floor, [])
+    for index in range(mini(ids.size(), waiting.size())):
+        (waiting[index] as Dictionary)["figure"] = str(ids[index])
+    refresh_now()
 
 
 ## The lowest floor with people waiting at the door. They queue at the street,

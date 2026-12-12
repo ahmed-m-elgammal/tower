@@ -180,6 +180,9 @@ func _capture(args: PackedStringArray) -> void:
                 "opened_day": Game.sim._day_index(), "year": Game.state.calendar_year()})
             Game.sim._schedule_post_consequence(resident, Game.sim._post_kind("repair"), Game.sim._day_index())
         screen.refresh_now()
+    for index in range(args.size()):
+        if args[index] == "--figures" and index + 1 < args.size():
+            screen.debug_set_door_figures(args[index + 1].split(","))
     if args.has("--letter"):
         screen.debug_open_letter()
     if args.has("--rain"):

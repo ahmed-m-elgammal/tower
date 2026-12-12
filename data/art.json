@@ -1026,7 +1026,10 @@
       "y": 188
     },
     "files": {
-      "01": "assets/art/door-figure-01.png"
+      "01": "assets/art/door-figure-01.png",
+      "03": "assets/art/door-figure-03.png",
+      "04": "assets/art/door-figure-04.png",
+      "02": "assets/art/door-figure-02.png"
     },
     "tints": [
       [

@@ -534,16 +534,30 @@ func test_decade_soak(registry: DataRegistry) -> void:
     name_registry.load_all()
     var spellings: Dictionary = name_registry.names.get("ar", {})
     _check(spellings.size() >= 200, "every name part has a slot for its Arabic spelling: %d" % spellings.size())
-    # The mechanism, proved with one spelling written here rather than in data:
-    # the spelling file is the parent's to author, but the wiring has to work the
-    # day the first value lands in it.
-    (name_registry.names["ar"] as Dictionary)["Kamal"] = "كمال"
-    name_registry.set_locale("ar")
-    _check(name_registry.name_text("Kamal Hassanein") == "كمال Hassanein",
-        "a spelled part comes back in Arabic and an unspelled one stays Latin")
-    _check(name_registry.name_text("Abdel Aziz Hassanein") == "Abdel Aziz Hassanein",
-        "a part with no spelling is never guessed at, even a two-word one")
-
+    var unspelled := 0
+    for key in spellings.keys():
+        if str(spellings[key]).strip_edges() == "":
+            unspelled += 1
+    print("  name spellings: %d keys, %d still empty" % [spellings.size(), unspelled])
+    # The mechanism, proved on a copy with the spellings taken out, so it holds
+    # whether the map is empty or full: a spelled part is used, an unspelled one
+    # keeps its Latin rather than being guessed.
+    var blank := DataRegistry.new()
+    blank.load_all()
+    var cleared: Dictionary = {}
+    for key in (blank.names.get("ar", {}) as Dictionary).keys():
+        cleared[str(key)] = ""
+    blank.names["ar"] = cleared
+    blank.set_locale("ar")
+    _check(blank.name_text("Kamal Hassanein") == "Kamal Hassanein",
+        "with no spelling at all, a name stays Latin rather than being guessed")
+    blank.names["ar"]["Kamal"] = "كمال"
+    _check(blank.name_text("Kamal Hassanein") == "كمال Hassanein",
+        "one spelled part changes that part and leaves the rest alone")
+    if not spellings.is_empty() and str(spellings.get("Kamal", "")) != "":
+        name_registry.set_locale("ar")
+        _check(name_registry.name_text("Kamal Hassanein").begins_with(str(spellings["Kamal"])),
+            "the real map is what the game uses: %s" % name_registry.name_text("Kamal Hassanein"))
     # Every given name against every family name, with a marker spelling on
     # every part, so a boundary that gets swallowed shows up as a name that is
     # not a name rather than as a spelling somebody has to notice years later.

@@ -102,6 +102,23 @@ static func door_figure_texture(figure_id: String) -> Texture2D:
     return _texture(str(files.get(figure_id, "")))
 
 
+## Which figures have landed, in order.
+static func door_figure_ids() -> Array:
+    var files: Dictionary = (data().get("door_figures", {}) as Dictionary).get("files", {})
+    var ids: Array = files.keys()
+    ids.sort()
+    return ids
+
+
+## Which figure stands for a given person, until the archetype table is authored.
+## Stable per tenant id, so the same household is the same figure every time.
+static func door_figure_for(tenant_id: String) -> String:
+    var ids := door_figure_ids()
+    if ids.is_empty():
+        return ""
+    return str(ids[absi(tenant_id.hash()) % ids.size()])
+
+
 static func door_figure_frame(figure_id: String, frame: int) -> AtlasTexture:
     var tex := door_figure_texture(figure_id)
     if tex == null:

@@ -107,7 +107,8 @@ func _draw() -> void:
             # A painted figure when one has landed, and the drawn stand-in
             # until then. Both stand on the same anchor, so swapping the art in
             # does not move anybody.
-            var art := ArtLibrary.door_figure_frame("01", 0)
+            var figure_id := str(person.get("figure", "01"))
+            var art := ArtLibrary.door_figure_frame(figure_id, 0)
             if art != null:
                 var fig_size := ArtLibrary.door_figure_size()
                 var fig_foot := ArtLibrary.door_figure_foot()
