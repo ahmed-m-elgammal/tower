@@ -11,7 +11,7 @@
       "label": "A repair",
       "label_ar": "تصليح",
       "body": "{name} writes that the window in the {room} no longer closes and the rain comes in, and asks whether it can be seen to.",
-      "body_ar": "من {name}: شباك {room} مش بيقفل والشتا بيدخل منه. ينفع يتصلح؟",
+      "body_ar": "من {name}: شباك ال{room} مش بيقفل والشتا بيدخل منه. ينفع يتصلح؟",
       "cost": 90,
       "ignore": {
         "delay_days": 30,
@@ -19,7 +19,7 @@
         "reputation": -3,
         "condition": -6,
         "text": "the window in the {room} was never seen to, and the damp got into the wall",
-        "text_ar": "شباك {room} فضل زي ما هو، والرطوبة وصلت للحيطة."
+        "text_ar": "شباك ال{room} فضل زي ما هو، والرطوبة وصلت للحيطة."
       },
       "answers": [
         {

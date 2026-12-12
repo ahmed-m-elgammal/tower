@@ -501,3 +501,29 @@ func test_decade_soak(registry: DataRegistry) -> void:
         if str(memory.get("kind", "")) == "unanswered":
             memory_found = true
     _check(memory_found, "and it is remembered by the household, not just a number")
+
+    # Every string that takes {room} must be complete once a real room type is
+    # in it, in both locales, or the letter reads with a placeholder in it years
+    # after anyone would look.
+    var post_file := FileAccess.open("res://data/post.json", FileAccess.READ)
+    var post_data: Dictionary = JSON.parse_string(post_file.get_as_text()) if post_file != null else {}
+    var room_words: Array = ["studio", "shop", "workshop", "lobby"]
+    var unfilled: Array = []
+    for kind in post_data.get("kinds", []):
+        var texts: Array = []
+        for key in ["body", "body_ar", "ignore"]:
+            if key == "ignore":
+                texts.append(str((kind.get("ignore", {}) as Dictionary).get("text", "")))
+                texts.append(str((kind.get("ignore", {}) as Dictionary).get("text_ar", "")))
+            else:
+                texts.append(str(kind.get(key, "")))
+        for answer in kind.get("answers", []):
+            texts.append(str(answer.get("outcome", "")))
+            texts.append(str(answer.get("outcome_ar", "")))
+        for text in texts:
+            var source := str(text)
+            for room_word in room_words:
+                var filled: String = source.replace("{name}", "X").replace("{room}", str(room_word))
+                if filled.contains("{"):
+                    unfilled.append(filled)
+    _check(unfilled.is_empty(), "every post string is complete with a real room type in it: %s" % str(unfilled))
