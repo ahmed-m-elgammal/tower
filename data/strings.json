@@ -84,7 +84,7 @@
     },
     "card": {
       "paid_up": "Rent paid up",
-      "floor_line": "Floor {floor} · {years} here",
+      "floor_line": "Floor {floor}",
       "pinned": "Remembered"
     },
     "event": {

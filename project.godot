@@ -9,7 +9,7 @@ config/name="The Tower"
 config/description="One column, one thumb, sixty years, and every floor has a life in it."
 run/main_scene="res://src/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://assets/art/app-icon.png"
 
 [autoload]
 

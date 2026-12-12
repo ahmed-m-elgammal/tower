@@ -103,7 +103,7 @@
     },
     "card": {
       "paid_up": "الإيجار مدفوع",
-      "floor_line": "الدور {floor} · {years} هنا",
+      "floor_line": "الطابق {floor}",
       "pinned": "محفوظة"
     },
     "event": {

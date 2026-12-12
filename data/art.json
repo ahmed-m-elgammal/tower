@@ -354,5 +354,22 @@
       ]
     ],
     "note": "Portrait chosen by the tenant's age band and gender. Gender is a simulation attribute set when the name is drawn, not a content field."
+  },
+  "title": {
+    "path": "assets/art/title-screen.png",
+    "size": [
+      1080,
+      2340
+    ],
+    "sky_band_above_roof": 440,
+    "street_below_pct": 90,
+    "note": "1.40x LANCZOS upscale from a 772x1672 crop. Never scale it up further; never use it as a source for other art."
+  },
+  "icon": {
+    "path": "assets/art/app-icon.png",
+    "size": [
+      1024,
+      1024
+    ]
   }
 }
