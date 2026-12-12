@@ -40,13 +40,27 @@ static func band_id_for(room_id: String, floor_number: int) -> String:
     if variants.is_empty():
         variants = (data().get("band_for_room", {}) as Dictionary).get("empty", [])
     var files: Dictionary = data().get("band_files", {})
-    var usable: Array = []
-    for variant in variants:
-        if ResourceLoader.exists(_res(str(files.get(variant, "")))):
-            usable.append(str(variant))
-    if usable.is_empty():
+    # The cycle keeps its length even while a file is missing: the floor whose
+    # turn it is draws the coded interior rather than repeating the floor below,
+    # and the swap is a file landing, not a code change.
+    var picked := str(variants[(floor_number - 1) % variants.size()])
+    if not ResourceLoader.exists(_res(str(files.get(picked, "")))):
         return ""
-    return str(usable[(floor_number - 1) % usable.size()])
+    return picked
+
+
+## The window openings of a band, in design pixels. The plate needs none of
+## this, but glow is drawn into the glass, so it does.
+static func glazing_rects(band_id: String) -> Array:
+    var scale := float((data().get("row", {}) as Dictionary).get("band_scale", 0.5))
+    var table: Dictionary = data().get("glazing", {})
+    var out: Array = []
+    for row in (table.get(band_id, []) as Array):
+        var pixels: Dictionary = (row as Dictionary).get("pixels", {})
+        out.append(Rect2(
+            float(pixels.get("x", 0)) * scale, float(pixels.get("y", 0)) * scale,
+            float(pixels.get("w", 0)) * scale, float(pixels.get("h", 0)) * scale))
+    return out
 
 
 static func band_texture(band_id: String) -> Texture2D:

@@ -8,6 +8,37 @@ signal tapped(floor_number: int)
 
 var floor_number: int = 0
 
+## Everything the atmosphere pass draws sits here, in one node, so a floor row
+## stays one draw pass per effect rather than a pile of children.
+class Overlay:
+    extends Control
+
+    var glow_rects: Array = []
+    var glow_color: Color = Color("#fff4dc")
+    var glow_strength: float = 0.0
+    var wear_density: float = 0.0
+    var wear_tint: Color = Color("#6b5f53")
+    var seed_value: int = 7
+
+    func _ready() -> void:
+        mouse_filter = Control.MOUSE_FILTER_IGNORE
+        set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+    func _draw() -> void:
+        if wear_density > 0.0:
+            draw_rect(Rect2(Vector2.ZERO, size), Color(wear_tint, wear_density * 0.30), true)
+            var rng := RandomNumberGenerator.new()
+            rng.seed = seed_value
+            for index in range(int(wear_density * 90.0)):
+                var spot := Vector2(rng.randf() * size.x, rng.randf() * size.y)
+                var edge := rng.randf_range(2.0, 8.0)
+                draw_rect(Rect2(spot, Vector2(edge, edge * 0.6)), Color(wear_tint, wear_density * 0.45), true)
+        if glow_strength > 0.0:
+            for rect in glow_rects:
+                draw_rect(rect, Color(glow_color, glow_strength * 0.5), true)
+
+
+var _overlay: Overlay
 var _interior: RoomInterior
 var _sky: TextureRect
 var _band: TextureRect
@@ -44,6 +75,9 @@ func _build() -> void:
     _band.visible = false
     _band.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(_band)
+
+    _overlay = Overlay.new()
+    add_child(_overlay)
 
     _interior = RoomInterior.new()
     add_child(_interior)
@@ -121,7 +155,7 @@ func _build() -> void:
 func refresh(floor: Floor, tenant: Tenant, registry: DataRegistry, has_event: bool, selected: bool, light: UILight) -> void:
     floor_number = floor.number
     _plate.text = str(floor.number)
-    _apply_art(floor, registry)
+    _apply_art(floor, registry, light)
 
     var room := registry.room(floor.room_id)
     var built := not room.is_empty()
@@ -180,7 +214,7 @@ func _gui_input(event: InputEvent) -> void:
 ## Painted art, when it is there: a band for the room, a city plate behind its
 ## glazing. When a band is missing the coded interior draws instead, so the game
 ## never depends on a file that has not landed.
-func _apply_art(floor: Floor, registry: DataRegistry) -> void:
+func _apply_art(floor: Floor, registry: DataRegistry, light: UILight) -> void:
     var room_id := floor.room_id if floor.is_built() else "empty"
     var band_id := ArtLibrary.band_id_for(room_id, floor.number)
     var band := ArtLibrary.band_texture(band_id)
@@ -188,6 +222,23 @@ func _apply_art(floor: Floor, registry: DataRegistry) -> void:
     _band.visible = band != null
     _band.flip_h = UIDir.is_rtl()
     _interior.visible = band == null
+
+    _overlay.seed_value = floor.number * 977
+    if Atmosphere.enabled("window_glow"):
+        var glow := Atmosphere.glow(light.phase)
+        _overlay.glow_rects = ArtLibrary.glazing_rects(band_id)
+        _overlay.glow_color = glow["color"]
+        _overlay.glow_strength = float(glow["strength"])
+    else:
+        _overlay.glow_rects = []
+        _overlay.glow_strength = 0.0
+    if Atmosphere.enabled("weathering") and floor.is_built():
+        var wear := Atmosphere.wear(_first_year(registry), state_year(registry), _last_year(registry))
+        _overlay.wear_density = float(wear["density"])
+        _overlay.wear_tint = wear["tint"]
+    else:
+        _overlay.wear_density = 0.0
+    _overlay.queue_redraw()
 
     var plate := ArtLibrary.plate_texture(registry, state_year(registry))
     _sky.texture = plate
@@ -201,6 +252,14 @@ func _apply_art(floor: Floor, registry: DataRegistry) -> void:
     _sky.position = Vector2(rect.position.x + offset, rect.position.y)
     _sky.size = rect.size
     _sky.flip_h = floor.number % 2 == 0
+
+
+func _first_year(registry: DataRegistry) -> int:
+    return int((registry.eras[0] as Dictionary).get("from_calendar_year", 1972)) if not registry.eras.is_empty() else 1972
+
+
+func _last_year(registry: DataRegistry) -> int:
+    return int((registry.eras[registry.eras.size() - 1] as Dictionary).get("from_calendar_year", 2028)) if not registry.eras.is_empty() else 2028
 
 
 ## The calendar year is the row's business only through the plate, so it is set

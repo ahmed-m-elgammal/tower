@@ -13,6 +13,7 @@ const DATA_FILES: Array[String] = [
     "strings.json",
     "reputation.json",
     "art.json",
+    "atmosphere.json",
 ]
 
 const KNOWN_EFFECT_OPS: Array[String] = [
@@ -35,6 +36,8 @@ var reputation: Dictionary = {}
 ## Presentation data: which painted file a floor wears. Loaded here because the
 ## UI layer never touches the filesystem itself.
 var art: Dictionary = {}
+## Light, weather and wear: every number the atmosphere layer draws with.
+var atmosphere: Dictionary = {}
 var locale: String = "en"
 var _strings_english: Dictionary = {}
 
@@ -82,6 +85,8 @@ func _assign(file_name: String, parsed: Variant) -> void:
         "strings.json":
             strings = parsed
             _strings_english = parsed
+        "atmosphere.json":
+            atmosphere = parsed as Dictionary
         "art.json":
             art = parsed as Dictionary
         "reputation.json":
