@@ -23,7 +23,7 @@ func _ready() -> void:
 
 
 func setup(p_light: UILight, p_tint: Color, p_kind: String, p_occupied: bool, p_floor: int, p_problem: bool, p_selected: bool) -> void:
-    var key := "%d|%s|%s|%s|%s|%s|%s|%s" % [
+    var key := "%d|%s|%s|%s|%s|%s|%s" % [
         p_floor, p_tint.to_html(), p_kind, str(p_occupied), str(p_problem), str(p_selected),
         p_light.wall.to_html() + p_light.window_glow.to_html() + str(snappedf(p_light.phase, 0.02)),
     ]
