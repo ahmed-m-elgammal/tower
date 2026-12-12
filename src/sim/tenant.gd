@@ -13,6 +13,9 @@ var job: String = ""
 var archetype_id: String = ""
 var floor_number: int = 0
 var moved_in_year: int = 0
+## Which cast figure this household wears, fixed the moment they are rolled so
+## the person at the door and the person in the archive are the same one.
+var figure: String = ""
 var rent_owed: int = 0
 var mood: int = 60
 var status: String = "active"
@@ -55,6 +58,7 @@ func to_dict() -> Dictionary:
         "archetype_id": archetype_id,
         "floor_number": floor_number,
         "moved_in_year": moved_in_year,
+        "figure": figure,
         "rent_owed": rent_owed,
         "mood": mood,
         "status": status,
@@ -78,6 +82,7 @@ static func from_dict(data: Dictionary) -> Tenant:
     t.archetype_id = str(data.get("archetype_id", ""))
     t.floor_number = int(data.get("floor_number", 0))
     t.moved_in_year = int(data.get("moved_in_year", 0))
+    t.figure = str(data.get("figure", ""))
     t.rent_owed = int(data.get("rent_owed", 0))
     t.mood = int(data.get("mood", 60))
     t.offer_rent = int(data.get("offer_rent", 0))

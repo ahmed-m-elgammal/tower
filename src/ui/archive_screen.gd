@@ -5,6 +5,7 @@ extends PanelContainer
 
 signal closed
 
+var _registry: DataRegistry
 var _list: VBoxContainer
 var _count: Label
 var _subtitle: Label
@@ -76,6 +77,7 @@ func _ready() -> void:
 
 
 func refresh(state: StateStore, registry: DataRegistry) -> void:
+    _registry = registry
     for child in _list.get_children():
         child.queue_free()
     var entries: Array = []
@@ -83,6 +85,7 @@ func refresh(state: StateStore, registry: DataRegistry) -> void:
         entries.append({
             "id": tenant.id,
             "gender": tenant.gender,
+            "figure": tenant.figure,
             "name": registry.name_text(tenant.name),
             "years": "%d – " % tenant.moved_in_year,
             "line": "%s · floor %d" % [UIStrings.job(registry, tenant.archetype_id, tenant.job), tenant.floor_number],
@@ -94,6 +97,7 @@ func refresh(state: StateStore, registry: DataRegistry) -> void:
         entries.append({
             "id": str(entry.get("id", "")),
             "gender": str(entry.get("gender", "")),
+            "figure": str(entry.get("figure", "")),
             "name": registry.name_text(str(entry.get("name", ""))),
             "years": "%d – %d" % [int(entry.get("moved_in_year", 0)), int(entry.get("closed_year", 0))],
             "line": "%s · floor %d" % [str(entry.get("job", "")), int(entry.get("floor", 0))],
@@ -126,7 +130,7 @@ func _entry_row(entry: Dictionary) -> HBoxContainer:
     var badge := PortraitBadge.new()
     badge.custom_minimum_size = Vector2(56, 56)
     badge.setup(str(entry["name"]), UITheme.BRICK if not bool(entry["open"]) else UITheme.CLAY, null,
-        ArtLibrary.door_figure_bust(ArtLibrary.door_figure_for(str(entry.get("id", "")), str(entry.get("gender", "")))),
+        ArtLibrary.door_figure_bust(_registry.figure_of(str(entry.get("id", "")), str(entry.get("gender", "")), str(entry.get("figure", "")))),
         ArtLibrary.door_tint(str(entry.get("id", ""))))
     gutter.add_child(years)
     gutter.add_child(badge)

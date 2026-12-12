@@ -455,6 +455,51 @@ func test_decade_soak(registry: DataRegistry) -> void:
     _check(admitted and door_state.active_tenants().size() == 1, "picking one at the door moves them in")
     _check((door_state.pending.get(3, []) as Array).size() == 1, "the other one is still standing there")
 
+    # The figure is settled at the door, so the person the player let in is the
+    # person the archive shows, including the one moved off a duplicate.
+    var cast_state := StateStore.create_new(registry, 77)
+    var cast_sim := Simulation.new(cast_state, registry)
+    var cast_floor := cast_state.floor(5)
+    cast_floor.room_id = "studio"
+    cast_floor.rent = 300
+    var duplicate_pair: Array = []
+    for attempt in range(200):
+        var rolled := cast_sim.roll_applicants(cast_state, cast_floor)
+        if rolled.size() == 2:
+            var a: Tenant = rolled[0]
+            var b: Tenant = rolled[1]
+            if registry.door_figure_for(a.id, a.gender) == registry.door_figure_for(b.id, b.gender):
+                duplicate_pair = rolled
+                break
+    _check(duplicate_pair.size() == 2, "a pair whose figures collide turns up, to test the fallback")
+    if duplicate_pair.size() == 2:
+        var first_person: Tenant = duplicate_pair[0]
+        var second_person: Tenant = duplicate_pair[1]
+        _check(first_person.figure != second_person.figure
+            and second_person.figure == registry.door_figure_next(first_person.figure, second_person.gender),
+            "the second applicant is moved off the duplicate and the move is written down")
+        var stored_pair: Array = []
+        for person in duplicate_pair:
+            stored_pair.append((person as Tenant).to_dict())
+        cast_state.pending[5] = stored_pair
+        var seen_at_door := str((stored_pair[1] as Dictionary).get("figure", ""))
+        cast_sim.resolve(&"admit_tenant", {"floor": 5, "index": 1})
+        var kept := cast_state.tenant(second_person.id)
+        _check(kept != null and kept.figure == seen_at_door,
+            "the person let in keeps the figure they were seen as: %s" % seen_at_door)
+        _check(kept != null and Tenant.from_dict(kept.to_dict()).figure == seen_at_door,
+            "and the figure survives a save and a load")
+        var archived: Dictionary = {}
+        var archive_view := Archive.new(registry)
+        for entry in archive_view.open_entries(cast_state):
+            if str(entry.get("id", "")) == second_person.id:
+                archived = entry
+        _check(str(archived.get("figure", "")) == seen_at_door
+            and registry.figure_of(str(archived.get("id", "")), str(archived.get("gender", "")), str(archived.get("figure", ""))) == seen_at_door,
+            "the archive shows the same figure the door did")
+    _check(registry.figure_of("legacy_tenant", "female", "") == registry.door_figure_for("legacy_tenant", "female"),
+        "a household saved before the cast existed still gets a figure")
+
     # The post. One letter, in one box, asking for something. Answering costs
     # money today; ignoring costs nothing today and something a month later.
     var post_state := StateStore.create_new(registry, 21)

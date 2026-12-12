@@ -53,6 +53,7 @@ func make_applicant(state: StateStore, floor: Floor) -> Tenant:
     tenant.archetype_id = str(chosen.get("id", ""))
     tenant.mood = clampi(55 + int(chosen.get("mood_bias", 0)) + rng.range_i(-5, 5), 0, 100)
     tenant.moved_in_year = state.calendar_year()
+    tenant.figure = registry.door_figure_for(tenant.id, tenant.gender)
     tenant.origin = "applicant"
     tenant.remember(state.calendar_year(), "move_in", registry.fmt("archive.moved_in", {
         "name": registry.name_text(tenant.name), "floor": floor.number, "year": state.calendar_year(),
@@ -72,6 +73,7 @@ func make_returning(state: StateStore, floor: Floor, parent: Tenant) -> Tenant:
     tenant.job = str(registry.archetype(archetype_id).get("job", ""))
     tenant.mood = 70
     tenant.moved_in_year = state.calendar_year()
+    tenant.figure = registry.door_figure_for(tenant.id, tenant.gender)
     tenant.origin = "returning"
     tenant.parent_id = parent.id
     tenant.remember(state.calendar_year(), "return", registry.fmt("archive.returned", {

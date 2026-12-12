@@ -156,6 +156,10 @@ func _capture(args: PackedStringArray) -> void:
         if args[index] == "--tween" and index + 1 < args.size():
             screen.debug_play_transition(args[index + 1])
             await get_tree().create_timer(0.26).timeout
+    for index in range(args.size()):
+        if args[index] == "--seed" and index + 1 < args.size():
+            Game.new_game(int(args[index + 1]))
+            screen.refresh_now()
     if args.has("--door"):
         # Two people waiting at the street door, for a capture of the choice.
         var door_floor := Game.state.floor(4)
@@ -168,6 +172,12 @@ func _capture(args: PackedStringArray) -> void:
                 stored.append((person as Tenant).to_dict())
             Game.state.pending[4] = stored
         screen.refresh_now()
+    for index in range(args.size()):
+        if args[index] == "--admit" and index + 1 < args.size():
+            var admit_floor := screen._applicant_floor()
+            if admit_floor > 0:
+                Bus.emit_intent(&"admit_tenant", {"floor": admit_floor, "index": int(args[index + 1])})
+                screen.refresh_now()
     if args.has("--post"):
         # A letter in a household's box, for a capture of the post.
         var letter_floor := Game.state.floor(2)

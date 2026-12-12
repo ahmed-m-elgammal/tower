@@ -86,6 +86,15 @@ func roll_applicants(state: StateStore, floor: Floor, count: int = 2) -> Array:
             applicant.hidden.append({"kind": "money_trouble", "text": trouble})
         applicant.hidden.append({"kind": "mood", "value": applicant.mood})
         out.append(applicant)
+    # Two people at one door must not be the same silhouette, and whichever
+    # figure each ends up with is written down now, so the door and the archive
+    # cannot disagree later.
+    var taken := {}
+    for person in out:
+        var applicant: Tenant = person
+        if taken.has(applicant.figure):
+            applicant.figure = registry.door_figure_next(applicant.figure, applicant.gender)
+        taken[applicant.figure] = true
     return out
 
 

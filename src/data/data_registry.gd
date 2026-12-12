@@ -260,6 +260,13 @@ func door_figure_next(figure_id: String, gender: String = "") -> String:
     return str(pool[(at + 1) % pool.size()])
 
 
+## The figure a household wears, taken from what was written down when they
+## were rolled. A household saved before the cast existed has no figure yet, so
+## it falls back to the derived one rather than going blank.
+func figure_of(tenant_id: String, gender: String, saved: String) -> String:
+    return saved if saved != "" else door_figure_for(tenant_id, gender)
+
+
 func door_figure_pool(gender: String = "") -> Array:
     var cfg: Dictionary = art.get("door_figures", {})
     var files: Dictionary = cfg.get("files", {})
