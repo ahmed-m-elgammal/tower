@@ -1,0 +1,583 @@
+[
+  {
+    "id": "ceiling_leak",
+    "title": "The ceiling is wet",
+    "body": "{name} on {floor} says the ceiling above the kitchen has been wet since Tuesday.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "min_floor": 2,
+      "room_tags": [
+        "home"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Send a plumber",
+        "cost": 140,
+        "outcome": "Fixed the same week. {name} stops mentioning it.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 8
+          },
+          {
+            "op": "condition",
+            "value": -4
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The landlord sent a plumber the same week the ceiling leaked."
+          },
+          {
+            "op": "history",
+            "text": "Plumber sent after the ceiling leaked."
+          }
+        ]
+      },
+      {
+        "label": "Say it can wait",
+        "cost": 0,
+        "outcome": "It will not wait. {name} will remember this one.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -14
+          },
+          {
+            "op": "condition",
+            "value": -12
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Asked for the leak to be fixed and was told to wait."
+          },
+          {
+            "op": "history",
+            "text": "Leak left alone."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rent_three_weeks",
+    "title": "Three weeks short",
+    "body": "{name} on {floor} is three weeks short on the rent and has stopped answering the door.",
+    "weight": 4,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home",
+        "trade"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Let it slide",
+        "cost": 0,
+        "outcome": "{name} pays what they can, and remembers the month you did not push.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "rent_owed",
+            "value": 90
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "Fell behind on the rent and was not pushed."
+          },
+          {
+            "op": "history",
+            "text": "Rent let slide for three weeks."
+          }
+        ]
+      },
+      {
+        "label": "Take it out of the deposit",
+        "cost": 0,
+        "outcome": "The ledger is square. {name} counts the change twice after that.",
+        "effects": [
+          {
+            "op": "money",
+            "value": 90
+          },
+          {
+            "op": "mood",
+            "value": -12
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Had the deposit taken over three weeks of rent."
+          },
+          {
+            "op": "history",
+            "text": "Deposit taken for arrears."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noise_complaint",
+    "title": "The floor above is loud",
+    "body": "{name} on {floor} says the flat above keeps the radio on until one in the morning.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "min_floor": 2,
+      "room_tags": [
+        "home"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Speak to both of them",
+        "cost": 0,
+        "outcome": "The radio goes off at eleven. Neither of them thanks you.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 5
+          },
+          {
+            "op": "relation",
+            "other": "upstairs",
+            "value": -10
+          },
+          {
+            "op": "history",
+            "text": "Complained about the radio upstairs."
+          }
+        ]
+      },
+      {
+        "label": "Tell them to sort it out themselves",
+        "cost": 0,
+        "outcome": "They do not sort it out. Two doors stop opening.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "relation",
+            "other": "upstairs",
+            "value": -25
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Complained about the noise and was told to sort it out alone."
+          },
+          {
+            "op": "history",
+            "text": "Noise complaint left to the tenants."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lift_failing",
+    "title": "The lift stops between floors",
+    "body": "The lift has stopped twice this month. {name} on {floor} is carrying water up the stairs.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "min_floor": 4
+    },
+    "choices": [
+      {
+        "label": "Call the lift engineer",
+        "cost": 320,
+        "outcome": "Two days of noise, then it runs clean for a while.",
+        "effects": [
+          {
+            "op": "money",
+            "value": -320
+          },
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "building",
+            "target": "lift_condition",
+            "value": 25
+          },
+          {
+            "op": "history",
+            "text": "Lift engineer called."
+          }
+        ]
+      },
+      {
+        "label": "It still mostly works",
+        "cost": 0,
+        "outcome": "It mostly works until it does not.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -8
+          },
+          {
+            "op": "building",
+            "target": "lift_condition",
+            "value": -20
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Walked up the stairs because the lift was left broken."
+          },
+          {
+            "op": "history",
+            "text": "Lift left as it was."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wants_a_shop",
+    "title": "A counter by the window",
+    "body": "{name} on {floor} wants to knock the front room through and open a shop.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 1,
+      "room_tags": [
+        "home"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Let them try",
+        "cost": 200,
+        "outcome": "A sign goes up on Monday. The floor earns like a shop now.",
+        "effects": [
+          {
+            "op": "money",
+            "value": -200
+          },
+          {
+            "op": "convert_room",
+            "value": "shop"
+          },
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "Was allowed to turn the front room into a shop."
+          },
+          {
+            "op": "history",
+            "text": "Front room converted to a shop."
+          }
+        ]
+      },
+      {
+        "label": "This is a building of flats",
+        "cost": 0,
+        "outcome": "The front room stays a front room. {name} stops asking.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Asked to open a shop and was refused."
+          },
+          {
+            "op": "history",
+            "text": "Refused permission to open a shop."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "family_needs_room",
+    "title": "They need another room",
+    "body": "{name} on {floor} has a fourth child coming and no floor left to put them on.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 1,
+      "room_tags": [
+        "home"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Find them a bigger floor",
+        "cost": 150,
+        "outcome": "They move two floors up. The family stays in the building.",
+        "effects": [
+          {
+            "op": "money",
+            "value": -150
+          },
+          {
+            "op": "mood",
+            "value": 14
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "Was moved to a bigger floor when the family grew."
+          },
+          {
+            "op": "history",
+            "text": "Moved to a larger floor for a growing family."
+          }
+        ]
+      },
+      {
+        "label": "They will manage",
+        "cost": 0,
+        "outcome": "They manage for a year, then they look at the street.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -12
+          },
+          {
+            "op": "vacate_chance",
+            "value": 0.25
+          },
+          {
+            "op": "history",
+            "text": "Told to manage in a crowded floor."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "old_debt",
+    "title": "You remember me",
+    "body": "{name} on {floor} brings up the winter you let the rent slide, and asks for the same again.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_years_in_building": 4
+    },
+    "choices": [
+      {
+        "label": "Do it again",
+        "cost": 0,
+        "outcome": "Word gets round the building that you are soft in a hard winter.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 9
+          },
+          {
+            "op": "money",
+            "value": -60
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The rent was let slide a second time."
+          },
+          {
+            "op": "history",
+            "text": "Rent let slide again."
+          }
+        ]
+      },
+      {
+        "label": "That was one winter",
+        "cost": 0,
+        "outcome": "The building hears the difference between then and now.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Was told the favour was a one-off."
+          },
+          {
+            "op": "history",
+            "text": "Refused a second rent favour."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roof_leak",
+    "title": "Water in the stairwell",
+    "body": "Rain has been coming through the roof since Thursday. {name} on {floor} has a bucket in the hall.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 6
+    },
+    "choices": [
+      {
+        "label": "Repair the roof",
+        "cost": 260,
+        "outcome": "The roof holds. The stairwell dries out by Sunday.",
+        "effects": [
+          {
+            "op": "money",
+            "value": -260
+          },
+          {
+            "op": "mood",
+            "value": 7
+          },
+          {
+            "op": "building",
+            "target": "roof_condition",
+            "value": 20
+          },
+          {
+            "op": "history",
+            "text": "Roof repaired after rain came through."
+          }
+        ]
+      },
+      {
+        "label": "Put out more buckets",
+        "cost": 0,
+        "outcome": "The buckets stay. So does the smell.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -13
+          },
+          {
+            "op": "condition",
+            "value": -10
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Kept a bucket in the hall all winter."
+          },
+          {
+            "op": "history",
+            "text": "Buckets instead of a roof repair."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "child_applies",
+    "title": "The daughter from 4B",
+    "body": "{name} grew up on this floor and has come back to ask about a flat of her own.",
+    "weight": 2,
+    "requires": {
+      "vacancy": true,
+      "min_calendar_year": 1982
+    },
+    "choices": [
+      {
+        "label": "Give her the flat",
+        "cost": 0,
+        "outcome": "She takes the floor and pays on time. Her mother cries in the stairwell.",
+        "effects": [
+          {
+            "op": "let_returning_tenant",
+            "value": 1
+          },
+          {
+            "op": "history",
+            "text": "A child of the building was given a floor."
+          }
+        ]
+      },
+      {
+        "label": "The list is long",
+        "cost": 0,
+        "outcome": "She goes to the block on the next street. Her mother stops saying hello.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -8
+          },
+          {
+            "op": "notice",
+            "text": "The daughter of 4B took a flat elsewhere."
+          },
+          {
+            "op": "history",
+            "text": "A child of the building was turned away."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stove_fire",
+    "title": "Smoke on the fourth floor",
+    "body": "{name} on {floor} left a pan on the stove. The stairwell smells of burnt oil.",
+    "weight": 1,
+    "requires": {
+      "tenant": true,
+      "min_floor": 2
+    },
+    "choices": [
+      {
+        "label": "Repaint and move on",
+        "cost": 120,
+        "outcome": "The stairwell is repainted. The smell takes a month to go.",
+        "effects": [
+          {
+            "op": "money",
+            "value": -120
+          },
+          {
+            "op": "mood",
+            "value": 3
+          },
+          {
+            "op": "history",
+            "text": "Stairwell repainted after a stove fire."
+          }
+        ]
+      },
+      {
+        "label": "Warn the whole building",
+        "cost": 0,
+        "outcome": "Everyone hears about it. {name} hears about it most.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -15
+          },
+          {
+            "op": "history",
+            "text": "Warned the building after a stove fire."
+          }
+        ]
+      }
+    ]
+  }
+]

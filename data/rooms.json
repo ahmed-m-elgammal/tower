@@ -1,0 +1,62 @@
+[
+  {
+    "id": "studio",
+    "label": "Studio",
+    "short": "Flat",
+    "cost": 900,
+    "base_rent": 260,
+    "upkeep": 4,
+    "capacity": 1,
+    "let": true,
+    "tint": "#D9A66C",
+    "tags": [
+      "home"
+    ],
+    "description": "One room, one window, one family."
+  },
+  {
+    "id": "shop",
+    "label": "Shop",
+    "short": "Shop",
+    "cost": 1200,
+    "base_rent": 380,
+    "upkeep": 6,
+    "capacity": 1,
+    "let": true,
+    "tint": "#B2653F",
+    "tags": [
+      "trade"
+    ],
+    "description": "A frontage on the street, a counter and a queue."
+  },
+  {
+    "id": "workshop",
+    "label": "Workshop",
+    "short": "Work",
+    "cost": 1500,
+    "base_rent": 300,
+    "upkeep": 7,
+    "capacity": 1,
+    "let": true,
+    "tint": "#7A7A4E",
+    "tags": [
+      "trade"
+    ],
+    "description": "Sawdust, a lathe, a sign in the window."
+  },
+  {
+    "id": "lift",
+    "label": "Lift shaft",
+    "short": "Lift",
+    "cost": 2600,
+    "base_rent": 0,
+    "upkeep": 12,
+    "capacity": 0,
+    "let": false,
+    "tint": "#3E5F5B",
+    "tags": [
+      "system"
+    ],
+    "description": "Takes the stairs out of the rent. Every floor above it earns more."
+  }
+]

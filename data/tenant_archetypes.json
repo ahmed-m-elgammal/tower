@@ -1,0 +1,172 @@
+[
+  {
+    "id": "taxi_driver",
+    "job": "Taxi driver",
+    "age_min": 24,
+    "age_max": 58,
+    "income": [
+      220,
+      340
+    ],
+    "mood_bias": 2,
+    "needs": [
+      "sleep",
+      "money"
+    ],
+    "tags": [
+      "home",
+      "trade"
+    ],
+    "weight": 3
+  },
+  {
+    "id": "seamstress",
+    "job": "Seamstress",
+    "age_min": 20,
+    "age_max": 62,
+    "income": [
+      160,
+      260
+    ],
+    "mood_bias": 4,
+    "needs": [
+      "light",
+      "quiet"
+    ],
+    "tags": [
+      "home",
+      "trade"
+    ],
+    "weight": 3
+  },
+  {
+    "id": "school_teacher",
+    "job": "School teacher",
+    "age_min": 23,
+    "age_max": 60,
+    "income": [
+      200,
+      300
+    ],
+    "mood_bias": 6,
+    "needs": [
+      "quiet"
+    ],
+    "tags": [
+      "home"
+    ],
+    "weight": 3
+  },
+  {
+    "id": "nurse",
+    "job": "Nurse",
+    "age_min": 22,
+    "age_max": 58,
+    "income": [
+      190,
+      280
+    ],
+    "mood_bias": 5,
+    "needs": [
+      "quiet",
+      "sleep"
+    ],
+    "tags": [
+      "home"
+    ],
+    "weight": 2
+  },
+  {
+    "id": "shopkeeper",
+    "job": "Shopkeeper",
+    "age_min": 26,
+    "age_max": 64,
+    "income": [
+      260,
+      420
+    ],
+    "mood_bias": 3,
+    "needs": [
+      "footfall"
+    ],
+    "tags": [
+      "trade"
+    ],
+    "weight": 3
+  },
+  {
+    "id": "mechanic",
+    "job": "Mechanic",
+    "age_min": 21,
+    "age_max": 55,
+    "income": [
+      180,
+      290
+    ],
+    "mood_bias": 1,
+    "needs": [
+      "space"
+    ],
+    "tags": [
+      "home",
+      "trade"
+    ],
+    "weight": 2
+  },
+  {
+    "id": "clerk",
+    "job": "Ministry clerk",
+    "age_min": 24,
+    "age_max": 60,
+    "income": [
+      170,
+      250
+    ],
+    "mood_bias": 4,
+    "needs": [
+      "quiet"
+    ],
+    "tags": [
+      "home"
+    ],
+    "weight": 3
+  },
+  {
+    "id": "student",
+    "job": "Student",
+    "age_min": 18,
+    "age_max": 27,
+    "income": [
+      90,
+      160
+    ],
+    "mood_bias": -1,
+    "needs": [
+      "money",
+      "quiet"
+    ],
+    "tags": [
+      "home"
+    ],
+    "weight": 2
+  },
+  {
+    "id": "retired_teacher",
+    "job": "Retired teacher",
+    "age_min": 61,
+    "age_max": 78,
+    "income": [
+      140,
+      210
+    ],
+    "mood_bias": 7,
+    "needs": [
+      "quiet",
+      "light"
+    ],
+    "tags": [
+      "home"
+    ],
+    "weight": 2
+  }
+]

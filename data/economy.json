@@ -1,0 +1,35 @@
+{
+  "start_calendar_year": 1972,
+  "start_money": 4200,
+  "currency": "E£",
+  "days_per_year": 12,
+  "building": {
+    "name": "14 Kamel Street",
+    "start_floors": 9,
+    "max_floors": 13,
+    "start_let_floors": 6
+  },
+  "upkeep_per_floor_per_day": 6,
+  "tenant": {
+    "leave_mood": 18,
+    "leave_rent_owed_years": 2,
+    "death_age": 82,
+    "child_min_years_in_building": 8,
+    "child_chance": 0.25,
+    "mood_drift": 1,
+    "condition_decay_per_day": 1
+  },
+  "failure": {
+    "debt_limit": -1500,
+    "years_in_debt": 2
+  },
+  "events": {
+    "target_live": 2,
+    "max_live": 3,
+    "open_chance_per_day": 0.85
+  },
+  "save": {
+    "file": "user://tower_save.json",
+    "version": 1
+  }
+}

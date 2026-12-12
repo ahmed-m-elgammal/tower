@@ -1,0 +1,28 @@
+{
+  "eras": [
+    {
+      "from_calendar_year": 1972,
+      "label": "The street is quiet",
+      "rent_index": 1.0,
+      "note": "Diesel, laundry lines, one telephone in the hall."
+    },
+    {
+      "from_calendar_year": 1981,
+      "label": "The city fills up",
+      "rent_index": 1.5,
+      "note": "New blocks on the next street, and the buses are full by seven."
+    },
+    {
+      "from_calendar_year": 1991,
+      "label": "The towers go up",
+      "rent_index": 2.2,
+      "note": "Air conditioners in the windows, a dish on every roof."
+    },
+    {
+      "from_calendar_year": 2002,
+      "label": "The old street",
+      "rent_index": 3.1,
+      "note": "The shops sell phones now, and the street is loud until two in the morning."
+    }
+  ]
+}
