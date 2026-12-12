@@ -17,16 +17,15 @@ class Scrim:
         resized.connect(queue_redraw)
 
     func _draw() -> void:
-        # Stacked bands rather than one flat wash: a single stop reads as a seam
-        # across the sky, and a generated gradient texture is one more thing to
-        # be wrong at boot.
-        var steps := 24
+        # One smooth ramp, not stacked bands: banding shows as faint horizontal
+        # lines across the sky, which is exactly what the Arabic capture caught.
         var reach := size.y * 0.42
-        for index in range(steps):
-            var t := float(index) / float(steps - 1)
-            var alpha := 0.40 * pow(1.0 - t, 1.7)
-            draw_rect(Rect2(0, reach * float(index) / float(steps), size.x, reach / float(steps) + 1.0),
-                Color(0.09, 0.06, 0.10, alpha), true)
+        var points := PackedVector2Array([
+            Vector2(0, 0), Vector2(size.x, 0), Vector2(size.x, reach), Vector2(0, reach),
+        ])
+        var deep := Color(0.09, 0.06, 0.10, 0.40)
+        var clear := Color(0.09, 0.06, 0.10, 0.0)
+        draw_polygon(points, PackedColorArray([deep, deep, clear, clear]))
 
 
 func _ready() -> void:

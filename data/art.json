@@ -7,14 +7,20 @@
   },
   "band_for_room": {
     "studio": [
-      "studio-a"
+      "studio-a",
+      "studio-d",
+      "studio-e"
     ],
     "shop": [
-      "shop"
+      "shop",
+      "shop-c"
     ],
-    "workshop": [],
+    "workshop": [
+      "workshop-c"
+    ],
     "lift": [
-      "lift"
+      "lift",
+      "lift-b"
     ],
     "empty": [
       "empty"
@@ -27,7 +33,12 @@
     "shop": "assets/art/floor-band-shop.png",
     "workshop": "assets/art/floor-band-workshop.png",
     "lift": "assets/art/floor-band-lift.png",
-    "empty": "assets/art/floor-band-empty.png"
+    "empty": "assets/art/floor-band-empty.png",
+    "studio-d": "assets/art/floor-band-studio-d.png",
+    "studio-e": "assets/art/floor-band-studio-e.png",
+    "shop-c": "assets/art/floor-band-shop-c.png",
+    "workshop-c": "assets/art/floor-band-workshop-c.png",
+    "lift-b": "assets/art/floor-band-lift-b.png"
   },
   "glazing": {
     "studio-a": [
@@ -308,10 +319,135 @@
         56,
         40
       ]
+    },
+    "icons": {
+      "note": "One file per icon, no active state: the active tint is a code modulate. Problem icons carry no red; the code draws the danger ground.",
+      "files": {
+        "tab-building": {
+          "path": "assets/art/ui-icon-tab-building.png",
+          "used_in": "tab bar",
+          "file_px": "96x96",
+          "draw_px": 48
+        },
+        "tab-residents": {
+          "path": "assets/art/ui-icon-tab-residents.png",
+          "used_in": "tab bar",
+          "file_px": "96x96",
+          "draw_px": 48
+        },
+        "tab-upgrades": {
+          "path": "assets/art/ui-icon-tab-upgrades.png",
+          "used_in": "tab bar",
+          "file_px": "96x96",
+          "draw_px": 48
+        },
+        "tab-archive": {
+          "path": "assets/art/ui-icon-tab-archive.png",
+          "used_in": "tab bar",
+          "file_px": "96x96",
+          "draw_px": 48
+        },
+        "status-money": {
+          "path": "assets/art/ui-icon-status-money.png",
+          "used_in": "top status bar",
+          "file_px": "64x64",
+          "draw_px": 32
+        },
+        "status-happiness": {
+          "path": "assets/art/ui-icon-status-happiness.png",
+          "used_in": "top status bar",
+          "file_px": "64x64",
+          "draw_px": 32
+        },
+        "status-residents": {
+          "path": "assets/art/ui-icon-status-residents.png",
+          "used_in": "top status bar",
+          "file_px": "64x64",
+          "draw_px": 32
+        },
+        "status-era": {
+          "path": "assets/art/ui-icon-status-era.png",
+          "used_in": "top status bar",
+          "file_px": "64x64",
+          "draw_px": 32
+        },
+        "room-studio": {
+          "path": "assets/art/ui-icon-room-studio.png",
+          "used_in": "build menu card",
+          "file_px": "128x128",
+          "draw_px": 64
+        },
+        "room-shop": {
+          "path": "assets/art/ui-icon-room-shop.png",
+          "used_in": "build menu card",
+          "file_px": "128x128",
+          "draw_px": 64
+        },
+        "room-workshop": {
+          "path": "assets/art/ui-icon-room-workshop.png",
+          "used_in": "build menu card",
+          "file_px": "128x128",
+          "draw_px": 64
+        },
+        "room-lift": {
+          "path": "assets/art/ui-icon-room-lift.png",
+          "used_in": "build menu card",
+          "file_px": "128x128",
+          "draw_px": 64
+        },
+        "problem-leak": {
+          "path": "assets/art/ui-icon-problem-leak.png",
+          "used_in": "problem row",
+          "file_px": "96x96",
+          "draw_px": 48
+        },
+        "problem-late-rent": {
+          "path": "assets/art/ui-icon-problem-late-rent.png",
+          "used_in": "problem row",
+          "file_px": "96x96",
+          "draw_px": 48
+        },
+        "problem-noise": {
+          "path": "assets/art/ui-icon-problem-noise.png",
+          "used_in": "problem row",
+          "file_px": "96x96",
+          "draw_px": 48
+        },
+        "problem-broken-window": {
+          "path": "assets/art/ui-icon-problem-broken-window.png",
+          "used_in": "problem row",
+          "file_px": "96x96",
+          "draw_px": 48
+        },
+        "problem-pest": {
+          "path": "assets/art/ui-icon-problem-pest.png",
+          "used_in": "problem row",
+          "file_px": "96x96",
+          "draw_px": 48
+        },
+        "achievement-trophy": {
+          "path": "assets/art/ui-icon-achievement-trophy.png",
+          "used_in": "achievement and archive",
+          "file_px": "128x128",
+          "draw_px": 64
+        },
+        "archive-locked": {
+          "path": "assets/art/ui-icon-archive-locked.png",
+          "used_in": "archive lock state",
+          "file_px": "96x96",
+          "draw_px": 48
+        },
+        "archive-unlocked": {
+          "path": "assets/art/ui-icon-archive-unlocked.png",
+          "used_in": "archive lock state",
+          "file_px": "96x96",
+          "draw_px": 48
+        }
+      }
     }
   },
   "_held": {
-    "reason": "bands held by owner review: canvas-edge strip in last 13 rows, or no alpha",
+    "reason": "owner review: canvas-edge strip in last 13 rows, or no alpha in the glazing",
     "ids": [
       "floor-band-shop-b",
       "floor-band-workshop-b",
