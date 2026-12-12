@@ -36,7 +36,7 @@
     "floor_added": "الدور {floor} جاهز. الهيكل اتكلف {cost}.",
     "no_more_floors": "الهيكل مش هيستحمل دور كمان.",
     "lift_broken": "الأسانسير وقف خلاص. الأدوار العليا بقت قيمتها أقل لحد ما يتصلح.",
-    "applicants_at_door": "{count} أشخاص على باب العمارة للدور {floor}."
+    "applicants_at_door": "{count} أشخاص على باب العمارة، دور {floor}."
   },
   "archive": {
     "closing_left": "{name} ساب الدور {floor} في سنة {year}، بعد {years} سنة.",
