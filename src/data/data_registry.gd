@@ -11,6 +11,7 @@ const DATA_FILES: Array[String] = [
     "events.json",
     "timeline.json",
     "strings.json",
+    "reputation.json",
 ]
 
 const KNOWN_EFFECT_OPS: Array[String] = [
@@ -29,6 +30,9 @@ var events: Dictionary = {}
 var event_order: Array = []
 var eras: Array = []
 var strings: Dictionary = {}
+var reputation: Dictionary = {}
+var locale: String = "en"
+var _strings_english: Dictionary = {}
 
 
 func load_all() -> int:
@@ -73,6 +77,9 @@ func _assign(file_name: String, parsed: Variant) -> void:
             eras = parsed.get("eras", [])
         "strings.json":
             strings = parsed
+            _strings_english = parsed
+        "reputation.json":
+            reputation = parsed
 
 
 func validate() -> Array:
@@ -123,6 +130,9 @@ func validate() -> Array:
         var first: Dictionary = eras[0]
         if int(first.get("from_calendar_year", -1)) != int(economy.get("start_calendar_year", 0)):
             problems.append("timeline.json: the first era must start in economy.start_calendar_year")
+    for key in ["start", "let_chance_base", "let_chance_per_point", "deltas"]:
+        if not reputation.has(key):
+            problems.append("reputation.json is missing '" + key + "'")
     for key in ["notices", "archive", "ui"]:
         if not strings.has(key):
             problems.append("strings.json is missing the '" + key + "' block")
@@ -136,12 +146,59 @@ func _tag_exists(tag: String) -> bool:
     return false
 
 
+## Switch the whole game's language. English is the base; a locale file of the
+## same shape overlays it, and entries carry their own short translations.
+func set_locale(code: String) -> void:
+    locale = code.substr(0, 2).to_lower()
+    if locale == "en" or locale == "":
+        strings = _strings_english
+        return
+    var path := "res://data/strings.%s.json" % locale
+    var file := FileAccess.open(path, FileAccess.READ)
+    if file == null:
+        strings = _strings_english
+        return
+    var parsed: Variant = JSON.parse_string(file.get_as_text())
+    file.close()
+    strings = _deep_merge(_strings_english, parsed) if typeof(parsed) == TYPE_DICTIONARY else _strings_english
+
+
+func _deep_merge(base: Dictionary, overlay: Dictionary) -> Dictionary:
+    var out := base.duplicate(true)
+    for key in overlay.keys():
+        if str(key).begins_with("_"):
+            continue
+        if typeof(overlay[key]) == TYPE_DICTIONARY and typeof(out.get(key, null)) == TYPE_DICTIONARY:
+            out[key] = _deep_merge(out[key], overlay[key])
+        else:
+            out[key] = overlay[key]
+    return out
+
+
+## A field with a locale variant, e.g. label_ar, falling back to the English field.
+func localized(entry: Dictionary, key: String) -> String:
+    if locale != "en" and entry.has(key + "_" + locale):
+        return str(entry[key + "_" + locale])
+    return str(entry.get(key, ""))
+
+
 func room(room_id: String) -> Dictionary:
-    return rooms.get(room_id, {})
+    var base: Dictionary = rooms.get(room_id, {})
+    if base.is_empty() or locale == "en":
+        return base
+    var copy := base.duplicate()
+    copy["label"] = localized(base, "label")
+    copy["short"] = localized(base, "short")
+    return copy
 
 
 func archetype(archetype_id: String) -> Dictionary:
-    return archetypes.get(archetype_id, {})
+    var base: Dictionary = archetypes.get(archetype_id, {})
+    if base.is_empty() or locale == "en":
+        return base
+    var copy := base.duplicate()
+    copy["job"] = localized(base, "job")
+    return copy
 
 
 func event(event_id: String) -> Dictionary:
@@ -155,7 +212,12 @@ func era_for(calendar_year: int) -> Dictionary:
             found = era
     if found.is_empty() and not eras.is_empty():
         found = eras[0]
-    return found
+    if found.is_empty() or locale == "en":
+        return found
+    var copy := found.duplicate()
+    copy["label"] = localized(found, "label")
+    copy["note"] = localized(found, "note")
+    return copy
 
 
 func rent_index(calendar_year: int) -> float:

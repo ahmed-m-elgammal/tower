@@ -15,10 +15,14 @@ func _init(p_registry: DataRegistry, p_rng: GameRng) -> void:
 func make_applicant(state: StateStore, floor: Floor) -> Tenant:
     var room := registry.room(floor.room_id)
     var room_tags: Array = room.get("tags", [])
+    var income_cap := int(registry.reputation.get("income_cap_base", 200)) + state.reputation * int(registry.reputation.get("income_cap_per_point", 5))
     var pool: Array = []
     var total_weight := 0
     for archetype_id in registry.archetype_order:
         var archetype: Dictionary = registry.archetypes[archetype_id]
+        var income: Array = archetype.get("income", [])
+        if income.size() > 1 and int(income[1]) > income_cap:
+            continue
         var fits := false
         for tag in archetype.get("tags", []):
             if room_tags.has(tag):

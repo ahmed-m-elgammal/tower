@@ -24,6 +24,14 @@ func _ready() -> void:
     _load_or_new()
 
 
+## Language is a runtime switch: the registry overlays its strings file, the UI
+## flips its layout direction, and Godot's own locale follows.
+func set_locale(code: String) -> void:
+    registry.set_locale(code)
+    UIDir.set_language(code)
+    TranslationServer.set_locale("ar" if code.begins_with("ar") else "en")
+
+
 func _load_or_new() -> void:
     if SaveManager.has_save(save_path):
         var loaded := SaveManager.load_state(save_path)

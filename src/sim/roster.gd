@@ -39,6 +39,10 @@ func close(tenant: Tenant, floor: Floor, reason: String) -> void:
         if str(instance.get("tenant_id", "")) != tenant.id:
             kept.append(instance)
     state.active_events = kept
+    if reason == "left":
+        state.reputation = clampi(state.reputation + int((registry.reputation.get("deltas", {}) as Dictionary).get("tenant_left_unhappy", 0)), 0, 100)
+    elif reason == "evicted":
+        state.reputation = clampi(state.reputation + int((registry.reputation.get("deltas", {}) as Dictionary).get("evicted", 0)), 0, 100)
     if reason == "deceased":
         notice.emit(registry.fmt("notices.tenant_died", {"name": tenant.name, "age": tenant.age}))
     else:

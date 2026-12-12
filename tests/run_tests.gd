@@ -23,6 +23,7 @@ func _initialize() -> void:
     test_memory_surfaces_years_later()
     test_event_cooldown()
     test_vacating_choice_leaves_other_events()
+    test_reputation_empties_the_building()
     _run_content_checks()
     UITests.new().run(_ui_report)
     print("---")
@@ -406,3 +407,29 @@ func test_vacating_choice_leaves_other_events() -> void:
         surviving_ids.append(str(survivor.get("id", "")))
         _check(str(survivor.get("tenant_id", "")) != leaving.id, "no live event still names the tenant who left")
     _check(surviving_ids.has(str(other.get("id", ""))), "the other tenant's event was not touched")
+
+
+func test_reputation_empties_the_building() -> void:
+    current_test = "reputation empties the building"
+    var game := _new_game(181)
+    var state: StateStore = game["state"]
+    var sim: Simulation = game["sim"]
+    state.money = 60000
+    for number in [7, 8, 9]:
+        sim.resolve(&"build_room", {"floor": number, "room_id": "studio"})
+    var standing_before := state.reputation
+    for _i in range(state.clock.days_per_year * 2):
+        sim.resolve(&"end_day", {})
+    _check(state.reputation < standing_before, "a building that ignores its problems loses standing: %d -> %d" % [standing_before, state.reputation])
+    _check(sim.let_chance() < 0.3, "a bad name means fewer people want a floor: %.2f" % sim.let_chance())
+    state.reputation = 0
+    for tenant in state.active_tenants():
+        var floor := state.floor(tenant.floor_number)
+        state.tenants.erase(tenant.id)
+        if floor != null:
+            floor.tenant_id = ""
+    state.active_events.clear()
+    for _i in range(state.clock.days_per_year * 3):
+        sim.resolve(&"end_day", {})
+    _check(state.building.let_floors().size() < 3, "with no standing the building does not refill: %d of 3 let" % state.building.let_floors().size())
+    _check(state.money < 60000, "an empty building still costs money to keep")

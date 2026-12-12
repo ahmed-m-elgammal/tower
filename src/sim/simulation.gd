@@ -62,6 +62,30 @@ func recompute_rents() -> void:
             floor.rent = Rent.for_room(registry, state, floor.room_id, floor.number, floor.condition)
 
 
+## Standing with the city: who wants to live here, and how fast a floor fills.
+func reputation_delta(key: String) -> void:
+    var deltas: Dictionary = registry.reputation.get("deltas", {})
+    var value := int(deltas.get(key, 0))
+    if value == 0:
+        return
+    state.reputation = clampi(
+        state.reputation + value,
+        int(registry.reputation.get("min", 0)),
+        int(registry.reputation.get("max", 100))
+    )
+
+
+func let_chance() -> float:
+    var base := float(registry.reputation.get("let_chance_base", 0.6))
+    var per_point := float(registry.reputation.get("let_chance_per_point", 0.01))
+    var floor_chance := float(registry.reputation.get("let_chance_floor", 0.02))
+    return maxf(floor_chance, base + float(state.reputation - 50) * per_point)
+
+
+func _day_index() -> int:
+    return state.clock.year * maxi(1, state.clock.days_per_year) + state.clock.day
+
+
 ## The one write path. Returns false when the intent is refused.
 func resolve(intent: StringName, payload: Dictionary) -> bool:
     var accepted := false
@@ -132,11 +156,15 @@ func _intent_resolve_event(payload: Dictionary) -> bool:
         return false
     if cost > 0:
         state.money -= cost
+        reputation_delta("paid_for_a_problem")
     var choice: Dictionary = result["choice"]
     var tenant := state.tenant(str(instance.get("tenant_id", "")))
     var floor := state.floor(int(instance.get("floor", 0)))
+    var refused := cost == 0 and _turns_them_down(choice)
     for effect in choice.get("effects", []):
         effects.apply(effect, tenant, floor)
+    if refused:
+        reputation_delta("refused_a_problem")
     recompute_rents()
     # Remove by id, not by the index we captured before the effects ran: an effect
     # can close a tenant, and Roster.close prunes that tenant's events out of the
@@ -185,6 +213,7 @@ func _intent_collect_rent(payload: Dictionary) -> bool:
         return false
     var amount := tenant.rent_owed
     state.money += amount
+    reputation_delta("rent_collected")
     tenant.rent_owed = 0
     tenant.mood = clampi(tenant.mood - 8, 0, 100)
     tenant.note(state.calendar_year(), registry.fmt("archive.arrears_collected"))
@@ -209,6 +238,11 @@ func _wear_building() -> void:
     for floor in state.building.floors:
         if floor.is_built():
             floor.condition = clampi(floor.condition - decay, 0, 100)
+    var grace := int(registry.reputation.get("ignored_event_days", 6))
+    var today := _day_index()
+    for instance in state.active_events:
+        if today - int(instance.get("opened_day", today)) >= grace:
+            reputation_delta("problem_ignored_per_day")
     if Rent.has_lift(registry, state):
         var before := state.building.lift_condition
         state.building.set_system("lift_condition", before - 1)
@@ -251,7 +285,7 @@ func _let_empty_floors() -> void:
             continue
         if not bool(registry.room(floor.room_id).get("let", false)):
             continue
-        if rng.chance(0.6):
+        if rng.chance(let_chance()):
             var tenant := factory.make_applicant(state, floor)
             if tenant != null:
                 roster.move_in(tenant, floor)
@@ -280,3 +314,11 @@ func _maybe_open_events() -> void:
     if not rng.chance(float(cfg.get("open_chance_per_day", 0.85))):
         return
     events.open_events(state, mini(target - live, max_live - live))
+
+
+## A choice that tells the tenant to live with it: no price, and a real drop in mood.
+func _turns_them_down(choice: Dictionary) -> bool:
+    for effect in choice.get("effects", []):
+        if str(effect.get("op", "")) == "mood" and int(effect.get("value", 0)) <= -8:
+            return true
+    return false

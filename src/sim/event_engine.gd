@@ -183,6 +183,7 @@ func _instantiate(state: StateStore, definition: Dictionary, context: Dictionary
         "title": str(definition.get("title", "")),
         "body": _fill(str(definition.get("body", "")), vars),
         "opened_calendar_year": state.calendar_year(),
+        "opened_day": state.clock.year * maxi(1, state.clock.days_per_year) + state.clock.day,
         "options": options,
     }
     state.next_event_id += 1

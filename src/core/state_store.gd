@@ -20,6 +20,7 @@ var event_last_fired: Dictionary = {}
 var next_tenant_id: int = 1
 var next_event_id: int = 1
 var years_in_debt: int = 0
+var reputation: int = 50
 var game_over: bool = false
 var game_over_reason: String = ""
 
@@ -30,6 +31,7 @@ static func create_new(registry: DataRegistry, p_seed: int) -> StateStore:
     state.rng_state = -1
     state.start_calendar_year = int(registry.economy.get("start_calendar_year", 1972))
     state.clock = Clock.new(int(registry.economy.get("days_per_year", 12)))
+    state.reputation = int((registry.reputation.get("start", 50)))
     state.money = int(registry.economy.get("start_money", 0))
     var building_data: Dictionary = registry.economy.get("building", {})
     state.building = Building.new()
@@ -91,6 +93,7 @@ func to_dict() -> Dictionary:
         "next_tenant_id": next_tenant_id,
         "next_event_id": next_event_id,
         "years_in_debt": years_in_debt,
+        "reputation": reputation,
         "game_over": game_over,
         "game_over_reason": game_over_reason,
     }
@@ -115,6 +118,7 @@ static func from_dict(data: Dictionary) -> StateStore:
     state.next_tenant_id = int(data.get("next_tenant_id", 1))
     state.next_event_id = int(data.get("next_event_id", 1))
     state.years_in_debt = int(data.get("years_in_debt", 0))
+    state.reputation = int(data.get("reputation", 50))
     state.game_over = bool(data.get("game_over", false))
     state.game_over_reason = str(data.get("game_over_reason", ""))
     return state

@@ -1,0 +1,19 @@
+{
+  "start": 50,
+  "min": 0,
+  "max": 100,
+  "let_chance_base": 0.65,
+  "let_chance_per_point": 0.014,
+  "let_chance_floor": 0.02,
+  "income_cap_base": 180,
+  "income_cap_per_point": 6,
+  "ignored_event_days": 6,
+  "deltas": {
+    "paid_for_a_problem": 3,
+    "refused_a_problem": -3,
+    "rent_collected": -4,
+    "tenant_left_unhappy": -5,
+    "tenant_died": 0,
+    "problem_ignored_per_day": -1
+  }
+}
