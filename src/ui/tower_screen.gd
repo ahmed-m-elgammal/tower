@@ -381,7 +381,11 @@ func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
             var strip: LobbyStrip = rows.get(0, null)
             if strip != null:
                 var door_floor := _applicant_floor()
-                var waiting: Array = state.pending.get(door_floor, []) if door_floor > 0 else []
+                var waiting: Array = []
+                for person in state.pending.get(door_floor, []) if door_floor > 0 else []:
+                    var shown: Dictionary = (person as Dictionary).duplicate()
+                    shown["name"] = registry.name_text(str(shown.get("name", "")))
+                    waiting.append(shown)
                 strip.refresh(light, str(state.building.name), state.building.lift_floor,
                     state.tenants.size(), floor.condition, waiting, door_floor)
             continue
@@ -461,7 +465,8 @@ func open_letter(floor_number: int) -> void:
     var tenant := Game.state.tenant(str(letter.get("tenant_id", "")))
     var floor := Game.state.floor(floor_number)
     var room := Game.registry.room(floor.room_id) if floor != null else {}
-    _letter.open(letter, kind, Game.registry, tenant.name if tenant != null else "",
+    _letter.open(letter, kind, Game.registry,
+        Game.registry.name_text(tenant.name) if tenant != null else "",
         str(room.get("label", "")).to_lower())
     _tenant_card.visible = false
     _event_card.visible = false

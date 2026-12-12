@@ -83,7 +83,7 @@ func open(tenant: Tenant, floor: Floor, registry: DataRegistry, calendar_year: i
     _tenant = tenant
     _currency = UIStrings.currency(registry)
     _portrait.setup(tenant.name, UITheme.CLAY, ArtLibrary.portrait_texture(tenant))
-    _name.text = tenant.name
+    _name.text = registry.name_text(tenant.name)
     _sub.text = UIStrings.text(registry, "ui.card.floor_line", {
         "job": UIStrings.job(registry, tenant.archetype_id, tenant.job), "age": tenant.age, "floor": floor.number,
     })

@@ -527,3 +527,19 @@ func test_decade_soak(registry: DataRegistry) -> void:
                 if filled.contains("{"):
                     unfilled.append(filled)
     _check(unfilled.is_empty(), "every post string is complete with a real room type in it: %s" % str(unfilled))
+
+    # Names in Arabic are authored, not derived. A part with a spelling is used;
+    # a part without one stays Latin rather than being invented.
+    var name_registry := DataRegistry.new()
+    name_registry.load_all()
+    var spellings: Dictionary = name_registry.names.get("ar", {})
+    _check(spellings.size() >= 200, "every name part has a slot for its Arabic spelling: %d" % spellings.size())
+    # The mechanism, proved with one spelling written here rather than in data:
+    # the spelling file is the parent's to author, but the wiring has to work the
+    # day the first value lands in it.
+    (name_registry.names["ar"] as Dictionary)["Kamal"] = "كمال"
+    name_registry.set_locale("ar")
+    _check(name_registry.name_text("Kamal Hassanein") == "كمال Hassanein",
+        "a spelled part comes back in Arabic and an unspelled one stays Latin")
+    _check(name_registry.name_text("Abdel Aziz Hassanein") == "Abdel Aziz Hassanein",
+        "a part with no spelling is never guessed at, even a two-word one")

@@ -260,7 +260,7 @@ func refresh(floor: Floor, tenant: Tenant, registry: DataRegistry, has_event: bo
         _post.queue_redraw()
 
     if tenant != null:
-        _name.text = tenant.name
+        _name.text = registry.name_text(tenant.name)
         _name.add_theme_color_override("font_color", UITheme.INK)
         _job.text = "%s · %d" % [UIStrings.job(registry, tenant.archetype_id, tenant.job), tenant.age]
         if tenant.rent_owed > 0:

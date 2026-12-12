@@ -197,6 +197,37 @@ func localized(entry: Dictionary, key: String) -> String:
     return str(entry.get(key, ""))
 
 
+## A person's name in the player's language. Arabic spellings are authored, one
+## per part, and a part with no spelling stays in Latin: a gap is a gap, but an
+## invented spelling is an error.
+func name_text(full_name: String) -> String:
+    if locale == "en" or full_name == "":
+        return full_name
+    var spellings: Dictionary = names.get("ar", {})
+    if spellings.is_empty():
+        return full_name
+    var keys: Array = spellings.keys()
+    keys.sort_custom(func(a: String, b: String) -> bool: return a.length() > b.length())
+    # Whole parts, longest first, so 'Abdel Aziz' is never read as 'Abdel' plus
+    # a family name that happens to start with Aziz.
+    for key in keys:
+        var part := str(key)
+        if full_name == part:
+            return _spelled(spellings, part, full_name)
+        if full_name.begins_with(part + " "):
+            var rest := full_name.substr(part.length() + 1)
+            return _spelled(spellings, part, part) + " " + name_text(rest)
+        if full_name.ends_with(" " + part):
+            var head := full_name.substr(0, full_name.length() - part.length() - 1)
+            return name_text(head) + " " + _spelled(spellings, part, part)
+    return full_name
+
+
+func _spelled(spellings: Dictionary, key: String, fallback: String) -> String:
+    var value := str(spellings.get(key, ""))
+    return value if value != "" else fallback
+
+
 func room(room_id: String) -> Dictionary:
     var base: Dictionary = rooms.get(room_id, {})
     if base.is_empty() or locale == "en":
