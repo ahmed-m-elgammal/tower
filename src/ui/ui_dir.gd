@@ -4,6 +4,8 @@ extends RefCounted
 ## hard-coding left and right, so the Arabic pass is a data change, not a rewrite.
 
 const RTL_LANGUAGES: Array[String] = ["ar", "fa", "he", "ur", "ps", "sd"]
+## Egyptian Arabic for the pound, as data/content-notes.md asks the layout to render it.
+const ARABIC_CURRENCY := "ج.م"
 
 static var language: String = "en"
 static var force_rtl: bool = false

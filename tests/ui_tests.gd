@@ -11,6 +11,7 @@ func run(report: Callable) -> void:
     _light(report)
     _arabic_face(report)
     _strings(report)
+    _arabic_mirror(report)
     _never_mutates(report)
 
 
@@ -76,7 +77,90 @@ func _strings(report: Callable) -> void:
     report.call("ui: strings", blank.is_empty(), "no label is ever blank: %s" % str(blank))
     var missing := UIStrings.missing_keys(registry)
     if not missing.is_empty():
-        print("  note: %d UI keys still to land in data/strings.json: %s" % [missing.size(), str(missing)])
+        print("  note: %d UI keys still on the dev fallback: %s" % [missing.size(), str(missing)])
+    var title := UIStrings.text(registry, "ui.game_over.title")
+    report.call("ui: strings", not title.begins_with("{") and title != "",
+        "the game-over title is a sentence, not a dictionary: %s" % title)
+    for key in ["ui.archive", "ui.archive.title", "ui.game_over.title"]:
+        var line := UIStrings.text(registry, str(key))
+        report.call("ui: strings", not line.begins_with("{"), "%s never prints a block: %s" % [key, line])
+
+
+## The Arabic file mirrors the English chrome key for key, and the same labels
+## come out of UIStrings in Arabic when the layout is right to left.
+func _arabic_mirror(report: Callable) -> void:
+    var english: Variant = _load_json("res://data/strings.json")
+    var arabic: Variant = _load_json("res://data/strings.ar.json")
+    report.call("ui: Arabic mirror", typeof(english) == TYPE_DICTIONARY and typeof(arabic) == TYPE_DICTIONARY,
+        "both strings files parse")
+    if typeof(english) != TYPE_DICTIONARY or typeof(arabic) != TYPE_DICTIONARY:
+        return
+    var en := _flatten(english, "")
+    var ar := _flatten(arabic, "")
+    var uncovered: Array = []
+    var reordered: Array = []
+    for key in en.keys():
+        if not ar.has(key):
+            uncovered.append(key)
+        elif _placeholders(str(en[key])) != _placeholders(str(ar[key])):
+            reordered.append(key)
+    report.call("ui: Arabic mirror", uncovered.is_empty(), "every English key has an Arabic one: %s" % str(uncovered))
+    report.call("ui: Arabic mirror", reordered.is_empty(), "placeholders match across languages: %s" % str(reordered))
+
+    var registry := DataRegistry.new()
+    registry.load_all()
+    UIDir.set_language("ar")
+    UIStrings.apply_overrides(arabic)
+    var arabic_label := UIStrings.text(registry, "ui.problems", {"count": 2})
+    var arabic_game_over := UIStrings.text(registry, "ui.game_over.title")
+    var arabic_currency := UIStrings.currency(registry)
+    var arabic_room := UIStrings.field(registry.room("studio"), "label")
+    report.call("ui: Arabic mirror", arabic_label != "2 problems" and arabic_label != "",
+        "a label comes out Arabic through UIStrings: %s" % arabic_label)
+    report.call("ui: Arabic mirror", arabic_game_over != "The building is lost",
+        "the game-over title comes out Arabic: %s" % arabic_game_over)
+    report.call("ui: Arabic mirror", arabic_currency != "E£", "the pound mark follows the layout: %s" % arabic_currency)
+    report.call("ui: Arabic mirror", arabic_room != "Studio", "room names come from the Arabic field: %s" % arabic_room)
+    UIStrings.overrides = {}
+    UIDir.set_language("en")
+
+
+func _load_json(path: String) -> Variant:
+    var file := FileAccess.open(path, FileAccess.READ)
+    if file == null:
+        return null
+    var parsed: Variant = JSON.parse_string(file.get_as_text())
+    file.close()
+    return parsed
+
+
+func _flatten(source: Dictionary, prefix: String) -> Dictionary:
+    var out: Dictionary = {}
+    for key in source.keys():
+        if str(key) == "_meta":
+            continue
+        var value: Variant = source[key]
+        if typeof(value) == TYPE_DICTIONARY:
+            out.merge(_flatten(value, prefix + str(key) + "."))
+        else:
+            out[prefix + str(key)] = str(value)
+    return out
+
+
+func _placeholders(text: String) -> String:
+    var found: Array = []
+    var index := 0
+    while true:
+        var open := text.find("{", index)
+        if open < 0:
+            break
+        var close := text.find("}", open)
+        if close < 0:
+            break
+        found.append(text.substr(open + 1, close - open - 1))
+        index = close + 1
+    found.sort()
+    return ",".join(found)
 
 
 ## The UI reads state and emits intents. It never writes the game, never rolls

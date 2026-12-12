@@ -83,8 +83,8 @@ func refresh(state: StateStore, registry: DataRegistry) -> void:
         entries.append({
             "name": tenant.name,
             "years": "%d – " % tenant.moved_in_year,
-            "line": "%s · floor %d" % [tenant.job, tenant.floor_number],
-            "closing": registry.fmt("archive.still_here"),
+            "line": "%s · floor %d" % [UIStrings.job(registry, tenant.archetype_id, tenant.job), tenant.floor_number],
+            "closing": UIStrings.text(registry, "archive.still_here"),
             "note": _last_line(tenant.history),
             "open": true,
         })

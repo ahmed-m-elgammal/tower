@@ -65,13 +65,13 @@ func build_rooms(registry: DataRegistry) -> void:
     for room_id in registry.room_order:
         var button := RoomButton.new()
         _rooms_box.add_child(button)
-        button.setup(registry.room(room_id), str(registry.economy.get("currency", "")))
+        button.setup(registry.room(room_id), UIStrings.currency(registry))
         button.chosen.connect(func(picked: String) -> void: room_chosen.emit(picked))
         _buttons[room_id] = button
 
 
 func refresh(state: StateStore, registry: DataRegistry, selected_room: String) -> void:
-    var currency := str(registry.economy.get("currency", ""))
+    var currency := UIStrings.currency(registry)
     var rent := 0
     var upkeep := 0
     if not state.ledger.is_empty():
@@ -104,6 +104,6 @@ func refresh(state: StateStore, registry: DataRegistry, selected_room: String) -
     var at_max := state.building.floors.size() >= int(building_cfg.get("max_floors", 13))
     _raise.visible = not at_max
     if not at_max:
-        _raise.text = registry.fmt("ui.raise_floor", {"amount": "%s%d" % [currency, Game.sim.floor_cost()]})
+        _raise.text = UIStrings.text(registry, "ui.raise_floor", {"amount": UIDir.money(currency, Game.sim.floor_cost())})
         _raise.disabled = state.money < Game.sim.floor_cost()
     _end_day.disabled = state.game_over

@@ -181,7 +181,7 @@ func _refresh() -> void:
     var era := registry.era_for(state.calendar_year())
     # In Arabic a Latin street name scrambles the line's direction, so the line
     # carries the count only.
-    _caption.text = "%s  ·  %s" % [str(era.get("note", "")), registry.fmt("ui.building_line", {
+    _caption.text = "%s  ·  %s" % [UIStrings.field(era, "note"), UIStrings.text(registry, "ui.building_line", {
         "name": "" if UIDir.is_rtl() else str(state.building.name).to_upper(),
         "let": state.building.let_floors().size(),
         "floors": state.building.floors.size(),
@@ -328,17 +328,18 @@ func _show_game_over(state: StateStore) -> void:
         return
     var panel := PanelContainer.new()
     panel.name = "GameOver"
+    panel.custom_minimum_size = Vector2(780, 0)
     panel.add_theme_stylebox_override("panel", UITheme.paper(28, Color(UITheme.ALERT, 0.45), true, 30))
     panel.layout_direction = UIDir.layout()
     var column := VBoxContainer.new()
     column.add_theme_constant_override("separation", 16)
     column.layout_direction = UIDir.layout()
-    var title := UITheme.display_label(Game.registry.fmt("ui.game_over.title"), UITheme.T_TITLE, UITheme.ALERT)
+    var title := UITheme.display_label(UIStrings.text(Game.registry, "ui.game_over.title"), UITheme.T_TITLE, UITheme.ALERT)
     title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     var reason := UITheme.label(state.game_over_reason, UITheme.T_BODY, UITheme.INK)
     reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     var again := UITheme.gold_button(96)
-    again.text = UIStrings.text(Game.registry, "ui.game_over.again")
+    again.text = UIStrings.text(Game.registry, "ui.new_game")
     again.pressed.connect(func() -> void: Bus.emit_intent(&"new_game", {}))
     column.add_child(title)
     column.add_child(reason)

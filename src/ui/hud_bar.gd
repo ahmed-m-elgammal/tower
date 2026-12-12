@@ -85,8 +85,8 @@ func refresh(state: StateStore, registry: DataRegistry, live_events: int) -> voi
     day_label.text = UIStrings.text(registry, "ui.day", {
         "day": state.clock.day, "days": state.clock.days_per_year,
     }).to_upper()
-    era_label.text = str(registry.era_for(state.calendar_year()).get("label", ""))
-    var currency := str(registry.economy.get("currency", ""))
+    era_label.text = UIStrings.field(registry.era_for(state.calendar_year()), "label")
+    var currency := UIStrings.currency(registry)
     money_label.text = UIDir.money(currency, state.money)
     var last_net := 0
     if not state.ledger.is_empty():

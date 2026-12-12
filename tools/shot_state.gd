@@ -33,9 +33,19 @@ func _initialize() -> void:
     for _i in range(days):
         sim.resolve(&"end_day", {})
 
+    if args.has("--bankrupt"):
+        var failure: Dictionary = registry.economy.get("failure", {})
+        state.money = int(failure.get("debt_limit", -1500)) - 3000
+        state.years_in_debt = maxi(0, int(failure.get("years_in_debt", 2)) - 1)
+        for _i in range(int(registry.economy.get("days_per_year", 12))):
+            if state.game_over:
+                break
+            sim.resolve(&"end_day", {})
+
     SaveManager.save_state(state, SAVE)
 
-    print("SHOT-STATE seed=%d year=%d day=%d money=%d let=%d/%d events=%d archive=%d" % [
+    print("SHOT-STATE over=%s seed=%d year=%d day=%d money=%d let=%d/%d events=%d archive=%d" % [
+        str(state.game_over),
         seed_value, state.calendar_year(), state.clock.day, state.money,
         state.building.let_floors().size(), state.building.floors.size(),
         state.active_events.size(), state.archive.size(),
