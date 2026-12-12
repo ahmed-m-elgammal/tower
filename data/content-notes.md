@@ -67,6 +67,43 @@ Not translated yet, deliberately:
 - Arabic needs about ten percent more line height at the same size. Check the event card and the tenant card first; they are the tightest text on screen.
 - In Godot, set `Control.layout_direction` to `LAYOUT_DIRECTION_RTL` on the root when the locale is `ar-EG` and set the locale through `TranslationServer`. Anchor and container layouts mirror themselves; anything placed with raw pixel offsets does not, and has to be flipped by hand.
 
+## String keys
+
+The UI addresses a string by its dotted path, and `DataRegistry.raw_string` walks the tree one segment at a time, so `ui.row.empty` is `strings.ui.row.empty`. Blocks are therefore nested, not flat, and adding a block needs no code.
+
+The keys the UI asked for, with the placeholders each one takes. Anything not listed takes no placeholder and the caller passes nothing.
+
+| Key | Placeholder |
+|---|---|
+| `ui.row.empty` | none |
+| `ui.row.empty_hint` | none |
+| `ui.row.per_year` | `{amount}` |
+| `ui.row.problem` | none |
+| `ui.row.to_let` | none |
+| `ui.row.owes` | `{amount}` |
+| `ui.row.room_empty` | none |
+| `ui.hud.per_day` | `{amount}` |
+| `ui.hud.year` | `{year}` |
+| `ui.tray.rent_in` | `{amount}` |
+| `ui.tray.upkeep` | `{amount}` |
+| `ui.tray.today` | `{amount}` |
+| `ui.tray.pick_floor` | none |
+| `ui.room.rents` | `{amount}` |
+| `ui.room.no_tenant` | none |
+| `ui.card.paid_up` | none |
+| `ui.card.floor_line` | `{floor}`, `{years}` |
+| `ui.card.pinned` | none |
+| `ui.event.later` | none |
+| `ui.event.counter` | `{index}`, `{count}` |
+| `ui.event.no_money` | none |
+| `ui.archive.title` | none |
+| `ui.archive.count` | `{here}`, `{gone}` |
+| `ui.archive.rule` | none |
+| `ui.game_over.title` | none |
+| `ui.game_over.again` | none |
+
+**Two keys changed shape, and one call site has to change with them.** `ui.archive` and `ui.game_over` used to be plain strings; they are blocks now so that `ui.archive.title` and `ui.game_over.again` can exist underneath them. `src/ui/tower_screen.gd` still asks for `fmt("ui.game_over")`, which now returns a dictionary rather than a sentence, so it has to ask for `ui.game_over.title`. Nothing else in `src/` reads either key. `ui.new_game` is untouched, so the button on the game-over card keeps working.
+
 ## Adding content later
 
 1. Add the record to the file that owns it, with its Arabic field if it has one.

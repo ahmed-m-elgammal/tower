@@ -56,7 +56,11 @@
     "vacant": "دور فاضي",
     "rent_owed": "عليه {amount}",
     "remember": "العمارة فاكرة",
-    "archive": "الأرشيف",
+    "archive": {
+      "title": "الأرشيف",
+      "count": "{here} هنا · {gone} مشيوا",
+      "rule": "مفيش حد بيتمسح."
+    },
     "close": "اقفل",
     "collect": "حصّل المتأخرات",
     "problems": "{count} مشاكل",
@@ -66,10 +70,46 @@
     "lived": "{years} سنة هنا",
     "built_by": "اتبنى {year}",
     "no_memories": "لسه مفيش حاجة مكتوبة.",
-    "game_over": "العمارة ضاعت",
+    "game_over": {
+      "title": "العمارة ضاعت",
+      "again": "ابدأ من جديد"
+    },
     "new_game": "ابدأ من جديد",
     "lived_one": "سنة واحدة هنا",
     "building_line": "{name} · {let} من {floors} مؤجّر",
-    "raise_floor": "+ دور · {amount}"
+    "raise_floor": "+ دور · {amount}",
+    "row": {
+      "empty": "فاضي",
+      "empty_hint": "دوس عشان تبني",
+      "per_year": "{amount} في السنة",
+      "problem": "محتاج قرار",
+      "to_let": "للتأجير",
+      "owes": "عليه {amount}",
+      "room_empty": "لسه مفيش أوضة"
+    },
+    "hud": {
+      "year": "سنة {year}",
+      "per_day": "{amount} في اليوم"
+    },
+    "tray": {
+      "rent_in": "إيجار داخل {amount}",
+      "upkeep": "مصاريف {amount}",
+      "today": "النهاردة {amount}",
+      "pick_floor": "دلوقتي دوس على دور فاضي."
+    },
+    "room": {
+      "rents": "بيجيب {amount} في السنة",
+      "no_tenant": "لسه محدش ساكن هنا."
+    },
+    "card": {
+      "paid_up": "الإيجار مدفوع",
+      "floor_line": "الدور {floor} · {years} هنا",
+      "pinned": "محفوظة"
+    },
+    "event": {
+      "later": "بعدين",
+      "counter": "{index} من {count}",
+      "no_money": "مفيش فلوس كفاية لكده."
+    }
   }
 }

@@ -236,21 +236,33 @@ func test_arabic_strings(registry: DataRegistry) -> void:
     var arabic: Dictionary = parsed
     var missing: Array = []
     var bad_tokens: Array = []
-    for block in ["notices", "archive", "ui"]:
-        var english_block: Dictionary = registry.strings.get(block, {})
-        var arabic_block: Dictionary = arabic.get(block, {})
-        for key in english_block.keys():
-            if not arabic_block.has(key):
-                missing.append(block + "." + str(key))
-                continue
-            var english_tokens := _tokens(str(english_block[key]))
-            var arabic_tokens := _tokens(str(arabic_block[key]))
-            for token in english_tokens:
-                if not arabic_tokens.has(token):
-                    bad_tokens.append(block + "." + str(key) + " is missing " + str(token))
+    _compare_strings(registry.strings, arabic, "", missing, bad_tokens)
     _check(missing.is_empty(), "every string key has an Arabic line: %s" % str(missing))
     _check(bad_tokens.is_empty(), "every placeholder survives translation: %s" % str(bad_tokens))
     _check(arabic.has("_meta"), "strings.ar.json carries its right-to-left notes")
+
+
+## Walks both trees together, however deep the blocks go, so a nested block such as
+## ui.row or ui.event is compared key by key and placeholder by placeholder.
+func _compare_strings(english: Dictionary, arabic: Dictionary, prefix: String, missing: Array, bad_tokens: Array) -> void:
+    for key in english.keys():
+        if str(key) == "_meta":
+            continue
+        var path := str(key) if prefix == "" else prefix + "." + str(key)
+        var english_value: Variant = english[key]
+        if typeof(english_value) == TYPE_DICTIONARY:
+            if typeof(arabic.get(key)) != TYPE_DICTIONARY:
+                missing.append(path)
+                continue
+            _compare_strings(english_value, arabic[key], path, missing, bad_tokens)
+            continue
+        if not arabic.has(key):
+            missing.append(path)
+            continue
+        var arabic_tokens := _tokens(str(arabic[key]))
+        for token in _tokens(str(english_value)):
+            if not arabic_tokens.has(token):
+                bad_tokens.append(path + " is missing " + str(token))
 
 
 ## Structural reachability: with a full building and long standing tenants, every

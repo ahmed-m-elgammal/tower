@@ -165,6 +165,11 @@ func _on_state_changed(_reason: StringName) -> void:
     _refresh()
 
 
+## Used by the screenshot harness after it forces a state.
+func refresh_now() -> void:
+    _refresh()
+
+
 func _refresh() -> void:
     var state := Game.state
     if state == null:
@@ -174,8 +179,10 @@ func _refresh() -> void:
     _sky.set_light(light, state.calendar_year())
     hud.refresh(state, registry, state.active_events.size())
     var era := registry.era_for(state.calendar_year())
+    # In Arabic a Latin street name scrambles the line's direction, so the line
+    # carries the count only.
     _caption.text = "%s  ·  %s" % [str(era.get("note", "")), registry.fmt("ui.building_line", {
-        "name": str(state.building.name).to_upper(),
+        "name": "" if UIDir.is_rtl() else str(state.building.name).to_upper(),
         "let": state.building.let_floors().size(),
         "floors": state.building.floors.size(),
     })]
@@ -326,7 +333,7 @@ func _show_game_over(state: StateStore) -> void:
     var column := VBoxContainer.new()
     column.add_theme_constant_override("separation", 16)
     column.layout_direction = UIDir.layout()
-    var title := UITheme.display_label(Game.registry.fmt("ui.game_over"), UITheme.T_TITLE, UITheme.ALERT)
+    var title := UITheme.display_label(Game.registry.fmt("ui.game_over.title"), UITheme.T_TITLE, UITheme.ALERT)
     title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     var reason := UITheme.label(state.game_over_reason, UITheme.T_BODY, UITheme.INK)
     reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

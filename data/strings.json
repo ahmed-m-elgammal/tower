@@ -37,7 +37,11 @@
     "vacant": "Empty floor",
     "rent_owed": "Owes {amount}",
     "remember": "The building remembers",
-    "archive": "Archive",
+    "archive": {
+      "title": "The archive",
+      "count": "{here} here · {gone} gone",
+      "rule": "Nothing is deleted."
+    },
     "close": "Close",
     "collect": "Collect arrears",
     "problems": "{count} problems",
@@ -47,10 +51,46 @@
     "lived": "{years} years here",
     "built_by": "Built {year}",
     "no_memories": "Nothing written down yet.",
-    "game_over": "The building is lost",
+    "game_over": {
+      "title": "The building is lost",
+      "again": "Start again"
+    },
     "new_game": "Start again",
     "lived_one": "1 year here",
     "building_line": "{name} · {let} of {floors} let",
-    "raise_floor": "+ FLOOR · {amount}"
+    "raise_floor": "+ FLOOR · {amount}",
+    "row": {
+      "empty": "Empty",
+      "empty_hint": "Tap to build",
+      "per_year": "{amount} a year",
+      "problem": "Needs you",
+      "to_let": "To let",
+      "owes": "Owes {amount}",
+      "room_empty": "No room yet"
+    },
+    "hud": {
+      "year": "YEAR {year}",
+      "per_day": "{amount} a day"
+    },
+    "tray": {
+      "rent_in": "Rent in {amount}",
+      "upkeep": "Upkeep {amount}",
+      "today": "Today {amount}",
+      "pick_floor": "Now tap an empty floor."
+    },
+    "room": {
+      "rents": "Rents {amount} a year",
+      "no_tenant": "Nobody lives here yet."
+    },
+    "card": {
+      "paid_up": "Rent paid up",
+      "floor_line": "Floor {floor} · {years} here",
+      "pinned": "Remembered"
+    },
+    "event": {
+      "later": "Later",
+      "counter": "{index} of {count}",
+      "no_money": "Not enough for that."
+    }
   }
 }

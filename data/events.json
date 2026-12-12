@@ -9149,5 +9149,4548 @@
       }
     ],
     "cooldown_years": 24
+  },
+  {
+    "id": "the_kerosene_heater",
+    "title": "A heater that smokes",
+    "body": "{name} on floor {floor} has a kerosene heater that smokes into the room and the children sleep in the same room.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "max_calendar_year": 1990
+    },
+    "choices": [
+      {
+        "label": "Buy a safer one and take the old",
+        "cost": 140,
+        "outcome": "A new heater with a proper flue, and the old one goes into the bin room with a dent in the side. Nobody in that flat has a cough by March.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 13
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The smoking kerosene heater was replaced before the winter."
+          },
+          {
+            "op": "history",
+            "text": "Heater replaced for a safer one."
+          }
+        ]
+      },
+      {
+        "label": "Tell them to open a window",
+        "cost": 0,
+        "outcome": "A window open in January. The room is cold and the smoke is thinner and one child is ill for a month.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -12
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Was told to open a window instead of getting a new heater."
+          },
+          {
+            "op": "history",
+            "text": "A window opened instead of a heater."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_roof_in_summer",
+    "title": "Everybody sleeps on the roof",
+    "body": "It is too hot to sleep inside. Half the building has carried mattresses up to the roof, and {name} on floor {floor} asks whether that is allowed.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_calendar_year": 1972
+    },
+    "choices": [
+      {
+        "label": "Put up a rail and let them",
+        "cost": 120,
+        "outcome": "A rail around the edge, a light on a long cable, and the whole building sleeping under the sky from June to September.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 14
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 12
+          },
+          {
+            "op": "building",
+            "target": "roof_condition",
+            "value": -3
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The building slept on the roof every summer under a rail and a light."
+          },
+          {
+            "op": "history",
+            "text": "The roof opened for sleeping."
+          }
+        ]
+      },
+      {
+        "label": "The roof is not a bedroom",
+        "cost": 0,
+        "outcome": "The roof is not a bedroom. The mattresses go back down and the summer is slept through badly, one window at a time.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "history",
+            "text": "The roof kept shut at night."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_school_fees",
+    "title": "The fees are due",
+    "body": "The fees for the school on the corner are due and {name} on floor {floor} is short by half. The children have been sent home twice this month.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "max_calendar_year": 2005
+    },
+    "choices": [
+      {
+        "label": "Pay the fees",
+        "cost": 160,
+        "outcome": "Both children go back on Sunday with the receipt in their hand. Nobody in that flat mentions school again for years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 15
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The school fees were paid and the children went back on the Sunday."
+          },
+          {
+            "op": "history",
+            "text": "School fees paid."
+          }
+        ]
+      },
+      {
+        "label": "The rent comes first",
+        "cost": 0,
+        "outcome": "The rent comes first. The children stay at home for a term and the teacher comes round to ask why.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -13
+          },
+          {
+            "op": "memory",
+            "kind": "shame",
+            "text": "The children were kept home for a term because the fees were not paid."
+          },
+          {
+            "op": "history",
+            "text": "The fees left unpaid."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_sick_father",
+    "title": "A chest that will not clear",
+    "body": "The father on floor {floor} has had a cough since the winter and has stopped going up the stairs in one go. {name} asks about a doctor.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "max_calendar_year": 2000
+    },
+    "choices": [
+      {
+        "label": "Pay for the doctor and the x-ray",
+        "cost": 190,
+        "outcome": "A doctor, a film, and a course of tablets that costs more than the visit. He is back at work in six weeks.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 16
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The doctor and the x-ray were paid for when the chest would not clear."
+          },
+          {
+            "op": "history",
+            "text": "Doctor and x-ray paid for."
+          }
+        ]
+      },
+      {
+        "label": "He should go to the hospital",
+        "cost": 0,
+        "outcome": "He goes to the hospital, queues for a day and comes back with a paper and no tablets. The cough is there in the spring.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Was sent to the hospital queue and came back with a paper."
+          },
+          {
+            "op": "history",
+            "text": "Sent to the hospital queue."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_collection_for_a_wedding",
+    "title": "A plate at the door",
+    "body": "The building is collecting for a wedding on the second floor. {name} on floor {floor} is going door to door with a plate and a paper, and wants to know what the landlord puts in.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_years_in_building": 1
+    },
+    "choices": [
+      {
+        "label": "Put in more than anyone",
+        "cost": 150,
+        "outcome": "Your name goes at the top of the paper and the plate comes back heavy. The wedding is talked about for a year.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 14
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The landlord put more than anyone into the wedding plate."
+          },
+          {
+            "op": "history",
+            "text": "A share put into the wedding plate."
+          }
+        ]
+      },
+      {
+        "label": "Put in what everyone puts in",
+        "cost": 40,
+        "outcome": "The same as the neighbours, no more. It is fair, and the paper is read out at the entrance with the amounts beside the names.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 3
+          },
+          {
+            "op": "history",
+            "text": "The same share as the neighbours."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_dog_in_the_yard",
+    "title": "A dog in the yard",
+    "body": "A dog has moved into the yard under the stairs and {name} on floor {floor} has started leaving food out. Two other tenants want it gone before it bites a child.",
+    "weight": 2,
+    "requires": {
+      "tenant": true
+    },
+    "choices": [
+      {
+        "label": "Let it stay, and see a vet",
+        "cost": 110,
+        "outcome": "A vet, a collar and a name. The dog keeps the yard clear of rats for nine years and dies on the step it slept on.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -6
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The dog in the yard was allowed to stay and was seen by a vet."
+          },
+          {
+            "op": "history",
+            "text": "The yard dog kept and seen by a vet."
+          }
+        ]
+      },
+      {
+        "label": "It goes",
+        "cost": 0,
+        "outcome": "It goes in the back of a van on a Thursday. {name} stops leaving food out and stops saying much at all.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -12
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 8
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "The yard dog was taken away in a van."
+          },
+          {
+            "op": "history",
+            "text": "The yard dog removed."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_coffee_cups",
+    "title": "She reads the cups",
+    "body": "{name} on floor {floor} reads coffee cups for the women of the street on Fridays, and one of them has told her husband that the reading said the rent would go up.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "max_calendar_year": 1999
+    },
+    "choices": [
+      {
+        "label": "Laugh and leave her to it",
+        "cost": 0,
+        "outcome": "You laugh, and the building hears that the landlord laughed. The Friday readings get busier and the rent does not go up.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 8
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 6
+          },
+          {
+            "op": "memory",
+            "kind": "neighbour",
+            "text": "The landlord laughed at the coffee cups and the readings got busier."
+          },
+          {
+            "op": "history",
+            "text": "The coffee cup readings left alone."
+          }
+        ]
+      },
+      {
+        "label": "Stop the readings",
+        "cost": 0,
+        "outcome": "The readings stop. Three women stop speaking to her and one of them starts a rumour that is worse than the cups.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -14
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "The coffee cup readings were stopped and the landing turned on her."
+          },
+          {
+            "op": "history",
+            "text": "The readings stopped."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_deaf_old_man",
+    "title": "The radio at full volume",
+    "body": "The old man below floor {floor} is going deaf and his radio is at full volume from six in the morning. {name} cannot sleep and will not complain to his face.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "min_floor": 2,
+      "room_tags": [
+        "home"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Buy him headphones",
+        "cost": 90,
+        "outcome": "Headphones he can wear with the radio at full. He cannot hear the doorbell afterwards and the neighbours start knocking louder instead.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "relation",
+            "other": "downstairs",
+            "value": 12
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The deaf old man got headphones and the building got its mornings back."
+          },
+          {
+            "op": "history",
+            "text": "Headphones bought for the radio."
+          }
+        ]
+      },
+      {
+        "label": "Tell him to turn it down",
+        "cost": 0,
+        "outcome": "He turns it down, cannot hear it, and turns it back up within the week. {name} starts sleeping with a cloth over their ears.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "relation",
+            "other": "downstairs",
+            "value": -8
+          },
+          {
+            "op": "history",
+            "text": "The radio turned down and back up."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_stair_cleaner",
+    "title": "Somebody has to wash the stairs",
+    "body": "{name} on floor {floor} has washed the stairs every Saturday for two years for nothing. The neighbours have started to expect it and nobody has offered anything.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_years_in_building": 2
+    },
+    "choices": [
+      {
+        "label": "Pay for it, monthly",
+        "cost": 60,
+        "outcome": "A small wage on the first of every month for a job nobody else would do. The stairs are washed on Saturdays for the next eleven years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 14
+          },
+          {
+            "op": "condition",
+            "value": 10
+          },
+          {
+            "op": "memory",
+            "kind": "work",
+            "text": "Washing the stairs became a paid job on the first of the month."
+          },
+          {
+            "op": "history",
+            "text": "The stair washing put on a wage."
+          }
+        ]
+      },
+      {
+        "label": "Thank them and leave it",
+        "cost": 0,
+        "outcome": "You thank them, warmly, and leave it. The washing stops in the spring and nobody notices until the stairs are black.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "condition",
+            "value": -8
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Two years of washing the stairs for nothing and a thank you."
+          },
+          {
+            "op": "history",
+            "text": "The stair washing left unpaid."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_old_man_wants_to_be_remembered",
+    "title": "Put my name on something",
+    "body": "{name} on floor {floor} has been here since the building was new. They would like their name on something that will still be there when they are not.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_years_in_building": 10
+    },
+    "choices": [
+      {
+        "label": "Put it on the entrance, in brass",
+        "cost": 130,
+        "outcome": "A small brass plate by the door with their name and the year they moved in. They stop strangers in the street to show them.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 16
+          },
+          {
+            "op": "condition",
+            "value": 4
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "A brass plate with their name went up by the entrance."
+          },
+          {
+            "op": "history",
+            "text": "A name put on the entrance in brass."
+          }
+        ]
+      },
+      {
+        "label": "Names on walls are for the dead",
+        "cost": 0,
+        "outcome": "Names on walls are for the dead, you say. They nod and do not bring it up again, and they are dead within four years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -14
+          },
+          {
+            "op": "memory",
+            "kind": "loss",
+            "text": "Asked for a name on the wall and was told names are for the dead."
+          },
+          {
+            "op": "history",
+            "text": "The name refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_smell_of_the_workshop",
+    "title": "The smell gets into the flats",
+    "body": "The workshop on floor {floor} boils glue in the afternoons and the smell goes up the shaft into three flats. {name} has washed the curtains twice.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "trade"
+      ],
+      "max_calendar_year": 1999
+    },
+    "choices": [
+      {
+        "label": "Put a fan and a duct in",
+        "cost": 200,
+        "outcome": "A duct up the back wall and a fan that runs all afternoon. The glue still boils and the curtains stay clean.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "condition",
+            "value": 4
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "A duct took the glue smell out of the flats above the workshop."
+          },
+          {
+            "op": "history",
+            "text": "Duct fitted for the workshop."
+          }
+        ]
+      },
+      {
+        "label": "Boil it after six",
+        "cost": 0,
+        "outcome": "The glue boils after six instead, when the windows are shut and the smell sits in the stairwell all night.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "relation",
+            "other": "upstairs",
+            "value": -12
+          },
+          {
+            "op": "history",
+            "text": "The glue moved to the evening."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_bakery_queue",
+    "title": "The queue is in the entrance",
+    "body": "The bakery on floor {floor} has a queue at five in the morning that stands inside the entrance out of the rain. {name} steps over people to get to work.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "trade"
+      ],
+      "max_calendar_year": 1995
+    },
+    "choices": [
+      {
+        "label": "Put a bench and a rope out front",
+        "cost": 90,
+        "outcome": "A bench along the wall and a rope that keeps the queue off the stairs. The building starts its day by walking past its own bakery.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 9
+          },
+          {
+            "op": "memory",
+            "kind": "neighbour",
+            "text": "A bench and a rope kept the bread queue off the stairs."
+          },
+          {
+            "op": "history",
+            "text": "Bench and rope for the bread queue."
+          }
+        ]
+      },
+      {
+        "label": "The queue waits in the street",
+        "cost": 0,
+        "outcome": "The queue waits in the street, in the rain, and the bakery's trade drops by a quarter in the winter.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -8
+          },
+          {
+            "op": "history",
+            "text": "The queue pushed into the street."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_sacks_on_the_landing",
+    "title": "Sacks on the landing",
+    "body": "The shop on floor {floor} keeps its sacks on the landing between deliveries and the landing now holds forty of them. {name} says the fire would go up the stairs on them.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "trade"
+      ],
+      "min_floor": 1
+    },
+    "choices": [
+      {
+        "label": "Build a store at the back",
+        "cost": 230,
+        "outcome": "A lockable store at the back of the shop. The landing is clear, the sacks are dry, and the stairs are stairs again.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "condition",
+            "value": 8
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "A store was built at the back so the sacks came off the landing."
+          },
+          {
+            "op": "history",
+            "text": "A store built for the shop."
+          }
+        ]
+      },
+      {
+        "label": "They stay on the landing",
+        "cost": 0,
+        "outcome": "They stay. Somebody drops a cigarette end on them in the second winter and it is put out with a bucket of water.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "condition",
+            "value": -8
+          },
+          {
+            "op": "memory",
+            "kind": "loss",
+            "text": "The sacks on the landing caught a cigarette end one winter."
+          },
+          {
+            "op": "history",
+            "text": "The sacks left on the landing."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_borrowed_electricity",
+    "title": "A cable down the stairwell",
+    "body": "The shop on floor {floor} has run a cable from the stairwell light down to its counter. The building pays for the shop's lighting and the shop does not know it has been noticed.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "trade"
+      ],
+      "min_calendar_year": 1980
+    },
+    "choices": [
+      {
+        "label": "Give it its own meter",
+        "cost": 180,
+        "outcome": "A meter of its own and the cable taken down. The bill drops and nobody has to be accused of anything.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 9
+          },
+          {
+            "op": "money",
+            "value": 40
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The shop got its own meter and the stairwell cable came down."
+          },
+          {
+            "op": "history",
+            "text": "A separate meter fitted for the shop."
+          }
+        ]
+      },
+      {
+        "label": "Cut the cable",
+        "cost": 0,
+        "outcome": "The cable is cut one morning. The shop works by a lamp for a month and pays you in exact change from then on.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -12
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "The stairwell cable was cut without a word."
+          },
+          {
+            "op": "history",
+            "text": "The cable cut."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_ice_seller",
+    "title": "Ice at the door",
+    "body": "A man is selling ice from a cart at the entrance every afternoon in the heat, and the water runs down the step into the hallway.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "max_calendar_year": 1988
+    },
+    "choices": [
+      {
+        "label": "Let him trade and put a drain in",
+        "cost": 100,
+        "outcome": "A channel in the step and the cart stays. The building has cold water all summer and the hallway stays dry.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 8
+          },
+          {
+            "op": "money",
+            "value": 30
+          },
+          {
+            "op": "memory",
+            "kind": "neighbour",
+            "text": "The ice cart stayed and the step got a drain."
+          },
+          {
+            "op": "history",
+            "text": "The ice cart allowed with a drain."
+          }
+        ]
+      },
+      {
+        "label": "Move him on",
+        "cost": 0,
+        "outcome": "He moves to the corner. The water goes with him and so does the cold water in August.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -7
+          },
+          {
+            "op": "history",
+            "text": "The ice cart moved on."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_telephone_in_the_flat",
+    "title": "A telephone of their own",
+    "body": "{name} on floor {floor} has been offered a telephone in the flat, and the wire has to come up the front of the building because there is no shaft.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_calendar_year": 1984,
+      "max_calendar_year": 2004
+    },
+    "choices": [
+      {
+        "label": "Run it properly up the back",
+        "cost": 170,
+        "outcome": "A conduit up the back wall and a socket inside the door. The front of the building stays clean and the telephone works in the rain.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "condition",
+            "value": 5
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The telephone wire went up the back wall in a proper conduit."
+          },
+          {
+            "op": "history",
+            "text": "Telephone wire run properly."
+          }
+        ]
+      },
+      {
+        "label": "Down the front, however it comes",
+        "cost": 0,
+        "outcome": "Down the front of the building, over two balconies. Within three years there are nine wires and the front looks like a loom.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -6
+          },
+          {
+            "op": "condition",
+            "value": -6
+          },
+          {
+            "op": "history",
+            "text": "Wires down the front of the building."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_chickens_on_the_balcony",
+    "title": "Chickens on the balcony",
+    "body": "{name} on floor {floor} keeps four chickens on the balcony. The eggs are real and the smell reaches the flat below by July.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 2,
+      "room_tags": [
+        "home"
+      ],
+      "max_calendar_year": 1992
+    },
+    "choices": [
+      {
+        "label": "Move them to the roof",
+        "cost": 80,
+        "outcome": "A coop on the roof with a proper floor. The eggs keep coming down and the balcony smells of washing again.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "relation",
+            "other": "downstairs",
+            "value": 8
+          },
+          {
+            "op": "building",
+            "target": "roof_condition",
+            "value": -3
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The chickens moved to the roof and the flat below could open its windows."
+          },
+          {
+            "op": "history",
+            "text": "Chickens moved to the roof."
+          }
+        ]
+      },
+      {
+        "label": "No livestock in a flat",
+        "cost": 0,
+        "outcome": "No livestock in a flat. The chickens go to the market and the children are told it was for the best.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "The chickens were sold at the market."
+          },
+          {
+            "op": "history",
+            "text": "Chickens sold."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_bin_man",
+    "title": "The bin man wants a monthly",
+    "body": "The bin man has started asking the building for a monthly payment and has started skipping the entrance when he does not get one.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "min_calendar_year": 1975
+    },
+    "choices": [
+      {
+        "label": "Pay him for the whole building",
+        "cost": 70,
+        "outcome": "A monthly payment from the building and the bins are emptied every morning before seven. It is not the arrangement anyone wanted and it works.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 9
+          },
+          {
+            "op": "condition",
+            "value": 8
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The bin man was paid by the building and the bins went out every morning."
+          },
+          {
+            "op": "history",
+            "text": "The bin man paid monthly."
+          }
+        ]
+      },
+      {
+        "label": "He is paid by the council",
+        "cost": 0,
+        "outcome": "He is paid by the council, you say. The entrance is skipped for a month and the smell reaches the first floor by the second week.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -12
+          },
+          {
+            "op": "condition",
+            "value": -8
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "The bins were skipped for a month over the council's wages."
+          },
+          {
+            "op": "history",
+            "text": "The bin man refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_woman_who_minds_the_children",
+    "title": "She minds the building's children",
+    "body": "{name} on floor {floor} minds six children from the building while their mothers work. She has never asked for anything and the flat is too small.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_calendar_year": 1980,
+      "max_calendar_year": 2012
+    },
+    "choices": [
+      {
+        "label": "Pay her, and give her the empty floor",
+        "cost": 240,
+        "outcome": "The empty floor on one becomes a room with a table and six small chairs. Half the mothers in the building go back to work full time.",
+        "effects": [
+          {
+            "op": "convert_room",
+            "value": "studio"
+          },
+          {
+            "op": "mood",
+            "value": 15
+          },
+          {
+            "op": "notice",
+            "text": "The empty floor became the room where the building's children are minded."
+          }
+        ]
+      },
+      {
+        "label": "It is her own business",
+        "cost": 0,
+        "outcome": "It is her own business. She keeps minding them in one room until her back gives out, and then nobody does it.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Minded six children in one room and was never paid for it."
+          },
+          {
+            "op": "history",
+            "text": "The child minding left unpaid."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 30
+  },
+  {
+    "id": "the_sacks_of_charcoal",
+    "title": "Charcoal in the basement",
+    "body": "Someone is storing sacks of charcoal in the basement next to the gas pipe. {name} on floor {floor} has been down there with a lamp and does not like it.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_calendar_year": 1974
+    },
+    "choices": [
+      {
+        "label": "Clear it out and lock the basement",
+        "cost": 120,
+        "outcome": "The sacks go, the pipe is boxed in, and the basement gets a lock with one key per floor. The lamp does not go down there again.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "condition",
+            "value": 7
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The charcoal came out of the basement and the gas pipe was boxed in."
+          },
+          {
+            "op": "history",
+            "text": "Basement cleared and locked."
+          }
+        ]
+      },
+      {
+        "label": "It is only charcoal",
+        "cost": 0,
+        "outcome": "It is only charcoal. It is still there in the winter, and so is the pipe, and so is the lamp.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "condition",
+            "value": -5
+          },
+          {
+            "op": "history",
+            "text": "The charcoal left in the basement."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_drummer_next_door",
+    "title": "A drummer practising",
+    "body": "The son on floor {floor} has been taken on as a wedding drummer and practises on the landing every afternoon. {name} says the whole building now knows the rhythm.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 2,
+      "room_tags": [
+        "home"
+      ],
+      "max_calendar_year": 1995
+    },
+    "choices": [
+      {
+        "label": "Let him practise, in the yard",
+        "cost": 50,
+        "outcome": "The drum moves to the yard, where the street can hear it and the building does not have to. He plays at eleven weddings that year.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 8
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The wedding drummer practised in the yard and played eleven weddings that year."
+          },
+          {
+            "op": "history",
+            "text": "The drum moved to the yard."
+          }
+        ]
+      },
+      {
+        "label": "Not on the landing",
+        "cost": 0,
+        "outcome": "Not on the landing. He practises at his uncle's and the building loses the one thing it had to talk about.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -8
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "The drum was sent off the landing."
+          },
+          {
+            "op": "history",
+            "text": "The drummer sent elsewhere."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_girl_who_wants_to_stay_on",
+    "title": "She wants to finish school",
+    "body": "The daughter on floor {floor} is fifteen and wants to stay at school. Her father has a place lined up for her in a workshop and the argument has been going on since the summer.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_calendar_year": 1974,
+      "max_calendar_year": 2005
+    },
+    "choices": [
+      {
+        "label": "Pay the family what she would earn",
+        "cost": 200,
+        "outcome": "The money makes the argument for her. She finishes school, then a diploma, then works in an office for thirty years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 16
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The family was paid what she would have earned so she could finish school."
+          },
+          {
+            "op": "history",
+            "text": "The girl stayed on at school."
+          }
+        ]
+      },
+      {
+        "label": "That is the family's decision",
+        "cost": 0,
+        "outcome": "It is the family's decision. She goes to the workshop at fifteen and is still there at forty, with a good hand and a bad back.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -12
+          },
+          {
+            "op": "memory",
+            "kind": "loss",
+            "text": "Left school at fifteen for the workshop."
+          },
+          {
+            "op": "history",
+            "text": "The daughter sent to the workshop."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_boy_leaves_school_for_the_shop",
+    "title": "The boy is behind the counter",
+    "body": "The boy from floor {floor} is behind the counter of the shop instead of at school. {name} says he is quick with the customers and the family needs the wage.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "trade",
+        "home"
+      ],
+      "max_calendar_year": 1999
+    },
+    "choices": [
+      {
+        "label": "Pay for him to go in the evenings",
+        "cost": 140,
+        "outcome": "School in the evening, counter in the morning. He is tired for two years and then he is a man with a certificate and a shop.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 13
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The boy did school in the evenings and kept the counter in the mornings."
+          },
+          {
+            "op": "history",
+            "text": "Evening school paid for."
+          }
+        ]
+      },
+      {
+        "label": "He is learning a trade",
+        "cost": 0,
+        "outcome": "He is learning a trade, which is true. He keeps the counter for eleven years and never learns to read a delivery note.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "memory",
+            "kind": "loss",
+            "text": "Left school at thirteen for the counter."
+          },
+          {
+            "op": "history",
+            "text": "The boy kept at the counter."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_aunt_who_stays_a_month",
+    "title": "A month that becomes a year",
+    "body": "The aunt from floor {floor} came for a month in the spring. It is now the following spring and she is doing the shopping and knows everybody's business.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_years_in_building": 1
+    },
+    "choices": [
+      {
+        "label": "Let her stay and put her on the rent",
+        "cost": 0,
+        "outcome": "She stays, and pays a share of the rent from her pension. She is at every door with soup for the next nine years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "money",
+            "value": 40
+          },
+          {
+            "op": "memory",
+            "kind": "family",
+            "text": "The aunt stayed and paid a share of the rent from her pension."
+          },
+          {
+            "op": "history",
+            "text": "The aunt put on the rent."
+          }
+        ]
+      },
+      {
+        "label": "She is not on the lease",
+        "cost": 0,
+        "outcome": "She is not on the lease. She goes back up the river in the summer and the flat is quieter and colder.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "The aunt was sent back up the river over the lease."
+          },
+          {
+            "op": "history",
+            "text": "The aunt sent home."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_tenant_who_pays_in_coins",
+    "title": "A bag of small change",
+    "body": "{name} on floor {floor} pays the rent every month in a bag of small change from the market stall. It takes twenty minutes to count and it is always exactly right.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home",
+        "trade"
+      ],
+      "min_years_in_building": 1
+    },
+    "choices": [
+      {
+        "label": "Count it, and say thank you",
+        "cost": 0,
+        "outcome": "Twenty minutes at the door every month for years. It is always right, and the counting becomes a conversation.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "memory",
+            "kind": "neighbour",
+            "text": "The rent was counted out of a bag of change every month for years."
+          },
+          {
+            "op": "history",
+            "text": "The change counted without complaint."
+          }
+        ]
+      },
+      {
+        "label": "Ask for notes",
+        "cost": 0,
+        "outcome": "Notes from now on. They get them from the stall's takings at a cost, and the twenty minutes at the door stop being a conversation.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "memory",
+            "kind": "shame",
+            "text": "Was told to bring notes instead of the change from the stall."
+          },
+          {
+            "op": "history",
+            "text": "Change refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_boiler_in_the_bathroom",
+    "title": "A boiler over the bath",
+    "body": "{name} on floor {floor} wants a small gas boiler over the bath so there is hot water without a kettle. The wall it would hang on is shared with the flat next door.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_calendar_year": 1978
+    },
+    "choices": [
+      {
+        "label": "Fit it properly with a flue",
+        "cost": 260,
+        "outcome": "A boiler, a flue through the outside wall and a certificate. Hot water on that floor for the first time, and the neighbour's wall is made good.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 13
+          },
+          {
+            "op": "condition",
+            "value": 8
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The first boiler on the floor went in with a proper flue."
+          },
+          {
+            "op": "history",
+            "text": "Boiler fitted with a flue."
+          }
+        ]
+      },
+      {
+        "label": "Kettles are cheaper",
+        "cost": 0,
+        "outcome": "Kettles are cheaper. The family heats water for five people on a stove for another decade.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Heated water for five people on a stove for ten years."
+          },
+          {
+            "op": "history",
+            "text": "The boiler refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_neighbour_wants_the_key",
+    "title": "A key for the neighbour",
+    "body": "{name} on floor {floor} wants a key to the entrance for a neighbour who comes in at night, and the neighbour is the one person on the landing nobody trusts.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 1
+    },
+    "choices": [
+      {
+        "label": "One key, signed for",
+        "cost": 30,
+        "outcome": "A key, a signature and a line in the book by the door. Nothing goes missing and the landing starts saying good evening.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 9
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 10
+          },
+          {
+            "op": "memory",
+            "kind": "neighbour",
+            "text": "A key was signed for and the landing started saying good evening."
+          },
+          {
+            "op": "history",
+            "text": "A key signed for."
+          }
+        ]
+      },
+      {
+        "label": "No keys to anyone",
+        "cost": 0,
+        "outcome": "No keys to anyone. The neighbour waits outside for somebody to come in, sometimes until eleven, and the landing notices who decided that.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -12
+          },
+          {
+            "op": "history",
+            "text": "The key refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_stranger_on_the_stairs",
+    "title": "Someone sleeping on the stairs",
+    "body": "There is a man asleep on the second landing who nobody in the building recognises. {name} on floor {floor} stepped over him twice this week.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "min_floor": 2,
+      "min_calendar_year": 1985
+    },
+    "choices": [
+      {
+        "label": "Give him the doorman's room for a week",
+        "cost": 60,
+        "outcome": "A week in the room under the stairs, a wash and a meal. He is gone in four days with the bins out and the stairs swept.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The man asleep on the second landing got a week under the stairs."
+          },
+          {
+            "op": "history",
+            "text": "A week given to the man on the stairs."
+          }
+        ]
+      },
+      {
+        "label": "Put him out",
+        "cost": 0,
+        "outcome": "He is put out on a Tuesday. He is back on the landing in a fortnight and the second floor stops leaving anything valuable in the hall.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "condition",
+            "value": -4
+          },
+          {
+            "op": "history",
+            "text": "The man on the stairs put out."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_window_and_the_ball",
+    "title": "A window and a ball",
+    "body": "A ball has gone through the window of floor {floor} for the third time this year. {name} has kept the ball and wants to know who is paying.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 1,
+      "room_tags": [
+        "home"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Pay for the glass and a net",
+        "cost": 110,
+        "outcome": "The glass is replaced and a net goes up over the yard wall. The ball stays inside the yard for the rest of the decade.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "condition",
+            "value": 5
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "A net went up over the yard wall after the third window."
+          },
+          {
+            "op": "history",
+            "text": "Glass replaced and a net fitted."
+          }
+        ]
+      },
+      {
+        "label": "The boys' fathers pay",
+        "cost": 0,
+        "outcome": "Three fathers are found and made to pay a third each. Two of them pay, one of them does not, and the window is boarded until the spring.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -8
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -10
+          },
+          {
+            "op": "condition",
+            "value": -6
+          },
+          {
+            "op": "history",
+            "text": "The fathers billed for the window."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_invitation_to_the_wedding",
+    "title": "A card at the door",
+    "body": "There is a wedding card at the door for the landlord from floor {floor}. {name} wants to know whether you will come, because the whole building will be watching whether you do.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_years_in_building": 1
+    },
+    "choices": [
+      {
+        "label": "Go, and sit at the back",
+        "cost": 80,
+        "outcome": "You go, you sit at the back, you eat and you leave before the dancing. It is talked about for a month and the family never forgets it.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 13
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 10
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The landlord came to the wedding and sat at the back."
+          },
+          {
+            "op": "history",
+            "text": "Went to the wedding."
+          }
+        ]
+      },
+      {
+        "label": "Send a gift instead",
+        "cost": 60,
+        "outcome": "A gift and an apology. The gift is put on the table with the others and the empty chair at the back is noticed.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -6
+          },
+          {
+            "op": "history",
+            "text": "A gift sent instead of attending."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_pigeon_man_dies",
+    "title": "The coop is empty",
+    "body": "The man with the pigeons on the roof has died and his son wants nothing to do with the birds. {name} on floor {floor} asks what happens to the coop.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 3,
+      "min_calendar_year": 1980
+    },
+    "choices": [
+      {
+        "label": "Keep the coop and give the birds to the boy below",
+        "cost": 90,
+        "outcome": "The coop stays on the roof and the boy from the third floor takes it over. He keeps pigeons there for twenty years and is buried from the same building.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "memory",
+            "kind": "family",
+            "text": "The pigeon coop passed to the boy from the third floor."
+          },
+          {
+            "op": "history",
+            "text": "The coop passed on."
+          }
+        ]
+      },
+      {
+        "label": "Take it down",
+        "cost": 0,
+        "outcome": "The coop comes down in a morning. The roof is emptier and the building has one less thing on it.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -8
+          },
+          {
+            "op": "building",
+            "target": "roof_condition",
+            "value": 4
+          },
+          {
+            "op": "history",
+            "text": "The coop taken down."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_first_air_conditioner",
+    "title": "A box in the window",
+    "body": "{name} on floor {floor} has bought an air conditioner and wants to hang the box out of the front window where the whole street can see it.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 2,
+      "room_tags": [
+        "home"
+      ],
+      "min_calendar_year": 1992
+    },
+    "choices": [
+      {
+        "label": "Fit it properly, with a bracket",
+        "cost": 240,
+        "outcome": "A steel bracket, a drain pipe and a hole cut by somebody who knows how. It runs for fifteen years and the wall behind it stays dry.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "condition",
+            "value": 6
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The first air conditioner in the building went in on a proper bracket."
+          },
+          {
+            "op": "history",
+            "text": "Air conditioner fitted properly."
+          }
+        ]
+      },
+      {
+        "label": "Hang it however it fits",
+        "cost": 0,
+        "outcome": "It hangs on two bolts and a piece of wood. It drips onto the balcony below for a year and the wall behind it goes black.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -8
+          },
+          {
+            "op": "condition",
+            "value": -8
+          },
+          {
+            "op": "relation",
+            "other": "downstairs",
+            "value": -10
+          },
+          {
+            "op": "history",
+            "text": "Air conditioner hung on two bolts."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_video_recorder",
+    "title": "A machine that records",
+    "body": "{name} on floor {floor} has a video recorder and half the building wants to watch films at the weekend. The landing cannot take the queue.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_calendar_year": 1988,
+      "max_calendar_year": 2008
+    },
+    "choices": [
+      {
+        "label": "One night a week, in the entrance",
+        "cost": 90,
+        "outcome": "A television and the recorder in the entrance on Thursdays, chairs from every flat. It runs for four years and the children of the building grow up on those films.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 13
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 14
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "Films in the entrance every Thursday for four years."
+          },
+          {
+            "op": "history",
+            "text": "Thursday films in the entrance."
+          }
+        ]
+      },
+      {
+        "label": "Their flat, their films",
+        "cost": 0,
+        "outcome": "Their flat, their films. Six people sit on the floor of one room and the rest of the landing is quiet and a bit jealous.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -4
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -6
+          },
+          {
+            "op": "history",
+            "text": "The films kept inside one flat."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_first_computer",
+    "title": "A computer in the flat",
+    "body": "{name} on floor {floor} has brought a computer home from the office to work on at night, and the electricity on that floor cannot take it and the kettle at once.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_calendar_year": 1996,
+      "max_calendar_year": 2014
+    },
+    "choices": [
+      {
+        "label": "Upgrade the supply to the flat",
+        "cost": 280,
+        "outcome": "A heavier cable and a proper board. The computer runs, the kettle runs, and the lights stop dipping when the lift starts.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "condition",
+            "value": 8
+          },
+          {
+            "op": "memory",
+            "kind": "work",
+            "text": "The flat was rewired so a computer could run at night."
+          },
+          {
+            "op": "history",
+            "text": "Flat supply upgraded for a computer."
+          }
+        ]
+      },
+      {
+        "label": "Kettle or computer, not both",
+        "cost": 0,
+        "outcome": "One at a time. The work is done at the office and the computer comes home to sit under a cloth.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -8
+          },
+          {
+            "op": "history",
+            "text": "The computer left under a cloth."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_school_bus",
+    "title": "A bus at the door at seven",
+    "body": "The private school sends a bus for the children on floor {floor} at seven in the morning and it blocks the entrance while it waits.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_calendar_year": 1998
+    },
+    "choices": [
+      {
+        "label": "Ask the school to wait at the corner",
+        "cost": 0,
+        "outcome": "The bus waits at the corner and the children walk forty metres with their bags. The entrance stays clear and nobody is late.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 9
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 8
+          },
+          {
+            "op": "memory",
+            "kind": "neighbour",
+            "text": "The school bus moved to the corner and the entrance stayed clear."
+          },
+          {
+            "op": "history",
+            "text": "The school bus moved to the corner."
+          }
+        ]
+      },
+      {
+        "label": "It is ten minutes",
+        "cost": 0,
+        "outcome": "It is ten minutes, you say. It is ten minutes every morning for nine years and the neighbours on the ground floor stop opening their shutters until eight.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -10
+          },
+          {
+            "op": "history",
+            "text": "The school bus left at the door."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_glass_on_the_balcony",
+    "title": "Glass on the balcony",
+    "body": "{name} on floor {floor} wants the balcony closed in glass rather than aluminium, which is better and four times the price, and would be the first on the street.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 2,
+      "room_tags": [
+        "home"
+      ],
+      "min_calendar_year": 1998
+    },
+    "choices": [
+      {
+        "label": "Let them do it in glass",
+        "cost": 300,
+        "outcome": "A glass balcony that holds the heat in and the noise out. Two more floors do it the same way within three years and the front of the building looks deliberate.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "condition",
+            "value": 6
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The first glass balcony on the street went up on that floor."
+          },
+          {
+            "op": "history",
+            "text": "A glass balcony fitted."
+          }
+        ]
+      },
+      {
+        "label": "Aluminium like everywhere else",
+        "cost": 0,
+        "outcome": "Aluminium, like everywhere else. It is fine, it is cheap, and the front of the building looks like the rest of the street.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -4
+          },
+          {
+            "op": "history",
+            "text": "Aluminium balcony fitted."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_man_who_retires",
+    "title": "Thirty years and a paper",
+    "body": "{name} on floor {floor} has retired from the ministry after thirty years with a paper and a watch. They have asked whether they can help with the building now that the days are empty.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_years_in_building": 6
+    },
+    "choices": [
+      {
+        "label": "Give them the accounts",
+        "cost": 0,
+        "outcome": "The rent book, the bills and a chair by the window. The building's books are the best kept in the street for the next decade.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 14
+          },
+          {
+            "op": "money",
+            "value": 60
+          },
+          {
+            "op": "memory",
+            "kind": "work",
+            "text": "Retired from the ministry and took over the building's books."
+          },
+          {
+            "op": "history",
+            "text": "The building's books handed over."
+          }
+        ]
+      },
+      {
+        "label": "There is nothing to help with",
+        "cost": 0,
+        "outcome": "There is nothing to help with. They sit by the window with the paper and the watch and are dead inside four years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -13
+          },
+          {
+            "op": "memory",
+            "kind": "loss",
+            "text": "Was told there was nothing to help with after thirty years of work."
+          },
+          {
+            "op": "history",
+            "text": "The offer refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_pharmacy_next_door",
+    "title": "A pharmacy on the corner",
+    "body": "A pharmacy is opening on the corner and {name} on floor {floor} has been offered the use of the building's back yard for a delivery hatch.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "trade"
+      ],
+      "min_calendar_year": 1990
+    },
+    "choices": [
+      {
+        "label": "Let them have the hatch, for a rent",
+        "cost": 0,
+        "outcome": "A hatch, a light and a small rent every month. The building gets a pharmacist who does not charge the neighbours for advice.",
+        "effects": [
+          {
+            "op": "money",
+            "value": 120
+          },
+          {
+            "op": "mood",
+            "value": 8
+          },
+          {
+            "op": "memory",
+            "kind": "work",
+            "text": "The pharmacy's delivery hatch paid a rent to the building."
+          },
+          {
+            "op": "history",
+            "text": "The delivery hatch let."
+          }
+        ]
+      },
+      {
+        "label": "The yard is the yard",
+        "cost": 0,
+        "outcome": "The yard is the yard. The pharmacy uses the pavement instead and the deliveries block the corner twice a week.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -6
+          },
+          {
+            "op": "history",
+            "text": "The hatch refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_tank_leaks_again",
+    "title": "A wet patch on the top floor",
+    "body": "There is a wet patch on the ceiling of the top floor that comes and goes with the weather. {name} on floor {floor} says it is the tank above and has been saying so for a year.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "min_floor": 5
+    },
+    "choices": [
+      {
+        "label": "Replace the tank",
+        "cost": 340,
+        "outcome": "A new tank on a proper base with a lid. The patch dries, the ceiling is made good, and the top floor stops smelling of damp in the winter.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 13
+          },
+          {
+            "op": "building",
+            "target": "roof_condition",
+            "value": 12
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The roof tank was replaced and the wet patch dried out."
+          },
+          {
+            "op": "history",
+            "text": "Roof tank replaced."
+          }
+        ]
+      },
+      {
+        "label": "It is the weather",
+        "cost": 0,
+        "outcome": "It is the weather, you say, for the third year. The plaster comes down on the bed in the fourth and nobody is in it.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -13
+          },
+          {
+            "op": "condition",
+            "value": -10
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "The wet patch was blamed on the weather for three years until the plaster fell."
+          },
+          {
+            "op": "history",
+            "text": "The wet patch left alone."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_son_with_the_microbus",
+    "title": "A microbus in the family",
+    "body": "The son on floor {floor} has bought a microbus on instalments and runs the airport road at night. He wants to park it in the yard and the yard is where the children play.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_calendar_year": 1990
+    },
+    "choices": [
+      {
+        "label": "Let him park it, and mark the yard",
+        "cost": 120,
+        "outcome": "A marked bay at the back and the children's half left clear. He pays a little for it and drives that road for eleven years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "money",
+            "value": 80
+          },
+          {
+            "op": "memory",
+            "kind": "work",
+            "text": "The microbus got a marked bay in the yard and paid for it."
+          },
+          {
+            "op": "history",
+            "text": "A bay marked for the microbus."
+          }
+        ]
+      },
+      {
+        "label": "The yard is for the children",
+        "cost": 0,
+        "outcome": "The yard is for the children. He parks on the street, gets a wing mirror taken off in the first month, and moves the bus to his uncle's street.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Was refused a bay in the yard for the microbus."
+          },
+          {
+            "op": "history",
+            "text": "The yard kept for the children."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_visa",
+    "title": "A visa and a suitcase",
+    "body": "{name} on floor {floor} has a visa at last, after two years of papers, and leaves in eleven days. The flat is paid up and the family stays behind.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_calendar_year": 1985
+    },
+    "choices": [
+      {
+        "label": "Keep the flat for the family",
+        "cost": 0,
+        "outcome": "The family keeps the flat and the rent stays in the wife's name. He sends money from the first month and comes back for a summer every three years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 13
+          },
+          {
+            "op": "memory",
+            "kind": "family",
+            "text": "The flat was kept in the wife's name when the visa came."
+          },
+          {
+            "op": "history",
+            "text": "The flat kept after the visa."
+          }
+        ]
+      },
+      {
+        "label": "The lease goes with him",
+        "cost": 0,
+        "outcome": "The lease goes with him. The family moves in with his brother and the flat is empty within a month, which is the same month the rent stops.",
+        "effects": [
+          {
+            "op": "money",
+            "value": -60
+          },
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "vacate_chance",
+            "value": 0.4
+          },
+          {
+            "op": "history",
+            "text": "The flat emptied after the visa."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 30
+  },
+  {
+    "id": "the_water_heater_for_the_building",
+    "title": "Hot water for the stairs",
+    "body": "{name} on floor {floor} proposes a water heater on the roof for the whole building, so that everybody has hot water on Friday. It would need a pipe down the outside wall.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 3,
+      "min_calendar_year": 1994
+    },
+    "choices": [
+      {
+        "label": "Put it in",
+        "cost": 420,
+        "outcome": "A heater on the roof, a lagged pipe down the back and a tap on every landing. Friday mornings change for eleven families.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 15
+          },
+          {
+            "op": "condition",
+            "value": 8
+          },
+          {
+            "op": "building",
+            "target": "roof_condition",
+            "value": -5
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "Hot water came down the back wall to a tap on every landing."
+          },
+          {
+            "op": "history",
+            "text": "A building water heater installed."
+          }
+        ]
+      },
+      {
+        "label": "Everybody has a kettle",
+        "cost": 0,
+        "outcome": "Everybody has a kettle. The proposal is remembered as the thing the landlord would not do, and it comes up every winter.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "The hot water for the building was refused and it came up every winter."
+          },
+          {
+            "op": "history",
+            "text": "The water heater refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_new_shutter_for_the_shop",
+    "title": "A shutter that closes properly",
+    "body": "The shutter on the shop at floor {floor} has to be lifted with two hands and dropped with one, and it has taken a finger already.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "trade"
+      ],
+      "min_calendar_year": 1985
+    },
+    "choices": [
+      {
+        "label": "Fit a proper roller shutter",
+        "cost": 300,
+        "outcome": "A roller shutter on a spring that a child could work. The shop opens on time every morning and nobody else loses a finger.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "condition",
+            "value": 6
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "A roller shutter went on the shop after the old one took a finger."
+          },
+          {
+            "op": "history",
+            "text": "Roller shutter fitted."
+          }
+        ]
+      },
+      {
+        "label": "It still closes",
+        "cost": 0,
+        "outcome": "It still closes, with two hands. The boy from the shop is told to be careful, and is careful, and hates the shutter for years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "history",
+            "text": "The old shutter kept."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_roof_garden",
+    "title": "Tomatoes on the roof",
+    "body": "{name} on floor {floor} wants to put four planters and a water butt on the roof and grow something up there. Two neighbours want the roof for hanging washing.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 4,
+      "min_calendar_year": 2012
+    },
+    "choices": [
+      {
+        "label": "Split the roof in two",
+        "cost": 180,
+        "outcome": "Planters down one side, lines down the other, a tap between them. The building eats tomatoes in August and the washing still dries.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 10
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The roof was split between the planters and the washing lines."
+          },
+          {
+            "op": "history",
+            "text": "The roof divided between garden and lines."
+          }
+        ]
+      },
+      {
+        "label": "The roof is for washing",
+        "cost": 0,
+        "outcome": "The roof is for washing, as it always was. The planters go on a balcony and the tomatoes come in small and late.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -8
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Asked for a corner of the roof for planters and was refused."
+          },
+          {
+            "op": "history",
+            "text": "The planters refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_water_filter",
+    "title": "A filter on the main",
+    "body": "The water has started to leave a mark in the kettle. {name} on floor {floor} has had a filter quoted for the whole building and wants to know if the building will share it.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_calendar_year": 2014
+    },
+    "choices": [
+      {
+        "label": "Pay for it from the building",
+        "cost": 330,
+        "outcome": "A filter on the main and a cartridge changed twice a year. The kettle stops marking and nobody has to buy bottled water for tea.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "condition",
+            "value": 6
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "A filter on the main stopped the kettle marking."
+          },
+          {
+            "op": "history",
+            "text": "A water filter fitted to the main."
+          }
+        ]
+      },
+      {
+        "label": "Boil it and leave it",
+        "cost": 0,
+        "outcome": "Boil it and leave it. The kettle is cleaned with vinegar every month and the mark comes back in a fortnight.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "history",
+            "text": "The water filter refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_courier_room",
+    "title": "Parcels in the entrance",
+    "body": "There are now eleven parcels a week left in the entrance for the building, and the doorman has started keeping them in his room and charging the delivery men for it.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_calendar_year": 2016
+    },
+    "choices": [
+      {
+        "label": "Give him a shelf and a book",
+        "cost": 140,
+        "outcome": "A shelf, a pen and a book with the flat numbers. Nothing is lost for four years and the doorman earns a little on the side with your blessing.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "A shelf and a book for the parcels, and the doorman kept his cut."
+          },
+          {
+            "op": "history",
+            "text": "A parcel shelf fitted."
+          }
+        ]
+      },
+      {
+        "label": "No parcels past the door",
+        "cost": 0,
+        "outcome": "No parcels past the door. Three a week are left on the step in the rain and two of them are opened by somebody who is not the owner.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Parcels were left on the step in the rain."
+          },
+          {
+            "op": "history",
+            "text": "Parcels stopped at the door."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_tower_across_the_street",
+    "title": "Thirty floors across the street",
+    "body": "A thirty floor tower is finished across the street with a gate, a guard and a lift that talks. {name} on floor {floor} has been inside it once and has come back quiet.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_calendar_year": 2024
+    },
+    "choices": [
+      {
+        "label": "Spend on the entrance and the lift",
+        "cost": 700,
+        "outcome": "A painted entrance, a working lift and a light that stays on. It is not the tower across the street and it is not trying to be.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 15
+          },
+          {
+            "op": "condition",
+            "value": 12
+          },
+          {
+            "op": "building",
+            "target": "lift_condition",
+            "value": 20
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The building spent on itself when the tower went up across the street."
+          },
+          {
+            "op": "history",
+            "text": "Money spent on the entrance and the lift."
+          }
+        ]
+      },
+      {
+        "label": "We are not that building",
+        "cost": 0,
+        "outcome": "We are not that building, you say, which is true and is not what anybody wanted to hear. The flats on the street side empty out one at a time.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -13
+          },
+          {
+            "op": "vacate_chance",
+            "value": 0.2
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Was told this is not that building."
+          },
+          {
+            "op": "history",
+            "text": "Nothing spent after the tower went up."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 30
+  },
+  {
+    "id": "the_deposit_for_the_son",
+    "title": "A deposit for the boy",
+    "body": "{name} on floor {floor} needs a deposit together for the son's flat before the wedding and is two months short. They have asked whether the rent could wait rather than be lent.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_calendar_year": 2008
+    },
+    "choices": [
+      {
+        "label": "Let the rent wait four months",
+        "cost": 0,
+        "outcome": "The rent waits, the deposit is paid, and the wedding happens. The arrears come back in pieces over the year, all of it.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 15
+          },
+          {
+            "op": "rent_owed",
+            "value": 110
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The rent waited four months so a son could put a deposit down."
+          },
+          {
+            "op": "history",
+            "text": "The rent held for a deposit."
+          }
+        ]
+      },
+      {
+        "label": "A loan, with a paper",
+        "cost": 200,
+        "outcome": "A loan with the amount and the date written on one page and signed by two of them. It is repaid on time and the paper is kept for thirty years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "memory",
+            "kind": "promise",
+            "text": "Borrowed for a son's deposit against a paper signed by two."
+          },
+          {
+            "op": "history",
+            "text": "A loan made against a paper."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_camera_in_the_entrance",
+    "title": "A camera over the door",
+    "body": "There have been three bicycles taken from the entrance this year. {name} on floor {floor} wants a camera over the door and the neighbours do not want to be watched.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_calendar_year": 2015
+    },
+    "choices": [
+      {
+        "label": "A camera over the door only",
+        "cost": 260,
+        "outcome": "One camera, pointed at the door and the bicycles, recording seven days. Two bikes are recovered in the first month and nobody is filmed on the stairs.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "One camera over the door got two bicycles back in a month."
+          },
+          {
+            "op": "history",
+            "text": "A camera fitted over the door."
+          }
+        ]
+      },
+      {
+        "label": "No cameras in this building",
+        "cost": 0,
+        "outcome": "No cameras in this building. Two more bicycles go and the neighbours start carrying them up four flights every night.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Three bicycles went and a camera was refused."
+          },
+          {
+            "op": "history",
+            "text": "The camera refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_charging_point",
+    "title": "A cable out of the window",
+    "body": "{name} on floor {floor} has an electric car and runs a cable out of the window and down the front of the building to charge it overnight.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 1,
+      "min_calendar_year": 2022
+    },
+    "choices": [
+      {
+        "label": "Put a proper point in the yard",
+        "cost": 420,
+        "outcome": "A metered point on the yard wall with a lock on it. The cable comes off the front of the building and two other tenants ask about one.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "money",
+            "value": 60
+          },
+          {
+            "op": "condition",
+            "value": 4
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "A charging point went into the yard and the cable came off the front."
+          },
+          {
+            "op": "history",
+            "text": "A charging point fitted."
+          }
+        ]
+      },
+      {
+        "label": "No cables down the front",
+        "cost": 0,
+        "outcome": "No cables down the front. The car charges at the office and the cable stays in the boot.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -8
+          },
+          {
+            "op": "history",
+            "text": "The charging cable banned."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_empty_floor_for_a_year",
+    "title": "A year with the shutters shut",
+    "body": "The floor on {floor} has been empty for a year. Two people have looked at it and both said the stairs. The neighbours have started asking whether the rent is too high.",
+    "weight": 3,
+    "requires": {
+      "vacancy": true,
+      "min_floor": 3,
+      "min_calendar_year": 1995
+    },
+    "choices": [
+      {
+        "label": "Take the rent down and let it",
+        "cost": 0,
+        "outcome": "The rent comes down and the floor is let inside a month to a family with two children who do not mind the stairs.",
+        "effects": [
+          {
+            "op": "convert_room",
+            "value": "studio"
+          },
+          {
+            "op": "notice",
+            "text": "The floor was let at a lower rent within a month."
+          }
+        ]
+      },
+      {
+        "label": "Hold the rent and wait",
+        "cost": 0,
+        "outcome": "The rent is held and the shutters stay shut for another year. The building gets used to one dark window on that side.",
+        "effects": [
+          {
+            "op": "notice",
+            "text": "The floor stayed empty another year."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 30
+  },
+  {
+    "id": "the_last_of_the_old_generation",
+    "title": "The last one from the beginning",
+    "body": "{name} on floor {floor} is the last tenant who moved in while the paint was still drying in 1972. The building is sixty years old this year and so is their tenancy.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_years_in_building": 45
+    },
+    "choices": [
+      {
+        "label": "Put a chair out for them",
+        "cost": 100,
+        "outcome": "A chair on the roof with a brass plate, and the whole building on the roof for an hour at sunset. The photograph goes up in the entrance.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 18
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "The last tenant from 1972 got a chair on the roof and a photograph in the entrance."
+          },
+          {
+            "op": "history",
+            "text": "The last of the first tenants honoured."
+          }
+        ]
+      },
+      {
+        "label": "Sixty years is a long time",
+        "cost": 0,
+        "outcome": "Sixty years is a long time, you say, and nothing else happens. They are the only one who remembers the building without the tower across the street.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -14
+          },
+          {
+            "op": "memory",
+            "kind": "loss",
+            "text": "Sixty years in the building and the year went by unmarked."
+          },
+          {
+            "op": "history",
+            "text": "The last of the first tenants passed over."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_courier_in_the_entrance_all_day",
+    "title": "A man waiting in the entrance",
+    "body": "A delivery rider waits in the entrance out of the sun for two hours every afternoon and the neighbours have started asking who he is.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_calendar_year": 2019
+    },
+    "choices": [
+      {
+        "label": "Give him a chair and a socket",
+        "cost": 60,
+        "outcome": "A plastic chair by the meter cupboard and a socket to charge the phone. He brings the doorman his lunch on Fridays for two years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "A chair and a socket for the rider who waits in the entrance."
+          },
+          {
+            "op": "history",
+            "text": "A chair put out for the rider."
+          }
+        ]
+      },
+      {
+        "label": "The entrance is not a waiting room",
+        "cost": 0,
+        "outcome": "The entrance is not a waiting room. He waits on the kerb in the sun and the building stops seeing him.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -7
+          },
+          {
+            "op": "history",
+            "text": "The rider moved to the kerb."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_roof_antenna_row",
+    "title": "A forest of aerials",
+    "body": "There are now nine aerials and two dishes on the roof, each on its own pole, and the roof has started to leak where the poles go through. {name} on floor {floor} counts them from the balcony.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 4,
+      "min_calendar_year": 1996
+    },
+    "choices": [
+      {
+        "label": "One mast, properly flashed",
+        "cost": 340,
+        "outcome": "One mast with proper flashings and a socket for every flat that wants one. The roof stops leaking at the poles and the skyline gets simpler.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "building",
+            "target": "roof_condition",
+            "value": 14
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "One mast replaced nine aerials and the roof stopped leaking at the poles."
+          },
+          {
+            "op": "history",
+            "text": "One mast fitted on the roof."
+          }
+        ]
+      },
+      {
+        "label": "Every flat its own aerial",
+        "cost": 0,
+        "outcome": "Every flat its own aerial, and a tenth pole in the spring. The leak at the poles gets wider every winter.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "building",
+            "target": "roof_condition",
+            "value": -12
+          },
+          {
+            "op": "history",
+            "text": "The aerials left as they were."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_shop_wants_the_basement",
+    "title": "The shop wants the basement",
+    "body": "The shop on floor {floor} wants to rent the basement for stock and the basement is where the doorman keeps everything he owns.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "trade"
+      ],
+      "min_calendar_year": 1982
+    },
+    "choices": [
+      {
+        "label": "Let the shop have half of it",
+        "cost": 150,
+        "outcome": "A wall down the middle, a door for the shop and a dry corner for the doorman with a light over it. Both of them are better off.",
+        "effects": [
+          {
+            "op": "money",
+            "value": 110
+          },
+          {
+            "op": "mood",
+            "value": 9
+          },
+          {
+            "op": "memory",
+            "kind": "work",
+            "text": "The basement was split between the shop's stock and the doorman's corner."
+          },
+          {
+            "op": "history",
+            "text": "The basement split in two."
+          }
+        ]
+      },
+      {
+        "label": "The basement is the doorman's",
+        "cost": 0,
+        "outcome": "The basement is the doorman's. The shop rents a lock-up two streets over and moves its deliveries through the front door instead.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -6
+          },
+          {
+            "op": "condition",
+            "value": -4
+          },
+          {
+            "op": "history",
+            "text": "The basement kept for the doorman."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_two_brothers",
+    "title": "Two brothers, one flat",
+    "body": "Two brothers share the flat on floor {floor} and have stopped speaking. One of them has asked whether the other could be moved to a floor of his own.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_years_in_building": 2
+    },
+    "choices": [
+      {
+        "label": "Move one of them up",
+        "cost": 130,
+        "outcome": "One brother takes a floor three above. They do not speak for a year, then they do, and both of them stay in the building for the rest of their lives.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 8
+          },
+          {
+            "op": "memory",
+            "kind": "family",
+            "text": "One brother was moved up a few floors and the two of them made it up a year later."
+          },
+          {
+            "op": "history",
+            "text": "One brother moved to a floor of his own."
+          }
+        ]
+      },
+      {
+        "label": "Brothers sort it out",
+        "cost": 0,
+        "outcome": "Brothers sort it out, you say. They sort it out by one of them leaving the building entirely within six months.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "vacate_chance",
+            "value": 0.3
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Two brothers were told to sort it out and one of them left the building."
+          },
+          {
+            "op": "history",
+            "text": "The brothers left to themselves."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 30
+  },
+  {
+    "id": "the_man_who_lends_to_everyone",
+    "title": "He lends to everyone",
+    "body": "{name} on floor {floor} lends money to half the building and has never charged interest. Two people owe him more than a year of rent and he has started to look tired.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_years_in_building": 3
+    },
+    "choices": [
+      {
+        "label": "Settle the two debts quietly",
+        "cost": 260,
+        "outcome": "The two debts are settled by the building and he is told not to do it again. He does it again, more carefully, and the landing stays a landing.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 14
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 10
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The debts he was owed were settled quietly by the building."
+          },
+          {
+            "op": "history",
+            "text": "Two debts settled quietly."
+          }
+        ]
+      },
+      {
+        "label": "That is his money and his business",
+        "cost": 0,
+        "outcome": "That is his money and his business. He stops lending, and the two families who owed him stop coming down to the entrance in the evening.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -10
+          },
+          {
+            "op": "history",
+            "text": "The lending left to itself."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_woman_with_the_keys",
+    "title": "She has everybody's keys",
+    "body": "{name} on floor {floor} keeps a spare key for nine flats on a ring in her kitchen. When anybody locks themselves out, they go to her door at any hour.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_years_in_building": 3
+    },
+    "choices": [
+      {
+        "label": "Give her a proper box and a light",
+        "cost": 110,
+        "outcome": "A locked box in the entrance with a list of who has a key to what, and a light over it. She keeps the ring and the building keeps its habits.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 12
+          },
+          {
+            "op": "memory",
+            "kind": "neighbour",
+            "text": "A proper box went in for the keys she kept for nine flats."
+          },
+          {
+            "op": "history",
+            "text": "A key box fitted in the entrance."
+          }
+        ]
+      },
+      {
+        "label": "Nine keys is too many",
+        "cost": 0,
+        "outcome": "Nine keys is too many, you say, and the ring goes back to its owners one door at a time. Two people lock themselves out in the first month and stand in the street.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -14
+          },
+          {
+            "op": "history",
+            "text": "The key ring broken up."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_washing_on_the_roof",
+    "title": "Somebody's washing is on the floor",
+    "body": "The washing lines on the roof have become a fight. {name} on floor {floor} says their sheets are being taken down wet by a neighbour who wants the line.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 3
+    },
+    "choices": [
+      {
+        "label": "Give every flat a line and a day",
+        "cost": 100,
+        "outcome": "A line each, painted with a number, and a day of the week on the door. The washing goes out in peace for the next fifteen years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 12
+          },
+          {
+            "op": "memory",
+            "kind": "neighbour",
+            "text": "Every flat got a line and a day on the roof."
+          },
+          {
+            "op": "history",
+            "text": "Lines and days marked on the roof."
+          }
+        ]
+      },
+      {
+        "label": "First up, first on the line",
+        "cost": 0,
+        "outcome": "First up, first on the line. The early risers get the lines and the nurse who works nights never gets one at all.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -12
+          },
+          {
+            "op": "history",
+            "text": "The lines left to whoever was up first."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_tenant_who_complains",
+    "title": "A letter about everything",
+    "body": "{name} on floor {floor} has complained about the water, the stairs, the noise and the bins in one letter, and every complaint is fair and nobody wants to deal with it.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "min_years_in_building": 1
+    },
+    "choices": [
+      {
+        "label": "Fix the four things and say so",
+        "cost": 290,
+        "outcome": "Four repairs in three weeks, and a note under the door listing them. The letters stop for two years and the neighbours notice who got a reply.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 13
+          },
+          {
+            "op": "condition",
+            "value": 12
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "Four complaints were fixed in three weeks and a note came under the door."
+          },
+          {
+            "op": "history",
+            "text": "Four complaints answered with work."
+          }
+        ]
+      },
+      {
+        "label": "Answer the letter with a letter",
+        "cost": 0,
+        "outcome": "A letter answering the letter. It is correct, it is cold, and it is kept in a drawer and shown to people for years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -12
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Complained about four real things and got a letter back."
+          },
+          {
+            "op": "history",
+            "text": "The complaints answered on paper."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_neighbour_who_helps_at_night",
+    "title": "She was up at three",
+    "body": "The woman on floor {floor} was up at three in the morning with the old man next door until the ambulance came. Nobody asked her and nobody has thanked her.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 2
+    },
+    "choices": [
+      {
+        "label": "Thank her in front of the building",
+        "cost": 60,
+        "outcome": "A note read out at the entrance and something left at her door. Three other neighbours start looking in on the old man after that.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 16
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "Was thanked in front of the building for the night she was up at three."
+          },
+          {
+            "op": "history",
+            "text": "The neighbour thanked at the entrance."
+          }
+        ]
+      },
+      {
+        "label": "That is what neighbours do",
+        "cost": 0,
+        "outcome": "That is what neighbours do, you say, and she agrees, and does it again, and gets nothing for it the second time either.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -7
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": -6
+          },
+          {
+            "op": "history",
+            "text": "The neighbour's night left unthanked."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_witness",
+    "title": "Sign this paper",
+    "body": "{name} on floor {floor} needs the landlord to sign a paper saying they have lived here for eleven years, for a pension office that does not believe them.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_years_in_building": 5
+    },
+    "choices": [
+      {
+        "label": "Sign it and go with them",
+        "cost": 40,
+        "outcome": "You sign it and go to the office with them, and sit for two hours in a plastic chair. The pension starts in the spring.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 15
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The paper was signed and the office sat in for two hours."
+          },
+          {
+            "op": "history",
+            "text": "A paper signed and an office visited."
+          }
+        ]
+      },
+      {
+        "label": "Sign it and leave it there",
+        "cost": 0,
+        "outcome": "The paper is signed. The office sends it back asking for a stamp and it is two years before the pension starts.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -6
+          },
+          {
+            "op": "history",
+            "text": "The paper signed, nothing more."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_baby_with_the_neighbour",
+    "title": "A baby on the landing",
+    "body": "{name} on floor {floor} works a shift that starts at five and leaves the baby with the neighbour at four in the morning. The neighbour is eighty and has not said no.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Pay the neighbour for it",
+        "cost": 120,
+        "outcome": "A small weekly payment and a proper cot for the neighbour's flat. The arrangement holds for four years until the child starts school.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 13
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 10
+          },
+          {
+            "op": "memory",
+            "kind": "family",
+            "text": "The neighbour who took the baby at four in the morning was paid for it."
+          },
+          {
+            "op": "history",
+            "text": "The morning childcare put on a payment."
+          }
+        ]
+      },
+      {
+        "label": "An eighty year old is not a nursery",
+        "cost": 0,
+        "outcome": "An eighty year old is not a nursery. The shift goes and so does the job, and the family lives on one wage for two years.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -12
+          },
+          {
+            "op": "money",
+            "value": -80
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Was told an eighty year old was not a nursery and lost the shift."
+          },
+          {
+            "op": "history",
+            "text": "The arrangement stopped."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_bird_in_the_cage",
+    "title": "A bird on the balcony",
+    "body": "{name} on floor {floor} keeps a bird in a cage on the balcony and it sings from four in the morning. Two neighbours have asked for it to go inside.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 2,
+      "room_tags": [
+        "home"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Let it stay and hang it inside",
+        "cost": 50,
+        "outcome": "The cage comes inside at night and goes out at eight. The bird sings to the flat instead of the street and the neighbours sleep.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 9
+          },
+          {
+            "op": "relation",
+            "other": "neighbour",
+            "value": 8
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The bird came in at night and the street slept."
+          },
+          {
+            "op": "history",
+            "text": "The bird moved inside at night."
+          }
+        ]
+      },
+      {
+        "label": "The bird goes",
+        "cost": 0,
+        "outcome": "The bird goes to a cousin with a garden. The balcony is quiet and the flat has one less living thing in it.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "memory",
+            "kind": "loss",
+            "text": "The bird was given away to a cousin with a garden."
+          },
+          {
+            "op": "history",
+            "text": "The bird given away."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_friendship_ends",
+    "title": "Forty years, then nothing",
+    "body": "{name} on floor {floor} and the neighbour below have been friends for forty years. Something happened at a funeral and they have not spoken since.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 2,
+      "min_years_in_building": 15
+    },
+    "choices": [
+      {
+        "label": "Get them both into the entrance",
+        "cost": 30,
+        "outcome": "Tea for two in the entrance, arranged like an accident. It takes an hour and a month, and then they are back to sitting on the landing in the evening.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 14
+          },
+          {
+            "op": "relation",
+            "other": "downstairs",
+            "value": 20
+          },
+          {
+            "op": "memory",
+            "kind": "neighbour",
+            "text": "Forty years of friendship was put back together over tea in the entrance."
+          },
+          {
+            "op": "history",
+            "text": "Two old friends put back together."
+          }
+        ]
+      },
+      {
+        "label": "They are old enough to know their own minds",
+        "cost": 0,
+        "outcome": "They are old enough to know their own minds. They die within two years of each other, on the same landing, not speaking.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "relation",
+            "other": "downstairs",
+            "value": -10
+          },
+          {
+            "op": "memory",
+            "kind": "loss",
+            "text": "Two old friends on the same landing died not speaking."
+          },
+          {
+            "op": "history",
+            "text": "The quarrel left to run."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_son_with_a_wife",
+    "title": "He has brought a wife home",
+    "body": "The son on floor {floor} has married and brought his wife to the flat, and there are now seven people in three rooms and one bathroom.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_years_in_building": 2
+    },
+    "choices": [
+      {
+        "label": "Find them a floor",
+        "cost": 170,
+        "outcome": "A floor two above with a room of their own. The new wife learns the building in a month and the mother in law is two floors away, which is the right distance.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 14
+          },
+          {
+            "op": "memory",
+            "kind": "family",
+            "text": "The new couple got a floor two above the parents."
+          },
+          {
+            "op": "history",
+            "text": "A floor found for the new couple."
+          }
+        ]
+      },
+      {
+        "label": "Seven in three rooms is what it is",
+        "cost": 0,
+        "outcome": "Seven in three rooms is what it is. The new wife lasts two years before she goes back to her mother's, and the building talks about it for five.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -13
+          },
+          {
+            "op": "vacate_chance",
+            "value": 0.15
+          },
+          {
+            "op": "memory",
+            "kind": "family",
+            "text": "The new wife left after two years in three rooms."
+          },
+          {
+            "op": "history",
+            "text": "The flat left overcrowded."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 30
+  },
+  {
+    "id": "the_family_that_never_asks",
+    "title": "They have never asked for anything",
+    "body": "The family on floor {floor} has been here nine years and has never asked for a repair, a delay or a favour. The ceiling in the back room is coming down and they have said nothing.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "home"
+      ],
+      "min_years_in_building": 6
+    },
+    "choices": [
+      {
+        "label": "Do the ceiling without being asked",
+        "cost": 230,
+        "outcome": "Scaffolding, plaster and a week of noise. They thank you at the door and the mother cries in the stairwell where nobody can see.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 16
+          },
+          {
+            "op": "condition",
+            "value": 12
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The ceiling was done without being asked, after nine years of asking for nothing."
+          },
+          {
+            "op": "history",
+            "text": "Repairs done unasked."
+          }
+        ]
+      },
+      {
+        "label": "They know where to find you",
+        "cost": 0,
+        "outcome": "They know where to find you, and they do not come. The plaster comes down on the bed in the spring and they still do not come.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -14
+          },
+          {
+            "op": "condition",
+            "value": -8
+          },
+          {
+            "op": "memory",
+            "kind": "loss",
+            "text": "Nine years of asking for nothing and the ceiling came down on the bed."
+          },
+          {
+            "op": "history",
+            "text": "The quiet family left alone."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_shop_sells_cylinders",
+    "title": "Cylinders behind the counter",
+    "body": "The shop on floor {floor} wants to keep gas cylinders behind the counter and sell them, which means twenty of them in a room with a stove.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "trade"
+      ],
+      "max_calendar_year": 1998
+    },
+    "choices": [
+      {
+        "label": "Build a proper store outside",
+        "cost": 250,
+        "outcome": "A vented store against the back wall with a lock and a sign. The shop sells cylinders for eleven years and the stove stays where it is.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "money",
+            "value": 80
+          },
+          {
+            "op": "condition",
+            "value": 5
+          },
+          {
+            "op": "memory",
+            "kind": "work",
+            "text": "A vented store went up so the shop could sell cylinders safely."
+          },
+          {
+            "op": "history",
+            "text": "A cylinder store built."
+          }
+        ]
+      },
+      {
+        "label": "Not in a room with a stove",
+        "cost": 0,
+        "outcome": "Not in a room with a stove. The cylinders go to the shop on the corner and the queue at six in the morning goes with them.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -8
+          },
+          {
+            "op": "history",
+            "text": "Cylinders refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_second_bench",
+    "title": "A second bench in the workshop",
+    "body": "The workshop on floor {floor} has more work than it can take and wants a second bench, which means the back wall comes down and the flat above loses its quiet.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "trade"
+      ],
+      "min_calendar_year": 1980
+    },
+    "choices": [
+      {
+        "label": "Let the wall come down, with a condition",
+        "cost": 320,
+        "outcome": "The wall comes down, the bench goes in, and the work stops at seven in the evening as agreed. Two apprentices are taken on the same month.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "money",
+            "value": 130
+          },
+          {
+            "op": "relation",
+            "other": "upstairs",
+            "value": -6
+          },
+          {
+            "op": "memory",
+            "kind": "work",
+            "text": "The second bench went in and the work stopped at seven as agreed."
+          },
+          {
+            "op": "history",
+            "text": "The workshop doubled."
+          }
+        ]
+      },
+      {
+        "label": "The wall stays",
+        "cost": 0,
+        "outcome": "The wall stays. The work goes to a workshop on the ring road and the shop keeps exactly the trade it had.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Asked for a second bench and the wall stayed."
+          },
+          {
+            "op": "history",
+            "text": "The expansion refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_kiosk_on_the_wall",
+    "title": "A kiosk against the wall",
+    "body": "A man wants to put a kiosk against the building's side wall on the street and pay the building for the space. {name} on floor {floor} says the wall is the building's only street.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 1,
+      "min_calendar_year": 1994
+    },
+    "choices": [
+      {
+        "label": "Let him build it, for a rent",
+        "cost": 0,
+        "outcome": "A kiosk the size of a wardrobe with cigarettes, water and a telephone card. It pays a rent for twenty years and the wall is painted behind it.",
+        "effects": [
+          {
+            "op": "money",
+            "value": 140
+          },
+          {
+            "op": "mood",
+            "value": 6
+          },
+          {
+            "op": "memory",
+            "kind": "work",
+            "text": "The kiosk against the wall paid a rent for twenty years."
+          },
+          {
+            "op": "history",
+            "text": "A kiosk built against the wall."
+          }
+        ]
+      },
+      {
+        "label": "Not against this wall",
+        "cost": 0,
+        "outcome": "Not against this wall. He builds it two doors down and that building gets the rent and the light from the kiosk's bulb at night.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -6
+          },
+          {
+            "op": "history",
+            "text": "The kiosk refused."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_empty_floor_for_an_office",
+    "title": "A company wants the empty floor",
+    "body": "A small company wants the empty floor on {floor} for an office with four desks and a girl on the telephone. They will pay more than a family and come and go at nine and five.",
+    "weight": 2,
+    "requires": {
+      "vacancy": true,
+      "min_floor": 2,
+      "min_calendar_year": 1995
+    },
+    "choices": [
+      {
+        "label": "Let it to the company",
+        "cost": 0,
+        "outcome": "Four desks, a photocopier and a girl on the telephone. The rent comes in on the first and the landing is quiet by six.",
+        "effects": [
+          {
+            "op": "convert_room",
+            "value": "shop"
+          },
+          {
+            "op": "money",
+            "value": 90
+          },
+          {
+            "op": "notice",
+            "text": "The company took the empty floor for an office."
+          }
+        ]
+      },
+      {
+        "label": "A family, not a company",
+        "cost": 0,
+        "outcome": "A family, not a company. It stays empty another eight months and then takes a family who pay a third of what the company offered.",
+        "effects": [
+          {
+            "op": "convert_room",
+            "value": "studio"
+          },
+          {
+            "op": "notice",
+            "text": "The floor was kept for a family."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 30
+  },
+  {
+    "id": "the_empty_floor_for_a_family",
+    "title": "A family from the street",
+    "body": "A family two doors down has lost its flat to a landlord who wants the building empty. They have asked about the empty floor on {floor} and they have four children.",
+    "weight": 2,
+    "requires": {
+      "vacancy": true,
+      "min_floor": 2
+    },
+    "choices": [
+      {
+        "label": "Take them in",
+        "cost": 0,
+        "outcome": "They move in the same week with a hand cart. The father repaints the landing on his own money before the winter and does not ask for it back.",
+        "effects": [
+          {
+            "op": "convert_room",
+            "value": "studio"
+          },
+          {
+            "op": "notice",
+            "text": "The family from two doors down took the empty floor."
+          }
+        ]
+      },
+      {
+        "label": "Four children is a lot of noise",
+        "cost": 0,
+        "outcome": "Four children is a lot of noise. They find a floor in the next street and the empty one stays empty until the spring.",
+        "effects": [
+          {
+            "op": "notice",
+            "text": "The family found a floor in the next street."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 30
+  },
+  {
+    "id": "the_empty_floor_as_a_store",
+    "title": "Somewhere to put things",
+    "body": "The empty floor on {floor} could be a store for the shop and the workshop, and a woman from the third floor has offered to run it for a small wage.",
+    "weight": 2,
+    "requires": {
+      "vacancy": true,
+      "min_floor": 2,
+      "min_calendar_year": 1985
+    },
+    "choices": [
+      {
+        "label": "Make it a store and pay her to run it",
+        "cost": 120,
+        "outcome": "A store with a lock, a book and a woman who knows where everything is. Both shops stop using the landings and the entrance stays clear.",
+        "effects": [
+          {
+            "op": "convert_room",
+            "value": "workshop"
+          },
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "notice",
+            "text": "The empty floor became the building's store."
+          }
+        ]
+      },
+      {
+        "label": "A floor is for living in",
+        "cost": 0,
+        "outcome": "A floor is for living in. The shops keep putting things on the landings and the entrance keeps filling up with sacks.",
+        "effects": [
+          {
+            "op": "notice",
+            "text": "The floor kept for a tenant."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 30
+  },
+  {
+    "id": "the_shop_front",
+    "title": "The shop front is grey",
+    "body": "The shop front on floor {floor} has not been painted since it opened. The shutter is grey, the sign is faded and the shop's trade has gone with them.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "room_tags": [
+        "trade"
+      ],
+      "min_calendar_year": 1976
+    },
+    "choices": [
+      {
+        "label": "Paint the front and the shutter",
+        "cost": 190,
+        "outcome": "Green shutters, a new sign and a step. The shop looks open from the corner and the takings come up within a month.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "money",
+            "value": 90
+          },
+          {
+            "op": "memory",
+            "kind": "pride",
+            "text": "Green shutters and a new sign brought the trade back to the shop."
+          },
+          {
+            "op": "history",
+            "text": "The shop front painted."
+          }
+        ]
+      },
+      {
+        "label": "Paint it when trade picks up",
+        "cost": 0,
+        "outcome": "Paint it when trade picks up, which it does not. The front is grey for another decade and the shop sells less every year.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -9
+          },
+          {
+            "op": "history",
+            "text": "The shop front left grey."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_lift_contract",
+    "title": "A paper for the lift",
+    "body": "The lift engineer will only come out on a contract now, four visits a year whether it needs them or not. {name} on floor {floor} has the paper in their hand.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_floor": 4,
+      "has_system": "lift",
+      "min_calendar_year": 1990
+    },
+    "choices": [
+      {
+        "label": "Sign the contract",
+        "cost": 300,
+        "outcome": "Four visits a year and a telephone number that answers. The lift breaks twice in nine years instead of twice a season.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "building",
+            "target": "lift_condition",
+            "value": 22
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The lift went on a contract and broke twice in nine years instead of twice a season."
+          },
+          {
+            "op": "history",
+            "text": "A lift contract signed."
+          }
+        ]
+      },
+      {
+        "label": "Call them when it breaks",
+        "cost": 0,
+        "outcome": "Call them when it breaks, which is three times before the summer. Each call costs more than a visit on the contract would have.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "building",
+            "target": "lift_condition",
+            "value": -14
+          },
+          {
+            "op": "history",
+            "text": "The lift left off contract."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_parapet",
+    "title": "A wall along the roof edge",
+    "body": "There is a low wall along the edge of the roof and two of its stones have come out. {name} on floor {floor} has children who go up there with the washing.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "min_floor": 5
+    },
+    "choices": [
+      {
+        "label": "Rebuild the parapet",
+        "cost": 300,
+        "outcome": "The parapet comes down and goes back up with a proper coping stone. The roof is safe for the washing and the children and the tomatoes.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "building",
+            "target": "roof_condition",
+            "value": 15
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The parapet was rebuilt before a child went over it."
+          },
+          {
+            "op": "history",
+            "text": "The parapet rebuilt."
+          }
+        ]
+      },
+      {
+        "label": "Put a rope across the gap",
+        "cost": 40,
+        "outcome": "A rope across the gap for a year, then a second gap, then the rope again. Nobody goes over and nobody feels safe up there either.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "building",
+            "target": "roof_condition",
+            "value": -8
+          },
+          {
+            "op": "history",
+            "text": "A rope across the parapet gap."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_pump_spare",
+    "title": "The pump will go",
+    "body": "The water pump in the basement is fifteen years old and there is no spare. {name} on floor {floor} has been told by the man who serviced it that it will go this year.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "min_floor": 2,
+      "min_calendar_year": 1985
+    },
+    "choices": [
+      {
+        "label": "Buy the spare and keep it",
+        "cost": 220,
+        "outcome": "A spare on the shelf in the basement, wrapped in a sack. The pump goes in the August of the following year and is back on the same afternoon.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "condition",
+            "value": 6
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The spare pump was on the shelf the day the old one went."
+          },
+          {
+            "op": "history",
+            "text": "A spare pump bought."
+          }
+        ]
+      },
+      {
+        "label": "We will buy one when it goes",
+        "cost": 0,
+        "outcome": "We will buy one when it goes, in August, when the shops are shut for a week and the building carries water up four flights.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -13
+          },
+          {
+            "op": "condition",
+            "value": -6
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Carried water for a week because nobody bought the spare pump."
+          },
+          {
+            "op": "history",
+            "text": "No spare pump bought."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
+  },
+  {
+    "id": "the_new_step",
+    "title": "The bottom step is worn through",
+    "body": "The bottom step has been worn into a hollow by sixty years of feet and {name} on floor {floor} has turned an ankle on it twice.",
+    "weight": 2,
+    "requires": {
+      "tenant": true,
+      "min_calendar_year": 1974
+    },
+    "choices": [
+      {
+        "label": "Take the step out and put a new one in",
+        "cost": 170,
+        "outcome": "A new step in the same stone, set by a man who has done it before. It lasts longer than the building has been standing.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 10
+          },
+          {
+            "op": "condition",
+            "value": 8
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The worn bottom step was replaced with a new stone."
+          },
+          {
+            "op": "history",
+            "text": "The bottom step replaced."
+          }
+        ]
+      },
+      {
+        "label": "Watch that step",
+        "cost": 0,
+        "outcome": "Watch that step, you say, and everybody does, for years, and the old woman from the third floor does not and breaks a wrist.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -12
+          },
+          {
+            "op": "memory",
+            "kind": "loss",
+            "text": "The worn step was left and the old woman broke her wrist on it."
+          },
+          {
+            "op": "history",
+            "text": "The worn step left in."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 12
+  },
+  {
+    "id": "the_front_door_hinge",
+    "title": "The door does not close",
+    "body": "The entrance door has dropped on its hinges and does not close unless it is lifted. It has been like that since the spring and it bangs all night in the wind.",
+    "weight": 3,
+    "requires": {
+      "tenant": true,
+      "min_floor": 1
+    },
+    "choices": [
+      {
+        "label": "Hang the door properly",
+        "cost": 130,
+        "outcome": "New hinges, a new closer and the door shuts with a click instead of a bang. The whole building sleeps differently for a month and then forgets.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 11
+          },
+          {
+            "op": "condition",
+            "value": 6
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The entrance door was hung properly and stopped banging all night."
+          },
+          {
+            "op": "history",
+            "text": "The entrance door rehung."
+          }
+        ]
+      },
+      {
+        "label": "Lift it when you come in",
+        "cost": 0,
+        "outcome": "Lift it when you come in. It bangs all winter and one night it comes off the top hinge and lies across the entrance until morning.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -11
+          },
+          {
+            "op": "condition",
+            "value": -6
+          },
+          {
+            "op": "history",
+            "text": "The entrance door left dropping."
+          }
+        ]
+      }
+    ],
+    "cooldown_years": 16
   }
 ]

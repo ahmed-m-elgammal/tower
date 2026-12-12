@@ -13,6 +13,9 @@ func _ready() -> void:
     # Reading direction comes from data; the flag exists for the RTL proof capture.
     if Game.registry != null:
         UIDir.set_language(str(Game.registry.economy.get("language", "en")))
+    for index in range(args.size()):
+        if args[index] == "--locale" and index + 1 < args.size():
+            Game.set_locale(args[index + 1])
     if args.has("--rtl"):
         UIDir.force_rtl = true
     screen = TowerScreen.new()
@@ -39,6 +42,13 @@ func _capture(args: PackedStringArray) -> void:
         screen.debug_open_event()
     if args.has("--archive"):
         screen.debug_open_archive()
+    if args.has("--gameover"):
+        Game.state.game_over = true
+        Game.state.game_over_reason = Game.registry.fmt("notices.failure", {
+            "year": Game.state.calendar_year(), "money": Game.state.money - 4200,
+        })
+        Game.state.money = -4200
+        screen.refresh_now()
     await get_tree().process_frame
     await get_tree().process_frame
     await RenderingServer.frame_post_draw

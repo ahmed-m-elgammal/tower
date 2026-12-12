@@ -121,14 +121,17 @@ func refresh(floor: Floor, tenant: Tenant, registry: DataRegistry, has_event: bo
 
     _rent.text = UIDir.money(str(registry.economy.get("currency", "")), floor.rent)
     _rent.add_theme_color_override("font_color", UITheme.INK)
-    _rent_caption.text = UIStrings.text(registry, "ui.row.per_year")
+    # The figure is already on the row; the caption is only its unit.
+    _rent_caption.text = " ".join(UIStrings.text(registry, "ui.row.per_year", {"amount": ""}).split(" "))
     _alert.text = UIStrings.text(registry, "ui.row.problem").to_upper()
     _alert.visible = has_event
 
     if tenant != null:
         _name.text = tenant.name
         _name.add_theme_color_override("font_color", UITheme.INK)
-        _job.text = "%s · %d" % [tenant.job, tenant.age]
+        var archetype: Dictionary = registry.archetypes.get(tenant.archetype_id, {})
+        var job := registry.localized(archetype, "job") if not archetype.is_empty() else tenant.job
+        _job.text = "%s · %d" % [job, tenant.age]
         if tenant.rent_owed > 0:
             _job.text += "  ·  " + UIStrings.text(registry, "ui.row.owes", {
                 "amount": UIDir.money(str(registry.economy.get("currency", "")), tenant.rent_owed),

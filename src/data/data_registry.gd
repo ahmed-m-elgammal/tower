@@ -232,6 +232,8 @@ func raw_string(key: String) -> String:
         node = (node as Dictionary).get(part, null)
         if node == null:
             return ""
+    if typeof(node) == TYPE_DICTIONARY or typeof(node) == TYPE_ARRAY:
+        return ""
     return str(node)
 
 

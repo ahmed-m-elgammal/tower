@@ -378,10 +378,13 @@ func test_vacating_choice_leaves_other_events() -> void:
     var registry: DataRegistry = game["registry"]
     var other: Dictionary = state.active_events[0]
     var other_floor := state.floor(int(other.get("floor", 0)))
+    var named: Array = []
+    for instance in state.active_events:
+        named.append(str(instance.get("tenant_id", "")))
     var leaving: Tenant = null
     var leaving_floor: Floor = null
     for floor in state.building.floors:
-        if floor.is_let() and floor.number != other_floor.number:
+        if floor.is_let() and floor.number != other_floor.number and not named.has(floor.tenant_id):
             leaving = state.tenant(floor.tenant_id)
             leaving_floor = floor
             break

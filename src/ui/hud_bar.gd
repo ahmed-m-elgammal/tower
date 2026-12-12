@@ -69,7 +69,7 @@ func _build() -> void:
     ledger_label = UITheme.label("", UITheme.T_MICRO, UITheme.INK_SOFT)
     ledger_label.horizontal_alignment = UIDir.align_end()
     var archive := Button.new()
-    archive.text = UIStrings.text(Game.registry, "ui.archive").to_upper() if Game.registry != null else "ARCHIVE"
+    archive.text = UIStrings.text(Game.registry, "ui.archive.title").to_upper() if Game.registry != null else "ARCHIVE"
     archive.custom_minimum_size = Vector2(0, 58)
     archive.add_theme_font_size_override("font_size", 20)
     archive.add_theme_font_override("font", UITheme.bold_for_script())
