@@ -63,6 +63,38 @@ static func glazing_rects(band_id: String) -> Array:
     return out
 
 
+## Where the code draws on the painted lobby: the enamel plate, the lamp over
+## the gate, the arrivals board. All in design pixels from data, because a
+## fraction of the screen lands in the wrong place on a real band.
+static func lobby_overlay(name: String) -> Rect2:
+    var scale := float((data().get("row", {}) as Dictionary).get("band_scale", 0.5))
+    var entry: Dictionary = (data().get("lobby_overlays", {}) as Dictionary).get(name, {})
+    var pixels: Dictionary = entry.get("pixels", {})
+    return Rect2(float(pixels.get("x", 0)) * scale, float(pixels.get("y", 0)) * scale,
+        float(pixels.get("w", 0)) * scale, float(pixels.get("h", 0)) * scale)
+
+
+## The band is painted at twice design size; every rect in data is in band pixels.
+static func band_scale() -> float:
+    return float((data().get("row", {}) as Dictionary).get("band_scale", 0.5))
+
+
+## The point an overlay is centred on, in design pixels.
+static func lobby_anchor(name: String) -> Vector2:
+    var entry: Dictionary = (data().get("lobby_overlays", {}) as Dictionary).get(name, {})
+    var point: Dictionary = entry.get("anchor", {})
+    return Vector2(float(point.get("x", 0)), float(point.get("y", 0))) * band_scale()
+
+
+## The dot centres an overlay is laid out from, in design pixels.
+static func lobby_dots(name: String) -> Array:
+    var entry: Dictionary = (data().get("lobby_overlays", {}) as Dictionary).get(name, {})
+    var out: Array = []
+    for point in entry.get("dots", []):
+        out.append(Vector2(float(point[0]), float(point[1])) * band_scale())
+    return out
+
+
 ## The painted gate of a band that has one, in design pixels, for the glow that
 ## says the car is standing there.
 static func gate_rects(band_id: String) -> Array:

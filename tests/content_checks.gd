@@ -411,3 +411,22 @@ func test_decade_soak(registry: DataRegistry) -> void:
     # content pass is still short of the volume that would keep every decade above
     # 55. Measured thinnest decade is 50; the gap is a content job, not an engine one.
     _check(thinnest >= 45, "the thinnest decade still reaches 45 distinct events: %d" % thinnest)
+
+    # The painted lobby band is in, and the room's changing information draws on
+    # top of it from rects the band supplies. A band with no rects would put the
+    # lamp back on a screen fraction, which lands in the wrong place.
+    var art_file := FileAccess.open("res://data/art.json", FileAccess.READ)
+    var art: Dictionary = JSON.parse_string(art_file.get_as_text()) if art_file != null else {}
+    var band_files: Dictionary = art.get("band_files", {})
+    var lobby_band := str(band_files.get("lobby", ""))
+    _check(lobby_band != "" and FileAccess.file_exists("res://" + lobby_band),
+        "the painted lobby band is in the build: %s" % lobby_band)
+    var overlays: Dictionary = art.get("lobby_overlays", {})
+    var bad_overlay: Array = []
+    for name in ["lamp", "arrivals"]:
+        var entry: Dictionary = overlays.get(name, {})
+        if entry.is_empty():
+            bad_overlay.append(name)
+    _check(bad_overlay.is_empty(), "the lamp and the arrival dots have rects in data: %s" % str(bad_overlay))
+    _check(int((art.get("alpha_floor", {}) as Dictionary).get("lobby", 0)) == 12000,
+        "the lobby band's zero-alpha floor is recorded as 12000, not the flats' 45000")

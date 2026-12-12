@@ -651,6 +651,28 @@
           "y1": 192
         }
       }
+    ],
+    "lobby": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 123,
+          "y": 65,
+          "w": 56,
+          "h": 132
+        },
+        "note": "left sidelight"
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1629,
+          "y": 65,
+          "w": 139,
+          "h": 133
+        },
+        "note": "right window, painted mullion at 1690..1720 stays opaque"
+      }
     ]
   },
   "plate_placement": {
@@ -905,6 +927,72 @@
         },
         "note": "the painted brass gate, measured off the band; the lobby doorway uses the same rect so the shaft reads continuous"
       }
+    ],
+    "lobby": [
+      {
+        "id": "gate",
+        "pixels": {
+          "x": 932,
+          "y": 36,
+          "w": 222,
+          "h": 220
+        },
+        "note": "lift gate opening, centre x 1043 at 2x; the landing above measures centre 1050, so the shaft reads continuous"
+      }
     ]
+  },
+  "lobby_overlays": {
+    "plate": {
+      "pixels": {
+        "x": 700,
+        "y": 52,
+        "w": 76,
+        "h": 40
+      },
+      "note": "the painted enamel plate above the letterboxes. Left blank: the HUD line already reads the street and the let count, so this room has nothing to add there."
+    },
+    "lamp": {
+      "pixels": {
+        "x": 1164,
+        "y": 40,
+        "w": 56,
+        "h": 56
+      },
+      "anchor": {
+        "x": 1192,
+        "y": 68
+      },
+      "note": "beside the gate above the call button, not above the gate: the opening tops at y 36 and the ceiling molding starts at y 20"
+    },
+    "arrivals": {
+      "dots": [
+        [
+          652,
+          112
+        ],
+        [
+          710,
+          112
+        ],
+        [
+          768,
+          112
+        ],
+        [
+          825,
+          112
+        ],
+        [
+          652,
+          166
+        ]
+      ],
+      "radius": 9,
+      "note": "four on the letterboxes' top row, the fifth on the second row: an arrival is a household and a household here is a box with a slot. Order kept as the count rises."
+    }
+  },
+  "alpha_floor": {
+    "lobby": 12000,
+    "_note": "A band's zero-alpha count is checked against a floor, because punched glazing is what makes the glow and the plate work. The flats carry a wide window, so 45000; the lobby's glass became a door, so its floor is 12000. A band with nothing punched fails at 0."
   }
 }

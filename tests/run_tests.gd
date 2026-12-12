@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless test runner. Proves the rules, not the code paths.
 ##   godot --headless --path . --script res://tests/run_tests.gd
 
-const EXPECTED_ASSERTIONS := 176
+const EXPECTED_ASSERTIONS := 179
 
 var failures: int = 0
 var passes: int = 0
