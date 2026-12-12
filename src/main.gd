@@ -25,6 +25,8 @@ func _ready() -> void:
         UIDir.force_rtl = true
     # The capture harness goes straight to the building; a player meets the
     # front door first.
+    if _bench_requested(args):
+        _start_bench()
     if not args.has("--shot") or args.has("--title"):
         title = TitleScreen.new()
         add_child(title)
@@ -76,6 +78,52 @@ func _show_boot_error(message: String) -> void:
     add_child(label)
 
 
+## Frame timing, measured on the thing itself rather than guessed at. On the web
+## build it switches on from the URL hash, so the numbers come from the deployed
+## build on a real device, not from a desktop window.
+var _bench: bool = false
+var _bench_frames: int = 0
+var _bench_total: float = 0.0
+var _bench_max: float = 0.0
+var _bench_label: Label
+
+
+func _bench_requested(args: PackedStringArray) -> bool:
+    if args.has("--bench"):
+        return true
+    if not OS.has_feature("web"):
+        return false
+    return str(JavaScriptBridge.eval("location.hash", true)).contains("bench")
+
+
+func _start_bench() -> void:
+    _bench = true
+    _bench_label = Label.new()
+    _bench_label.position = Vector2(16, 16)
+    _bench_label.add_theme_font_size_override("font_size", 28)
+    _bench_label.add_theme_color_override("font_color", Color("#ffffff"))
+    _bench_label.add_theme_color_override("font_outline_color", Color("#000000"))
+    _bench_label.add_theme_constant_override("outline_size", 6)
+    add_child(_bench_label)
+
+
+func _process(delta: float) -> void:
+    if not _bench:
+        return
+    _bench_frames += 1
+    _bench_total += delta
+    _bench_max = maxf(_bench_max, delta)
+    if _bench_frames >= 300:
+        var average := _bench_total / float(_bench_frames) * 1000.0
+        var worst := _bench_max * 1000.0
+        var draws := Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+        var text := "bench %.1f ms avg | %.1f ms max | %.0f fps | %d draws" % [
+            average, worst, 1000.0 / maxf(0.001, average), int(draws)]
+        print(text)
+        _bench_label.text = text
+        _bench = false
+
+
 func _capture(args: PackedStringArray) -> void:
     await get_tree().process_frame
     await get_tree().process_frame
@@ -93,6 +141,12 @@ func _capture(args: PackedStringArray) -> void:
                 forced.room_id = wanted[slot]
                 forced.rent = Rent.for_room(Game.registry, Game.state, forced.room_id, forced.number, forced.condition)
             screen.refresh_now()
+    for index in range(args.size()):
+        if args[index] == "--tween" and index + 1 < args.size():
+            screen.debug_play_transition(args[index + 1])
+            await get_tree().create_timer(0.26).timeout
+    if args.has("--rain"):
+        screen.debug_set_raining(true)
     if args.has("--card"):
         screen.debug_open_card()
     if args.has("--event"):

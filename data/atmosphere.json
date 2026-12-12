@@ -89,16 +89,17 @@
     "tint_per_era": {}
   },
   "dust": {
-    "count": 40,
+    "count": 34,
     "size": 2.0,
     "speed": 6.0,
-    "alpha": 0.18
+    "alpha": 0.2
   },
   "rain": {
-    "drops": 80,
+    "drops": 90,
     "speed": 900.0,
-    "alpha": 0.22,
-    "haze_alpha": 0.1
+    "alpha": 0.3,
+    "haze_alpha": 0.12,
+    "chance_per_day": 0.18
   },
   "sway": {
     "max_rows": 3,
@@ -128,5 +129,18 @@
       }
     ],
     "_note": "One degree on the cloth, two on the frond. The rod is a separate static sprite: the cloth turns about its top-centre so a still rod stays straight. Every third floor sways, which caps a nine-floor tower at three moving rows."
+  },
+  "transitions": {
+    "day": {
+      "color": "#443643",
+      "peak": 0.3,
+      "seconds": 0.55
+    },
+    "year": {
+      "color": "#fde359",
+      "peak": 0.24,
+      "seconds": 1.2
+    },
+    "_note": "Tinted overlays, not fades to black: the day closes in the street's own shadow, a year turns in the sun's own colour."
   }
 }

@@ -2,6 +2,8 @@ extends SceneTree
 ## Headless test runner. Proves the rules, not the code paths.
 ##   godot --headless --path . --script res://tests/run_tests.gd
 
+const EXPECTED_ASSERTIONS := 170
+
 var failures: int = 0
 var passes: int = 0
 var current_test: String = ""
@@ -27,6 +29,11 @@ func _initialize() -> void:
     _run_content_checks()
     UITests.new().run(_ui_report)
     print("---")
+    # A check that stops running is a silent regression: the suite went 170 to
+    # 165 once and still printed success. The count is part of the contract.
+    if passes + failures != EXPECTED_ASSERTIONS:
+        failures += 1
+        print("FAIL [suite] %d assertions ran, %d expected" % [passes + failures - 1, EXPECTED_ASSERTIONS])
     print("%d passed, %d failed" % [passes, failures])
     quit(1 if failures > 0 else 0)
 

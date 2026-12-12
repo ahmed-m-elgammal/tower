@@ -24,6 +24,11 @@ var _event_card: EventCard
 var _archive: ArchiveScreen
 var _archive_holder: Control
 var _toast: Label
+var _weather: Weather
+var _fade: ColorRect
+var _last_day: int = -1
+var _last_year: int = -1
+var _raining: bool = false
 var _toast_left: float = 0.0
 
 
@@ -153,6 +158,19 @@ func _build() -> void:
     _toast.visible = false
     _overlay.add_child(_toast)
 
+    _weather = Weather.new()
+    _weather.visible = false
+    add_child(_weather)
+
+    # The tint that marks a day closing or a year turning. Above everything, and
+    # transparent until it plays, so nothing sits between the player and a tap.
+    _fade = ColorRect.new()
+    _fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    _fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _fade.color = Color(1, 1, 1, 0)
+    _fade.modulate.a = 0.0
+    add_child(_fade)
+
 
 func _process(delta: float) -> void:
     if _toast_left > 0.0:
@@ -162,7 +180,56 @@ func _process(delta: float) -> void:
 
 
 func _on_state_changed(_reason: StringName) -> void:
+    var day := Game.state.clock.day if Game.state != null else -1
+    var year := Game.state.clock.year if Game.state != null else -1
     _refresh()
+    if _last_day >= 0:
+        if year > _last_year:
+            _play_transition("year")
+        elif day != _last_day:
+            _play_transition("day")
+    _last_day = day
+    _last_year = year
+
+
+## The two marks of time passing: the day closes in the street's shadow, a year
+## turns in the sun's colour. Both come out of data, so the mood is tunable.
+func _play_transition(kind: String) -> void:
+    if _fade == null or not Atmosphere.enabled("transitions"):
+        return
+    var spec: Dictionary = Atmosphere.transitions().get(kind, {})
+    if spec.is_empty():
+        return
+    _fade.color = Color(str(spec.get("color", "#443643")))
+    var peak := float(spec.get("peak", 0.3))
+    var seconds := maxf(0.12, float(spec.get("seconds", 0.6)))
+    _fade.modulate.a = 0.0
+    var tween := create_tween()
+    tween.tween_property(_fade, "modulate:a", peak, seconds * 0.35)
+    tween.tween_property(_fade, "modulate:a", 0.0, seconds * 0.65)
+
+
+## The screenshot harness needs to see a transition and to force rain.
+func debug_play_transition(kind: String) -> void:
+    _play_transition(kind)
+
+
+func debug_set_raining(on: bool) -> void:
+    _raining = on
+    _sync_weather()
+
+
+## Dust and rain sit exactly over the floors, so they never drift onto the tray.
+func _sync_weather() -> void:
+    if _weather == null or _rows_box == null:
+        return
+    var rect := _rows_box.get_global_rect()
+    _weather.position = rect.position
+    _weather.size = rect.size
+    var dust := Atmosphere.enabled("dust")
+    var rain := Atmosphere.enabled("rain") and _raining
+    _weather.visible = dust or rain
+    _weather.configure(dust, rain)
 
 
 ## Used by the screenshot harness after it forces a state.
@@ -197,6 +264,8 @@ func _refresh() -> void:
         _street.custom_minimum_size = Vector2(0, 210.0 * 944.0 / 1080.0)
     _roof.setup(light, state.calendar_year())
     _street.setup(light, state.calendar_year())
+    _raining = Atmosphere.raining(state.clock.year, state.clock.day)
+    _sync_weather()
     _sync_horizon.call_deferred()
     _sync_rows(state, registry)
     tray.refresh(state, registry, selected_room)

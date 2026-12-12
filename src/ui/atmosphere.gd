@@ -72,6 +72,23 @@ static func season(day: int, days_per_year: int) -> Dictionary:
     return {"name": name, "warmth": float(entry.get("warmth", 0.0)), "haze": float(entry.get("haze", 0.0))}
 
 
+## The two overlays that mark time passing, as colours and durations.
+static func transitions() -> Dictionary:
+    return data().get("transitions", {})
+
+
+## Whether it rains today. Seeded off the year and the day, so a save reloaded
+## sees the same weather and the run stays deterministic.
+static func raining(year: int, day: int) -> bool:
+    var rain: Dictionary = data().get("rain", {})
+    var chance := float(rain.get("chance_per_day", 0.0))
+    if chance <= 0.0:
+        return false
+    var rng := RandomNumberGenerator.new()
+    rng.seed = year * 131 + day * 17
+    return rng.randf() < chance
+
+
 ## Wear is a function of how far the building has travelled from its first year,
 ## not of which art file is loaded.
 static func wear(first_year: int, calendar_year: int, last_year: int) -> Dictionary:
