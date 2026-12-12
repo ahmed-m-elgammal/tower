@@ -56,6 +56,39 @@ func populate() -> void:
     events.open_events(state, target)
 
 
+## Two people at the door for one empty floor, not one person who was already
+## moving in. They differ in what the player can see standing there (job, age,
+## household, the rent they offer) and in what is only learned afterwards
+## (tenant.hidden), so choosing is a decision and not a formality. Two
+## applicants who differ in nothing must not be returned.
+func roll_applicants(state: StateStore, floor: Floor, count: int = 2) -> Array:
+    var out: Array = []
+    var archetypes: Array = []
+    var attempts := 0
+    while out.size() < count and attempts < count * 12:
+        attempts += 1
+        var applicant := factory.make_applicant(state, floor)
+        if applicant == null:
+            break
+        if archetypes.has(applicant.archetype_id):
+            continue
+        archetypes.append(applicant.archetype_id)
+        var archetype: Dictionary = registry.archetypes.get(applicant.archetype_id, {})
+        # What they can put down each year, against what the room asks. The
+        # offer is what they say at the door; the floor's rent stays the floor's.
+        var income: Array = archetype.get("income", [floor.rent, floor.rent])
+        var affordable := int(round((float(income[0]) + float(income[1])) * 0.5))
+        var willingness := factory.rng.range_i(85, 115)
+        var offer := int(round(float(mini(affordable, floor.rent)) * float(willingness) / 100.0))
+        applicant.offer_rent = maxi(1, offer)
+        var trouble := str(archetype.get("money_trouble", ""))
+        if trouble != "":
+            applicant.hidden.append({"kind": "money_trouble", "text": trouble})
+        applicant.hidden.append({"kind": "mood", "value": applicant.mood})
+        out.append(applicant)
+    return out
+
+
 func rent_for(room_id: String, floor_number: int = 0, condition: int = 100) -> int:
     return Rent.for_room(registry, state, room_id, floor_number, condition)
 
@@ -104,6 +137,8 @@ func resolve(intent: StringName, payload: Dictionary) -> bool:
             accepted = _intent_collect_rent(payload)
         &"end_day":
             accepted = _intent_end_day()
+        &"admit_tenant":
+            accepted = _intent_admit_tenant(payload)
         &"add_floor":
             accepted = _intent_add_floor()
         _:
@@ -135,11 +170,49 @@ func _intent_build_room(payload: Dictionary) -> bool:
     floor.condition = 100
     notice.emit(registry.fmt("notices.built", {"floor": floor.number, "room": str(room.get("label", ""))}))
     if bool(room.get("let", false)):
-        var tenant := factory.make_applicant(state, floor)
-        if tenant != null:
-            roster.move_in(tenant, floor)
+        _call_applicants(floor)
     else:
         recompute_rents()
+    return true
+
+
+## People turn up at the street door. Nobody moves in until the player lets
+## one in at that door, so an empty floor is a decision waiting and not a delay.
+func _call_applicants(floor: Floor) -> void:
+    var people := roll_applicants(state, floor)
+    if people.is_empty():
+        return
+    var stored: Array = []
+    for person in people:
+        stored.append((person as Tenant).to_dict())
+    state.pending[floor.number] = stored
+    notice.emit(registry.fmt("notices.applicants_at_door", {
+        "count": people.size(), "floor": floor.number,
+    }))
+
+
+func _intent_admit_tenant(payload: Dictionary) -> bool:
+    var number := int(payload.get("floor", 0))
+    var index := int(payload.get("index", -1))
+    var waiting: Array = state.pending.get(number, [])
+    if index < 0 or index >= waiting.size():
+        return false
+    var floor := state.floor(number)
+    if floor == null or not floor.is_built():
+        return false
+    var tenant := Tenant.from_dict(waiting[index])
+    waiting.remove_at(index)
+    if waiting.is_empty():
+        state.pending.erase(number)
+    else:
+        state.pending[number] = waiting
+    tenant.offer_rent = 0
+    tenant.floor_number = number
+    roster.move_in(tenant, floor)
+    # What was only visible once the door opened.
+    for fact in tenant.hidden:
+        if str(fact.get("kind", "")) == "money_trouble":
+            tenant.remember(state.calendar_year(), "learned", str(fact.get("text", "")))
     return true
 
 

@@ -361,6 +361,7 @@ func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
                 var strip := LobbyStrip.new()
                 _rows_box.add_child(strip)
                 strip.tapped.connect(_on_lobby_tapped)
+                strip.applicant_chosen.connect(_on_applicant_chosen)
                 rows[floor.number] = strip
                 continue
             var row := FloorRow.new()
@@ -371,8 +372,10 @@ func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
         if floor.number == 0:
             var strip: LobbyStrip = rows.get(0, null)
             if strip != null:
+                var door_floor := _applicant_floor()
+                var waiting: Array = state.pending.get(door_floor, []) if door_floor > 0 else []
                 strip.refresh(light, str(state.building.name), state.building.lift_floor,
-                    state.tenants.size(), floor.condition)
+                    state.tenants.size(), floor.condition, waiting, door_floor)
             continue
         var row: FloorRow = rows.get(floor.number, null)
         if row == null:
@@ -522,3 +525,19 @@ func debug_open_event() -> void:
 
 func debug_open_archive() -> void:
     _open_archive()
+
+
+## The lowest floor with people waiting at the door. They queue at the street,
+## which is why the door shows one floor's applicants at a time.
+func _applicant_floor() -> int:
+    var numbers: Array = Game.state.pending.keys()
+    numbers.sort()
+    for number in numbers:
+        var waiting: Array = Game.state.pending.get(number, [])
+        if not waiting.is_empty():
+            return int(number)
+    return 0
+
+
+func _on_applicant_chosen(floor_number: int, index: int) -> void:
+    Bus.intent(&"admit_tenant", {"floor": floor_number, "index": index})

@@ -90,7 +90,8 @@ static func lobby_anchor(name: String) -> Vector2:
 static func lobby_dots(name: String) -> Array:
     var entry: Dictionary = (data().get("lobby_overlays", {}) as Dictionary).get(name, {})
     var out: Array = []
-    for point in entry.get("dots", []):
+    var points: Array = entry.get("dots", entry.get("slots", []))
+    for point in points:
         out.append(Vector2(float(point[0]), float(point[1])) * band_scale())
     return out
 

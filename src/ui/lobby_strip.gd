@@ -6,12 +6,17 @@ extends Control
 ## way a floor row works.
 
 signal tapped()
+## A person at the door was picked. Not a menu: the tap lands on the figure.
+signal applicant_chosen(floor: int, index: int)
 
 var light: UILight = UILight.new()
 var address: String = ""
 var lift_floor: int = 0
 var arrivals: int = 0
 var condition: int = 100
+## Who is standing at the door and which floor they are asking about.
+var applicants: Array = []
+var applicant_floor: int = 0
 
 ## The band is painted, not a child node. A child Control draws after its
 ## parent's own drawing, so a TextureRect child would sit on top of the address,
@@ -26,20 +31,37 @@ func _ready() -> void:
     resized.connect(queue_redraw)
 
 
-func refresh(p_light: UILight, p_address: String, p_lift_floor: int, p_arrivals: int, p_condition: int = 100) -> void:
+func refresh(p_light: UILight, p_address: String, p_lift_floor: int, p_arrivals: int, p_condition: int = 100,
+        p_applicants: Array = [], p_applicant_floor: int = 0) -> void:
     light = p_light
     address = p_address
     lift_floor = p_lift_floor
     arrivals = p_arrivals
     condition = p_condition
+    applicants = p_applicants
+    applicant_floor = p_applicant_floor
     _band_tex = ArtLibrary.lobby_texture()
     queue_redraw()
 
 
 func _gui_input(event: InputEvent) -> void:
     if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-        tapped.emit()
+        var index := _applicant_at(event.position)
+        if index >= 0:
+            applicant_chosen.emit(applicant_floor, index)
+        else:
+            tapped.emit()
         accept_event()
+
+
+## Which person at the door the tap landed on, or -1 for the room itself.
+func _applicant_at(point: Vector2) -> int:
+    var slots: Array = ArtLibrary.lobby_dots("door")
+    for index in range(mini(applicants.size(), slots.size())):
+        var centre: Vector2 = slots[index]
+        if Rect2(centre - Vector2(30, 70), Vector2(60, 80)).has_point(point):
+            return index
+    return -1
 
 
 func _draw() -> void:
@@ -73,6 +95,35 @@ func _draw() -> void:
             var centre: Vector2 = dots[index]
             draw_circle(centre, 9.0 * scale, Color(light.window_glow, 0.9))
             draw_circle(centre, 9.0 * scale, Color(light.wall_shade, 0.5), false, 1.5)
+    # The people at the door. Two of them, standing in front of the street door
+    # with what a person can see from across the road: who they are and what
+    # they offer. What they are not saying comes after the door opens.
+    var slots: Array = ArtLibrary.lobby_dots("door")
+    if not applicants.is_empty() and not slots.is_empty():
+        var font := get_theme_default_font()
+        for index in range(mini(applicants.size(), slots.size())):
+            var person: Dictionary = applicants[index]
+            var foot: Vector2 = slots[index]
+            var body := Color(light.wall_shade, 0.95)
+            draw_circle(foot - Vector2(0, 74), 10.0, body)
+            draw_rect(Rect2(foot - Vector2(10, 63), Vector2(20, 46)), body, true)
+            draw_rect(Rect2(foot - Vector2(8, 18), Vector2(6, 18)), body, true)
+            draw_rect(Rect2(foot + Vector2(2, -18), Vector2(6, 18)), body, true)
+            # One row of tags above their heads. The slots are 120 apart and a
+            # tag is 116 wide, so they clear each other by four pixels and the
+            # door still reads as a door.
+            var tag_top := 128.0
+            var tag := Rect2(foot - Vector2(58, tag_top), Vector2(116, 48))
+            draw_rect(tag, Color(0.97, 0.93, 0.84, 0.95), true)
+            draw_rect(tag, Color(0.42, 0.33, 0.24, 0.55), false, 1.0)
+            draw_string(font, tag.position + Vector2(6, 15), str(person.get("name", "")),
+                HORIZONTAL_ALIGNMENT_LEFT, tag.size.x - 12, 12, Color(0.20, 0.16, 0.12))
+            draw_string(font, tag.position + Vector2(6, 28),
+                "%s, %d" % [str(person.get("job", "")), int(person.get("age", 0))],
+                HORIZONTAL_ALIGNMENT_LEFT, tag.size.x - 12, 10, Color(0.34, 0.27, 0.20))
+            draw_string(font, tag.position + Vector2(6, 41),
+                offer_line(int(person.get("offer_rent", 0))),
+                HORIZONTAL_ALIGNMENT_LEFT, tag.size.x - 12, 10, Color(0.24, 0.36, 0.24))
     var neglect := clampf(1.0 - float(condition) / 100.0, 0.0, 1.0)
     if neglect > 0.0:
         draw_rect(Rect2(0, 0, w, h), Color(0.20, 0.16, 0.12, 0.30 * neglect), true)
@@ -98,3 +149,9 @@ func _draw_coded(w: float, h: float) -> void:
     var out := Rect2(w * 0.76, h * 0.16, w * 0.17, h * 0.70)
     draw_rect(out, Color(light.sky_bottom, 0.85), true)
     draw_rect(out, Color(light.wall_shade, 0.9), false, 4.0)
+
+
+## What they say they can pay. Kept in one place so the door and the ledger
+## cannot drift apart.
+func offer_line(amount: int) -> String:
+    return "offers %d a year" % amount

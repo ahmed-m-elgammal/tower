@@ -430,3 +430,27 @@ func test_decade_soak(registry: DataRegistry) -> void:
     _check(bad_overlay.is_empty(), "the lamp and the arrival dots have rects in data: %s" % str(bad_overlay))
     _check(int((art.get("alpha_floor", {}) as Dictionary).get("lobby", 0)) == 12000,
         "the lobby band's zero-alpha floor is recorded as 12000, not the flats' 45000")
+
+    # The choice at the door. Two people, differing in what the player can see
+    # standing there and in what is only learned after they are let in, and
+    # nobody moves in until one of them is picked.
+    var door_state := StateStore.create_new(registry, 11)
+    var door_sim := Simulation.new(door_state, registry)
+    var door_floor := door_state.floor(3)
+    door_floor.room_id = "studio"
+    door_floor.rent = 300
+    var pair := door_sim.roll_applicants(door_state, door_floor)
+    _check(pair.size() == 2, "two applicants come to the door: %d" % pair.size())
+    var visible_differ: bool = pair.size() == 2 and (str(pair[0].job) != str(pair[1].job) or int(pair[0].age) != int(pair[1].age) or int(pair[0].offer_rent) != int(pair[1].offer_rent))
+    _check(visible_differ, "they differ in what can be seen from across the road")
+    var hidden_differ: bool = pair.size() == 2 and JSON.stringify(pair[0].hidden) != JSON.stringify(pair[1].hidden)
+    _check(hidden_differ, "and in something only learned once the door is open")
+    var stored: Array = []
+    for person in pair:
+        stored.append((person as Tenant).to_dict())
+    door_state.pending[3] = stored
+    var round_trip := StateStore.from_dict(door_state.to_dict())
+    _check((round_trip.pending.get(3, []) as Array).size() == 2, "people waiting at the door survive a save")
+    var admitted: bool = door_sim.resolve(&"admit_tenant", {"floor": 3, "index": 0})
+    _check(admitted and door_state.active_tenants().size() == 1, "picking one at the door moves them in")
+    _check((door_state.pending.get(3, []) as Array).size() == 1, "the other one is still standing there")

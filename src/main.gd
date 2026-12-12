@@ -156,6 +156,18 @@ func _capture(args: PackedStringArray) -> void:
         if args[index] == "--tween" and index + 1 < args.size():
             screen.debug_play_transition(args[index + 1])
             await get_tree().create_timer(0.26).timeout
+    if args.has("--door"):
+        # Two people waiting at the street door, for a capture of the choice.
+        var door_floor := Game.state.floor(4)
+        if door_floor != null:
+            door_floor.room_id = "studio"
+            door_floor.rent = Rent.for_room(Game.registry, Game.state, "studio", 4, door_floor.condition)
+            var people := Game.sim.roll_applicants(Game.state, door_floor)
+            var stored: Array = []
+            for person in people:
+                stored.append((person as Tenant).to_dict())
+            Game.state.pending[4] = stored
+        screen.refresh_now()
     if args.has("--rain"):
         screen.debug_set_raining(true)
     if args.has("--card"):

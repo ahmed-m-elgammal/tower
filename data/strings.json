@@ -16,7 +16,8 @@
     "lift_failing": "The lift is failing.",
     "floor_added": "Floor {floor} is ready. The frame cost {cost}.",
     "no_more_floors": "The frame will not take another floor.",
-    "lift_broken": "The lift has given up. The top floors are worth less until it is repaired."
+    "lift_broken": "The lift has given up. The top floors are worth less until it is repaired.",
+    "applicants_at_door": "{count} people are at the door for floor {floor}."
   },
   "archive": {
     "closing_left": "{name} left floor {floor} in {year}, after {years} years.",

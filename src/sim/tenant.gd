@@ -20,6 +20,12 @@ var origin: String = "applicant"
 var parent_id: String = ""
 var memories: Array = []
 var relations: Dictionary = {}
+## The rent this person offered at the door. Zero once they live here: the
+## floor's rent is the rent then, and an offer is only a thing said outside.
+var offer_rent: int = 0
+## What the player learns about them after the door is open, never before.
+## money_trouble, an illness in the family, a job that ends in March.
+var hidden: Array = []
 var history: Array = []
 
 
@@ -56,6 +62,8 @@ func to_dict() -> Dictionary:
         "parent_id": parent_id,
         "memories": memories,
         "relations": relations,
+        "offer_rent": offer_rent,
+        "hidden": hidden,
         "history": history,
     }
 
@@ -72,6 +80,8 @@ static func from_dict(data: Dictionary) -> Tenant:
     t.moved_in_year = int(data.get("moved_in_year", 0))
     t.rent_owed = int(data.get("rent_owed", 0))
     t.mood = int(data.get("mood", 60))
+    t.offer_rent = int(data.get("offer_rent", 0))
+    t.hidden = data.get("hidden", [])
     t.status = str(data.get("status", "active"))
     t.origin = str(data.get("origin", "applicant"))
     t.parent_id = str(data.get("parent_id", ""))
