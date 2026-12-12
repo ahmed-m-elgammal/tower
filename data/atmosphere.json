@@ -1,0 +1,103 @@
+{
+  "_note": "Atmosphere values, measured from the title art (assets/art/title-screen.png) so the in-game light matches the mood statement rather than an invented palette.",
+  "measured_from": "assets/art/title-screen.png",
+  "features": {
+    "window_glow": true,
+    "weathering": true,
+    "season_light": true,
+    "transitions": true,
+    "dust": true,
+    "rain": true,
+    "sway": false
+  },
+  "palette": {
+    "sky_top": "#846d83",
+    "sky_mid": "#b27e71",
+    "sky_above_roof": "#a16844",
+    "sun_glow": "#fde359",
+    "window_warm": "#ec926b",
+    "room_lamplight": "#da8d45",
+    "street_shadow": "#443643",
+    "wall_lit": "#552816",
+    "brick": "#7b3a2d"
+  },
+  "glow": {
+    "day": {
+      "color": "#fff4dc",
+      "strength": 0.0
+    },
+    "evening": {
+      "color": "#ec926b",
+      "strength": 0.55
+    },
+    "night": {
+      "color": "#da8d45",
+      "strength": 0.75
+    },
+    "hour_curve": [
+      [
+        0,
+        "night"
+      ],
+      [
+        5,
+        "night"
+      ],
+      [
+        7,
+        "day"
+      ],
+      [
+        16,
+        "day"
+      ],
+      [
+        18,
+        "evening"
+      ],
+      [
+        20,
+        "night"
+      ],
+      [
+        24,
+        "night"
+      ]
+    ]
+  },
+  "seasons": {
+    "spring": {
+      "warmth": 0.0,
+      "haze": 0.1
+    },
+    "summer": {
+      "warmth": 0.14,
+      "haze": 0.18
+    },
+    "autumn": {
+      "warmth": 0.05,
+      "haze": 0.14
+    },
+    "winter": {
+      "warmth": -0.1,
+      "haze": 0.08
+    }
+  },
+  "weathering": {
+    "grunge_texture": "",
+    "max_density": 0.35,
+    "tint_per_era": {}
+  },
+  "dust": {
+    "count": 40,
+    "size": 2.0,
+    "speed": 6.0,
+    "alpha": 0.18
+  },
+  "rain": {
+    "drops": 80,
+    "speed": 900.0,
+    "alpha": 0.22,
+    "haze_alpha": 0.1
+  }
+}
