@@ -21,9 +21,26 @@ func _initialize() -> void:
     test_lift_changes_rents()
     test_add_floor()
     test_memory_surfaces_years_later()
+    test_event_cooldown()
+    test_vacating_choice_leaves_other_events()
+    _run_content_checks()
     print("---")
     print("%d passed, %d failed" % [passes, failures])
     quit(1 if failures > 0 else 0)
+
+
+func _run_content_checks() -> void:
+    current_test = "content"
+    var registry := DataRegistry.new()
+    if registry.load_all() != OK:
+        failures += 1
+        print("FAIL [content] a data file did not load")
+        return
+    var result: Dictionary = ContentChecks.new().run(registry)
+    passes += int(result["passes"])
+    failures += int(result["failures"])
+    for message in result["messages"]:
+        print(message)
 
 
 func _new_game(seed_value: int) -> Dictionary:
@@ -310,3 +327,74 @@ func test_memory_surfaces_years_later() -> void:
             _check(str(instance.get("body", "")).contains("plumber"), "the event quotes the old decision in words")
             break
     _check(found, "the memory event is reachable from the pool")
+
+
+func test_event_cooldown() -> void:
+    current_test = "event cooldown"
+    var game := _new_game(131)
+    var state: StateStore = game["state"]
+    var sim: Simulation = game["sim"]
+    var fired := str(state.active_events[0].get("def_id", ""))
+    _check(int(state.event_last_fired.get(fired, -1)) == state.calendar_year(), "an opened event records the year it fired")
+    var came_back := false
+    for _attempt in range(200):
+        state.active_events.clear()
+        for instance in sim.events.open_events(state, 1):
+            if str(instance.get("def_id", "")) == fired:
+                came_back = true
+    _check(not came_back, "the same event does not return inside its cooldown")
+    state.clock.year += int((game["registry"] as DataRegistry).economy.get("events", {}).get("default_cooldown_years", 6))
+    var returns_later := false
+    for _attempt in range(200):
+        state.active_events.clear()
+        for instance in sim.events.open_events(state, 1):
+            if str(instance.get("def_id", "")) == fired:
+                returns_later = true
+    _check(returns_later, "after the cooldown the event can come back")
+
+
+func _rng_that_vacates() -> GameRng:
+    for seed_value in range(1, 500):
+        var probe := GameRng.new(seed_value)
+        if probe.chance(0.25):
+            return GameRng.new(seed_value)
+    return GameRng.new(1)
+
+
+func test_vacating_choice_leaves_other_events() -> void:
+    current_test = "vacating choice keeps other events"
+    var game := _new_game(151)
+    var state: StateStore = game["state"]
+    var sim: Simulation = game["sim"]
+    var registry: DataRegistry = game["registry"]
+    var other: Dictionary = state.active_events[0]
+    var other_floor := state.floor(int(other.get("floor", 0)))
+    var leaving: Tenant = null
+    var leaving_floor: Floor = null
+    for floor in state.building.floors:
+        if floor.is_let() and floor.number != other_floor.number:
+            leaving = state.tenant(floor.tenant_id)
+            leaving_floor = floor
+            break
+    _check(leaving != null, "there is a second tenant to move out")
+    if leaving == null:
+        return
+    var live_before := state.active_events.size()
+    var definition := registry.event("family_needs_room")
+    var instance := sim.events._instantiate(state, definition, {
+        "floor": leaving_floor, "tenant": leaving, "memory": {},
+    })
+    state.active_events.push_front(instance)
+    var forced := _rng_that_vacates()
+    sim.rng = forced
+    sim.effects.rng = forced
+    sim.roster.rng = forced
+    var accepted := sim.resolve(&"resolve_event", {"event_id": str(instance["id"]), "choice_index": 1})
+    _check(accepted, "the vacating choice is accepted")
+    _check(not leaving.is_active(), "the tenant who could not be housed left")
+    _check(state.active_events.size() == live_before, "every other live event survived the vacate")
+    var surviving_ids: Array = []
+    for survivor in state.active_events:
+        surviving_ids.append(str(survivor.get("id", "")))
+        _check(str(survivor.get("tenant_id", "")) != leaving.id, "no live event still names the tenant who left")
+    _check(surviving_ids.has(str(other.get("id", ""))), "the other tenant's event was not touched")

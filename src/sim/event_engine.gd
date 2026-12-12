@@ -18,11 +18,18 @@ func open_events(state: StateStore, max_new: int) -> Array:
     var live := {}
     for instance in state.active_events:
         live[str(instance.get("def_id", ""))] = true
+    var default_cooldown := int((registry.economy.get("events", {}) as Dictionary).get("default_cooldown_years", 6))
+    var year := state.calendar_year()
     var candidates: Array = []
     for def_id in registry.event_order:
         if live.has(def_id):
             continue
         var definition: Dictionary = registry.events[def_id]
+        var cooldown := int(definition.get("cooldown_years", default_cooldown))
+        if cooldown > 0:
+            var last_fired := int(state.event_last_fired.get(def_id, -9999))
+            if year - last_fired < cooldown:
+                continue
         var context := _context(state, definition)
         if context.is_empty():
             continue
@@ -179,6 +186,7 @@ func _instantiate(state: StateStore, definition: Dictionary, context: Dictionary
         "options": options,
     }
     state.next_event_id += 1
+    state.event_last_fired[str(definition.get("id", ""))] = state.calendar_year()
     return instance
 
 

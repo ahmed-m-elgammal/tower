@@ -2,7 +2,9 @@
   {
     "id": "studio",
     "label": "Studio",
+    "label_ar": "شقة",
     "short": "Flat",
+    "short_ar": "شقة",
     "cost": 900,
     "base_rent": 260,
     "upkeep": 4,
@@ -12,12 +14,15 @@
     "tags": [
       "home"
     ],
-    "description": "One room, one window, one family."
+    "description": "One room, one window, one family.",
+    "description_ar": "أوضة، شباك، وعيلة."
   },
   {
     "id": "shop",
     "label": "Shop",
+    "label_ar": "دكان",
     "short": "Shop",
+    "short_ar": "دكان",
     "cost": 1200,
     "base_rent": 380,
     "upkeep": 6,
@@ -27,12 +32,15 @@
     "tags": [
       "trade"
     ],
-    "description": "A frontage on the street, a counter and a queue."
+    "description": "A frontage on the street, a counter and a queue.",
+    "description_ar": "واجهة على الشارع، ترابيزة، وطابور."
   },
   {
     "id": "workshop",
     "label": "Workshop",
+    "label_ar": "ورشة",
     "short": "Work",
+    "short_ar": "ورشة",
     "cost": 1500,
     "base_rent": 300,
     "upkeep": 7,
@@ -42,12 +50,15 @@
     "tags": [
       "trade"
     ],
-    "description": "Sawdust, a lathe, a sign in the window."
+    "description": "Sawdust, a lathe, a sign in the window.",
+    "description_ar": "نشارة، مخرطة، ولافتة في الشباك."
   },
   {
     "id": "lift",
     "label": "Lift shaft",
+    "label_ar": "بئر الأسانسير",
     "short": "Lift",
+    "short_ar": "أسانسير",
     "cost": 2600,
     "base_rent": 0,
     "upkeep": 12,
@@ -58,6 +69,7 @@
       "system"
     ],
     "description": "Takes the stairs out of the rent. Every floor above it earns more, until it breaks.",
+    "description_ar": "بيشيل السلم من الإيجار. كل دور فوقه بيجيب أكتر، لحد ما يقف.",
     "system": "lift"
   }
 ]

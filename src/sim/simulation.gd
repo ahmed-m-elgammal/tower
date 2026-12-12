@@ -138,7 +138,14 @@ func _intent_resolve_event(payload: Dictionary) -> bool:
     for effect in choice.get("effects", []):
         effects.apply(effect, tenant, floor)
     recompute_rents()
-    state.active_events.remove_at(index)
+    # Remove by id, not by the index we captured before the effects ran: an effect
+    # can close a tenant, and Roster.close prunes that tenant's events out of the
+    # array, which makes any earlier index stale.
+    var remaining: Array = []
+    for other in state.active_events:
+        if str(other.get("id", "")) != event_id:
+            remaining.append(other)
+    state.active_events = remaining
     notice.emit(str(result.get("outcome", "")))
     return true
 

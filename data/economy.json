@@ -11,7 +11,7 @@
     "floor_cost": 2400,
     "floor_cost_step": 400
   },
-  "upkeep_per_floor_per_day": 6,
+  "upkeep_per_floor_per_day": 9,
   "tenant": {
     "leave_mood": 18,
     "leave_rent_owed_years": 2,
@@ -28,7 +28,8 @@
   "events": {
     "target_live": 2,
     "max_live": 3,
-    "open_chance_per_day": 0.85
+    "open_chance_per_day": 0.85,
+    "default_cooldown_years": 6
   },
   "save": {
     "file": "user://tower_save.json",

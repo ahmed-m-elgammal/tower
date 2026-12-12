@@ -2,170 +2,533 @@
   {
     "id": "taxi_driver",
     "job": "Taxi driver",
+    "job_ar": "سواق تاكسي",
     "age_min": 24,
     "age_max": 58,
-    "income": [
-      220,
-      340
-    ],
+    "income": [220, 340],
     "mood_bias": 2,
-    "needs": [
-      "sleep",
-      "money"
-    ],
-    "tags": [
-      "home"
-    ],
+    "needs": ["sleep", "money"],
+    "household": "married, three children",
+    "money_trouble": "the meter is the only income and the car is not his",
+    "tags": ["home"],
     "weight": 3
   },
   {
     "id": "seamstress",
     "job": "Seamstress",
+    "job_ar": "خياطة",
     "age_min": 20,
     "age_max": 62,
-    "income": [
-      160,
-      260
-    ],
+    "income": [160, 260],
     "mood_bias": 4,
-    "needs": [
-      "light",
-      "quiet"
-    ],
-    "tags": [
-      "home",
-      "trade"
-    ],
+    "needs": ["light", "quiet"],
+    "household": "widow, one son at sea",
+    "money_trouble": "sews at night to make the month",
+    "tags": ["home", "trade"],
     "weight": 3
   },
   {
     "id": "school_teacher",
     "job": "School teacher",
+    "job_ar": "مدرسة",
     "age_min": 23,
     "age_max": 60,
-    "income": [
-      200,
-      300
-    ],
+    "income": [200, 300],
     "mood_bias": 6,
-    "needs": [
-      "quiet"
-    ],
-    "tags": [
-      "home"
-    ],
+    "needs": ["quiet"],
+    "household": "married, two children",
+    "money_trouble": "the salary buys less every year and the private lessons are not hers to give",
+    "tags": ["home"],
     "weight": 3
   },
   {
     "id": "nurse",
     "job": "Nurse",
+    "job_ar": "ممرضة",
     "age_min": 22,
     "age_max": 58,
-    "income": [
-      190,
-      280
-    ],
+    "income": [190, 280],
     "mood_bias": 5,
-    "needs": [
-      "quiet",
-      "sleep"
-    ],
-    "tags": [
-      "home"
-    ],
+    "needs": ["quiet", "sleep"],
+    "household": "married, lives with the husband's mother",
+    "money_trouble": "night shifts at the hospital and a second shift at home",
+    "tags": ["home"],
     "weight": 2
   },
   {
     "id": "shopkeeper",
     "job": "Shopkeeper",
+    "job_ar": "صاحب دكان",
     "age_min": 26,
     "age_max": 64,
-    "income": [
-      260,
-      420
-    ],
+    "income": [260, 420],
     "mood_bias": 3,
-    "needs": [
-      "footfall"
-    ],
-    "tags": [
-      "trade"
-    ],
+    "needs": ["footfall"],
+    "household": "married, four children, one already working",
+    "money_trouble": "everything on the shelf is bought on credit",
+    "tags": ["trade"],
     "weight": 3
   },
   {
     "id": "mechanic",
     "job": "Mechanic",
+    "job_ar": "ميكانيكي",
     "age_min": 21,
     "age_max": 55,
-    "income": [
-      180,
-      290
-    ],
+    "income": [180, 290],
     "mood_bias": 1,
-    "needs": [
-      "space"
-    ],
-    "tags": [
-      "home",
-      "trade"
-    ],
+    "needs": ["space"],
+    "household": "married, two children",
+    "money_trouble": "works for whoever has a car that week",
+    "tags": ["home", "trade"],
     "weight": 2
   },
   {
     "id": "clerk",
     "job": "Ministry clerk",
+    "job_ar": "موظف في الوزارة",
     "age_min": 24,
     "age_max": 60,
-    "income": [
-      170,
-      250
-    ],
+    "income": [170, 250],
     "mood_bias": 4,
-    "needs": [
-      "quiet"
-    ],
-    "tags": [
-      "home"
-    ],
+    "needs": ["quiet"],
+    "household": "married, two children, one at university",
+    "money_trouble": "a fixed salary in a city where nothing is fixed",
+    "tags": ["home"],
     "weight": 3
   },
   {
     "id": "student",
     "job": "Student",
+    "job_ar": "طالب",
     "age_min": 18,
     "age_max": 27,
-    "income": [
-      90,
-      160
-    ],
+    "income": [90, 160],
     "mood_bias": -1,
-    "needs": [
-      "money",
-      "quiet"
-    ],
-    "tags": [
-      "home"
-    ],
+    "needs": ["money", "quiet"],
+    "household": "shares the flat with two cousins from the village",
+    "money_trouble": "lives on what is sent from home and what he can earn at night",
+    "tags": ["home"],
     "weight": 2
   },
   {
     "id": "retired_teacher",
     "job": "Retired teacher",
+    "job_ar": "مدرس متقاعد",
     "age_min": 61,
     "age_max": 78,
-    "income": [
-      140,
-      210
-    ],
+    "income": [140, 210],
     "mood_bias": 7,
-    "needs": [
-      "quiet",
-      "light"
-    ],
-    "tags": [
-      "home"
-    ],
+    "needs": ["quiet", "light"],
+    "household": "widower, the children abroad",
+    "money_trouble": "the pension arrives late and buys less each year",
+    "tags": ["home"],
     "weight": 2
+  },
+  {
+    "id": "housewife",
+    "job": "Housewife",
+    "job_ar": "ست بيت",
+    "age_min": 26,
+    "age_max": 58,
+    "income": [120, 190],
+    "mood_bias": 3,
+    "needs": ["space", "quiet"],
+    "household": "married, five children, the eldest a girl of sixteen",
+    "money_trouble": "runs a household on what is left after the rent",
+    "tags": ["home"],
+    "weight": 4
+  },
+  {
+    "id": "bus_conductor",
+    "job": "Bus conductor",
+    "job_ar": "كمسارى",
+    "age_min": 22,
+    "age_max": 55,
+    "income": [150, 230],
+    "mood_bias": 1,
+    "needs": ["sleep"],
+    "household": "married, two children",
+    "money_trouble": "on his feet fourteen hours and paid for eleven",
+    "tags": ["home"],
+    "weight": 3
+  },
+  {
+    "id": "railway_worker",
+    "job": "Railway worker",
+    "job_ar": "عامل في السكة الحديد",
+    "age_min": 24,
+    "age_max": 58,
+    "income": [160, 240],
+    "mood_bias": 2,
+    "needs": ["sleep", "quiet"],
+    "household": "married, three children",
+    "money_trouble": "shift work and a pension that is always being promised",
+    "tags": ["home"],
+    "weight": 2
+  },
+  {
+    "id": "factory_worker",
+    "job": "Factory worker",
+    "job_ar": "عامل في مصنع",
+    "age_min": 20,
+    "age_max": 56,
+    "income": [140, 220],
+    "mood_bias": 0,
+    "needs": ["sleep"],
+    "household": "married, four children",
+    "money_trouble": "the factory closes for a month every year and nobody says why",
+    "tags": ["home"],
+    "weight": 4
+  },
+  {
+    "id": "army_pensioner",
+    "job": "Army pensioner",
+    "job_ar": "متقاعد من الجيش",
+    "age_min": 48,
+    "age_max": 76,
+    "income": [180, 270],
+    "mood_bias": 4,
+    "needs": ["quiet", "order"],
+    "household": "married, the sons in the army too",
+    "money_trouble": "a pension that is enough in a good year",
+    "tags": ["home"],
+    "weight": 2
+  },
+  {
+    "id": "electrician",
+    "job": "Electrician",
+    "job_ar": "كهربائي",
+    "age_min": 22,
+    "age_max": 60,
+    "income": [190, 320],
+    "mood_bias": 2,
+    "needs": ["space"],
+    "household": "married, one child",
+    "money_trouble": "paid when the work comes and not before",
+    "tags": ["home", "trade"],
+    "weight": 2
+  },
+  {
+    "id": "plumber",
+    "job": "Plumber",
+    "job_ar": "سباك",
+    "age_min": 21,
+    "age_max": 60,
+    "income": [180, 300],
+    "mood_bias": 3,
+    "needs": ["space"],
+    "household": "married, three children",
+    "money_trouble": "every neighbour wants the tap fixed for free",
+    "tags": ["home", "trade"],
+    "weight": 2
+  },
+  {
+    "id": "accountant",
+    "job": "Accountant",
+    "job_ar": "محاسب",
+    "age_min": 25,
+    "age_max": 60,
+    "income": [230, 350],
+    "mood_bias": 5,
+    "needs": ["quiet", "light"],
+    "household": "married, two children at private school",
+    "money_trouble": "keeps other people's books and cannot make his own add up",
+    "tags": ["home"],
+    "weight": 2
+  },
+  {
+    "id": "bank_teller",
+    "job": "Bank clerk",
+    "job_ar": "موظف في البنك",
+    "age_min": 23,
+    "age_max": 55,
+    "income": [240, 360],
+    "mood_bias": 5,
+    "needs": ["quiet"],
+    "household": "married, one child",
+    "money_trouble": "counts money all day and takes none of it home",
+    "tags": ["home"],
+    "weight": 2
+  },
+  {
+    "id": "engineer",
+    "job": "Engineer",
+    "job_ar": "مهندس",
+    "age_min": 25,
+    "age_max": 58,
+    "income": [260, 400],
+    "mood_bias": 5,
+    "needs": ["quiet", "light"],
+    "household": "married, two children",
+    "money_trouble": "a good salary that arrives three months late",
+    "tags": ["home"],
+    "weight": 2
+  },
+  {
+    "id": "doctor",
+    "job": "Doctor",
+    "job_ar": "دكتور",
+    "age_min": 27,
+    "age_max": 62,
+    "income": [320, 480],
+    "mood_bias": 6,
+    "needs": ["quiet"],
+    "household": "married, two children, a clinic on the next street",
+    "money_trouble": "the clinic is his and the patients pay in instalments",
+    "tags": ["home", "trade"],
+    "weight": 1
+  },
+  {
+    "id": "journalist",
+    "job": "Journalist",
+    "job_ar": "صحفي",
+    "age_min": 24,
+    "age_max": 55,
+    "income": [210, 330],
+    "mood_bias": 3,
+    "needs": ["quiet", "light"],
+    "household": "married, no children yet",
+    "money_trouble": "writes more than he is paid for",
+    "tags": ["home"],
+    "weight": 1
+  },
+  {
+    "id": "university_lecturer",
+    "job": "University lecturer",
+    "job_ar": "مدرس جامعي",
+    "age_min": 30,
+    "age_max": 65,
+    "income": [250, 380],
+    "mood_bias": 6,
+    "needs": ["quiet", "light"],
+    "household": "married, three children, a wall of books",
+    "money_trouble": "teaches three hundred students and is paid for the hours on paper",
+    "tags": ["home"],
+    "weight": 1
+  },
+  {
+    "id": "barber",
+    "job": "Barber",
+    "job_ar": "حلاق",
+    "age_min": 20,
+    "age_max": 60,
+    "income": [170, 270],
+    "mood_bias": 6,
+    "needs": ["footfall"],
+    "household": "married, two children",
+    "money_trouble": "the chair is busy and the cash box is not",
+    "tags": ["home", "trade"],
+    "weight": 2
+  },
+  {
+    "id": "tailor",
+    "job": "Tailor",
+    "job_ar": "ترزي",
+    "age_min": 22,
+    "age_max": 62,
+    "income": [170, 280],
+    "mood_bias": 3,
+    "needs": ["light", "space"],
+    "household": "married, four children",
+    "money_trouble": "wedding season or nothing",
+    "tags": ["home", "trade"],
+    "weight": 2
+  },
+  {
+    "id": "building_guard",
+    "job": "Doorman",
+    "job_ar": "بواب",
+    "age_min": 30,
+    "age_max": 65,
+    "income": [100, 170],
+    "mood_bias": 3,
+    "needs": ["space", "money"],
+    "household": "married, the family still in the village",
+    "money_trouble": "paid by the flats and sleeps in the room under the stairs",
+    "tags": ["home"],
+    "weight": 2
+  },
+  {
+    "id": "cook",
+    "job": "Cook",
+    "job_ar": "طباخ",
+    "age_min": 22,
+    "age_max": 56,
+    "income": [180, 280],
+    "mood_bias": 2,
+    "needs": ["space"],
+    "household": "married, three children",
+    "money_trouble": "works in a kitchen from six in the morning",
+    "tags": ["home", "trade"],
+    "weight": 2
+  },
+  {
+    "id": "widow",
+    "job": "Widow",
+    "job_ar": "أرملة",
+    "age_min": 40,
+    "age_max": 74,
+    "income": [110, 190],
+    "mood_bias": 2,
+    "needs": ["quiet", "money"],
+    "household": "widowed, two sons, one abroad",
+    "money_trouble": "a pension and whatever the sons send",
+    "tags": ["home"],
+    "weight": 3
+  },
+  {
+    "id": "retired_officer",
+    "job": "Retired officer",
+    "job_ar": "ظابط متقاعد",
+    "age_min": 55,
+    "age_max": 80,
+    "income": [200, 300],
+    "mood_bias": 5,
+    "needs": ["quiet", "order"],
+    "household": "married, grandchildren every Friday",
+    "money_trouble": "the pension and the pride, in that order",
+    "tags": ["home"],
+    "weight": 2
+  },
+  {
+    "id": "delivery_rider",
+    "job": "Delivery rider",
+    "job_ar": "دليفري",
+    "age_min": 18,
+    "age_max": 38,
+    "income": [130, 240],
+    "mood_bias": 0,
+    "needs": ["sleep", "money"],
+    "household": "shares the flat with two other riders",
+    "money_trouble": "paid per bag and the motorbike is on instalments",
+    "tags": ["home"],
+    "weight": 3
+  },
+  {
+    "id": "software_developer",
+    "job": "Software developer",
+    "job_ar": "مبرمج",
+    "age_min": 22,
+    "age_max": 45,
+    "income": [300, 520],
+    "mood_bias": 3,
+    "needs": ["quiet", "light"],
+    "household": "married, one child, works from the kitchen table",
+    "money_trouble": "paid abroad and spends at home, which works until it does not",
+    "tags": ["home"],
+    "weight": 2
+  },
+  {
+    "id": "call_centre_agent",
+    "job": "Call centre agent",
+    "job_ar": "موظف كول سنتر",
+    "age_min": 19,
+    "age_max": 35,
+    "income": [140, 230],
+    "mood_bias": -1,
+    "needs": ["sleep", "quiet"],
+    "household": "unmarried, lives with her mother",
+    "money_trouble": "night shifts on the phone in a language she learned from films",
+    "tags": ["home"],
+    "weight": 2
+  },
+  {
+    "id": "grocer",
+    "job": "Grocer",
+    "job_ar": "بقال",
+    "age_min": 28,
+    "age_max": 66,
+    "income": [280, 440],
+    "mood_bias": 4,
+    "needs": ["footfall", "space"],
+    "household": "married, five children, the shop is the family",
+    "money_trouble": "the whole street owes him and he owes the wholesaler",
+    "tags": ["trade"],
+    "weight": 3
+  },
+  {
+    "id": "butcher",
+    "job": "Butcher",
+    "job_ar": "جزار",
+    "age_min": 26,
+    "age_max": 62,
+    "income": [300, 460],
+    "mood_bias": 2,
+    "needs": ["footfall"],
+    "household": "married, three sons in the trade",
+    "money_trouble": "meat prices move faster than the chalk on the board",
+    "tags": ["trade"],
+    "weight": 2
+  },
+  {
+    "id": "baker",
+    "job": "Baker",
+    "job_ar": "خباز",
+    "age_min": 22,
+    "age_max": 60,
+    "income": [220, 340],
+    "mood_bias": 3,
+    "needs": ["space", "footfall"],
+    "household": "married, four children, up at three every morning",
+    "money_trouble": "flour is rationed and the queue starts before dawn",
+    "tags": ["trade"],
+    "weight": 2
+  },
+  {
+    "id": "pharmacist",
+    "job": "Pharmacist",
+    "job_ar": "صيدلي",
+    "age_min": 26,
+    "age_max": 60,
+    "income": [320, 480],
+    "mood_bias": 5,
+    "needs": ["footfall", "quiet"],
+    "household": "married, two children",
+    "money_trouble": "half the street buys medicine on credit",
+    "tags": ["trade", "home"],
+    "weight": 2
+  },
+  {
+    "id": "workshop_owner",
+    "job": "Carpenter",
+    "job_ar": "نجار",
+    "age_min": 24,
+    "age_max": 62,
+    "income": [240, 380],
+    "mood_bias": 2,
+    "needs": ["space"],
+    "household": "married, three children, apprentices sleeping in the workshop",
+    "money_trouble": "wood is paid for before the work is",
+    "tags": ["trade"],
+    "weight": 2
+  },
+  {
+    "id": "clothes_shop_owner",
+    "job": "Clothes seller",
+    "job_ar": "بياع هدوم",
+    "age_min": 24,
+    "age_max": 58,
+    "income": [260, 400],
+    "mood_bias": 4,
+    "needs": ["footfall", "light"],
+    "household": "married, two children",
+    "money_trouble": "two seasons a year and eleven months of stock",
+    "tags": ["trade"],
+    "weight": 2
+  },
+  {
+    "id": "print_shop_owner",
+    "job": "Printer",
+    "job_ar": "صاحب مطبعة",
+    "age_min": 25,
+    "age_max": 60,
+    "income": [230, 360],
+    "mood_bias": 1,
+    "needs": ["space", "quiet"],
+    "household": "married, one child",
+    "money_trouble": "the machine is old, loud and irreplaceable",
+    "tags": ["trade"],
+    "weight": 1
   }
 ]

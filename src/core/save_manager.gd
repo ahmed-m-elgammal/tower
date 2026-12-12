@@ -2,7 +2,7 @@ class_name SaveManager
 extends RefCounted
 ## Reads and writes the one save file. The only layer allowed to touch user://.
 
-const FORMAT_VERSION := 1
+const FORMAT_VERSION := 2
 
 
 static func has_save(path: String) -> bool:

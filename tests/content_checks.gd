@@ -1,0 +1,389 @@
+class_name ContentChecks
+extends RefCounted
+## Content checks for data/ only, called by tests/run_tests.gd so there is one
+## command and one tally for the whole suite.
+##
+## Proves: every event is well formed, nothing is unreachable, no placeholder is
+## unfilled, the pool has enough breadth per era, and a decade of play does not
+## lean on the same handful of events.
+
+var failures: int = 0
+var passes: int = 0
+var current_test: String = ""
+var messages: Array = []
+
+const PLACEHOLDERS: Array[String] = ["{name}", "{floor}", "{year}", "{memory}", "{memory_year}"]
+const MEMORY_KINDS: Array[String] = [
+    "favour", "grudge", "loss", "promise", "shame", "pride", "family", "work", "neighbour",
+]
+## Kinds the tenant factory writes itself, so a callback can be aimed at them too.
+const ENGINE_MEMORY_KINDS: Array[String] = ["move_in", "return"]
+
+
+func run(registry: DataRegistry) -> Dictionary:
+    passes = 0
+    failures = 0
+    messages = []
+    test_validates(registry)
+    test_ids_are_unique(registry)
+    test_events_are_well_formed(registry)
+    test_placeholders(registry)
+    test_era_breadth(registry)
+    test_archetypes_and_names(registry)
+    test_arabic_strings(registry)
+    test_every_event_is_reachable(registry)
+    test_decade_soak(registry)
+    return {"passes": passes, "failures": failures, "messages": messages}
+
+
+func _check(condition: bool, message: String) -> void:
+    if condition:
+        passes += 1
+    else:
+        failures += 1
+        messages.append("FAIL [%s] %s" % [current_test, message])
+
+
+func test_validates(registry: DataRegistry) -> void:
+    current_test = "data validates"
+    var problems := registry.validate()
+    _check(problems.is_empty(), "no validation problems: %s" % str(problems))
+
+
+func test_ids_are_unique(registry: DataRegistry) -> void:
+    current_test = "ids are unique"
+    _check(registry.event_order.size() == registry.events.size(), "event ids are unique")
+    _check(registry.archetype_order.size() == registry.archetypes.size(), "archetype ids are unique")
+    _check(registry.room_order.size() == registry.rooms.size(), "room ids are unique")
+    var years: Array = []
+    for era in registry.eras:
+        years.append(int(era.get("from_calendar_year", 0)))
+    var unique := {}
+    for year in years:
+        unique[year] = true
+    _check(unique.size() == years.size(), "era start years are unique")
+    var start := int(registry.economy.get("start_calendar_year", 0))
+    _check(years.has(start), "an era starts in the game's first year")
+
+
+func test_events_are_well_formed(registry: DataRegistry) -> void:
+    current_test = "events are well formed"
+    var bad_choices := 0
+    var bad_text := 0
+    var bad_kind := 0
+    var bad_cost := 0
+    var bad_requires := 0
+    var no_memory := 0
+    for event_id in registry.event_order:
+        var event: Dictionary = registry.events[event_id]
+        var choices: Array = event.get("choices", [])
+        if choices.size() < 2:
+            bad_choices += 1
+        if str(event.get("title", "")).strip_edges() == "":
+            bad_text += 1
+        if str(event.get("body", "")).strip_edges() == "":
+            bad_text += 1
+        if int(event.get("weight", 0)) < 1:
+            bad_cost += 1
+        var remembers := false
+        for choice in choices:
+            if str(choice.get("label", "")).strip_edges() == "":
+                bad_text += 1
+            if str(choice.get("outcome", "")).strip_edges() == "":
+                bad_text += 1
+            if int(choice.get("cost", 0)) < 0:
+                bad_cost += 1
+            for effect in choice.get("effects", []):
+                var op := str(effect.get("op", ""))
+                if op == "memory":
+                    remembers = true
+                    if str(effect.get("text", "")).strip_edges() == "":
+                        bad_text += 1
+                    if not MEMORY_KINDS.has(str(effect.get("kind", ""))):
+                        bad_kind += 1
+                if op == "history" and str(effect.get("text", "")).strip_edges() == "":
+                    bad_text += 1
+                if op == "notice" and str(effect.get("text", "")).strip_edges() == "":
+                    bad_text += 1
+                if op == "building" and not ["lift_condition", "roof_condition"].has(str(effect.get("target", ""))):
+                    bad_requires += 1
+                if op == "relation" and not ["upstairs", "downstairs", "neighbour"].has(str(effect.get("other", ""))):
+                    bad_requires += 1
+        if not remembers and bool(requires_of(event).get("tenant", false)):
+            no_memory += 1
+        var requires: Dictionary = event.get("requires", {})
+        if bool(requires.get("tenant", false)) and bool(requires.get("vacancy", false)):
+            bad_requires += 1
+        if int(requires.get("min_floor", 1)) > int(requires.get("max_floor", 99)):
+            bad_requires += 1
+        if int(requires.get("min_calendar_year", 0)) > int(requires.get("max_calendar_year", 9999)):
+            bad_requires += 1
+        for kind in requires.get("memory_kind", []):
+            if not MEMORY_KINDS.has(str(kind)) and not ENGINE_MEMORY_KINDS.has(str(kind)):
+                bad_requires += 1
+        if requires.has("memory_kind"):
+            if int(requires.get("memory_min_age", 0)) < 2:
+                bad_requires += 1
+            if not str(event.get("body", "")).contains("{memory}"):
+                bad_requires += 1
+        if requires.has("has_system") and not _system_exists(registry, str(requires.get("has_system", ""))):
+            bad_requires += 1
+    _check(bad_choices == 0, "every event has at least two choices")
+    _check(bad_text == 0, "every event, choice, outcome, memory and history line has text")
+    _check(bad_kind == 0, "every memory uses a known kind")
+    _check(bad_cost == 0, "weights are positive and costs are not negative")
+    _check(bad_requires == 0, "requires and effect targets are coherent")
+    _check(no_memory == 0, "every event with a tenant leaves a memory: %d without one" % no_memory)
+
+
+func _system_exists(registry: DataRegistry, p_system: String) -> bool:
+    for room_id in registry.room_order:
+        if str(registry.room(room_id).get("system", "")) == p_system:
+            return true
+    return false
+
+
+func test_placeholders(registry: DataRegistry) -> void:
+    current_test = "placeholders are fillable"
+    var unknown := 0
+    var name_without_tenant := 0
+    for event_id in registry.event_order:
+        var event: Dictionary = registry.events[event_id]
+        var requires: Dictionary = event.get("requires", {})
+        var texts: Array = [str(event.get("body", ""))]
+        for choice in event.get("choices", []):
+            texts.append(str(choice.get("outcome", "")))
+        for text in texts:
+            for token in _tokens(str(text)):
+                if not PLACEHOLDERS.has(token):
+                    unknown += 1
+        if not bool(requires.get("tenant", false)):
+            for text in texts:
+                if str(text).contains("{name}"):
+                    name_without_tenant += 1
+    _check(unknown == 0, "no event text uses an unknown placeholder")
+    _check(name_without_tenant == 0, "no event without a tenant refers to {name}")
+
+
+func _tokens(text: String) -> Array:
+    var out: Array = []
+    var index := text.find("{")
+    while index >= 0:
+        var close := text.find("}", index)
+        if close < 0:
+            break
+        out.append(text.substr(index, close - index + 1))
+        index = text.find("{", close)
+    return out
+
+
+func test_era_breadth(registry: DataRegistry) -> void:
+    current_test = "every era has breadth"
+    for era in registry.eras:
+        var year := int(era.get("from_calendar_year", 0))
+        var available := 0
+        for event_id in registry.event_order:
+            var requires: Dictionary = registry.events[event_id].get("requires", {})
+            if year < int(requires.get("min_calendar_year", 0)):
+                continue
+            if year > int(requires.get("max_calendar_year", 9999)):
+                continue
+            available += 1
+        _check(available >= 40, "era %d can draw on %d events" % [year, available])
+
+
+func test_archetypes_and_names(registry: DataRegistry) -> void:
+    current_test = "people can be generated"
+    var home_pool := 0
+    var trade_pool := 0
+    for archetype_id in registry.archetype_order:
+        var tags: Array = registry.archetypes[archetype_id].get("tags", [])
+        if tags.has("home"):
+            home_pool += 1
+        if tags.has("trade"):
+            trade_pool += 1
+    _check(home_pool >= 12, "at least twelve archetypes fit a flat: %d" % home_pool)
+    _check(trade_pool >= 6, "at least six archetypes fit a shop or workshop: %d" % trade_pool)
+    var males: Array = registry.names.get("first_male", [])
+    var females: Array = registry.names.get("first_female", [])
+    var families: Array = registry.names.get("family", [])
+    _check(males.size() >= 40, "at least forty male first names: %d" % males.size())
+    _check(females.size() >= 40, "at least forty female first names: %d" % females.size())
+    _check(families.size() >= 50, "at least fifty family names: %d" % families.size())
+    var combos := (males.size() + females.size()) * families.size()
+    _check(combos >= 4000, "name space is large enough to avoid repeats: %d" % combos)
+
+
+func requires_of(event: Dictionary) -> Dictionary:
+    return event.get("requires", {})
+
+
+## The Arabic mirror must carry every key the English has, with the same
+## placeholders, or the Arabic build shows blank labels.
+func test_arabic_strings(registry: DataRegistry) -> void:
+    current_test = "arabic strings mirror the english"
+    var path := "res://data/strings.ar.json"
+    if not FileAccess.file_exists(path):
+        _check(false, "strings.ar.json is present")
+        return
+    var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+    _check(parsed != null, "strings.ar.json parses")
+    if parsed == null:
+        return
+    var arabic: Dictionary = parsed
+    var missing: Array = []
+    var bad_tokens: Array = []
+    for block in ["notices", "archive", "ui"]:
+        var english_block: Dictionary = registry.strings.get(block, {})
+        var arabic_block: Dictionary = arabic.get(block, {})
+        for key in english_block.keys():
+            if not arabic_block.has(key):
+                missing.append(block + "." + str(key))
+                continue
+            var english_tokens := _tokens(str(english_block[key]))
+            var arabic_tokens := _tokens(str(arabic_block[key]))
+            for token in english_tokens:
+                if not arabic_tokens.has(token):
+                    bad_tokens.append(block + "." + str(key) + " is missing " + str(token))
+    _check(missing.is_empty(), "every string key has an Arabic line: %s" % str(missing))
+    _check(bad_tokens.is_empty(), "every placeholder survives translation: %s" % str(bad_tokens))
+    _check(arabic.has("_meta"), "strings.ar.json carries its right-to-left notes")
+
+
+## Structural reachability: with a full building and long standing tenants, every
+## event must be selectable in at least one year of the sixty. This proves the
+## requirements can be met at all, without depending on the luck of a soak.
+func test_every_event_is_reachable(registry: DataRegistry) -> void:
+    current_test = "every event is reachable"
+    var full := _synthetic_building(registry, true)
+    var with_vacancy := _synthetic_building(registry, false)
+    var engine := EventEngine.new(registry, GameRng.new(1, -1))
+    var unreachable: Array = []
+    for event_id in registry.event_order:
+        var definition: Dictionary = registry.events[event_id]
+        var found := false
+        for year in range(int(registry.economy.get("start_calendar_year", 1972)), 2033):
+            for state in [full, with_vacancy]:
+                (state as StateStore).clock.year = year - int(registry.economy.get("start_calendar_year", 1972)) + 1
+                if not engine._context(state as StateStore, definition).is_empty():
+                    found = true
+                    break
+            if found:
+                break
+        if not found:
+            unreachable.append(event_id)
+    _check(unreachable.is_empty(), "every event can be selected in some year: %s" % str(unreachable))
+
+
+## A building that satisfies almost any requirement: every floor built and let,
+## tenants who have been here forty years. With `p_all_let` false, two floors are
+## left empty so vacancy events can be reached too.
+func _synthetic_building(registry: DataRegistry, p_all_let: bool) -> StateStore:
+    var state := StateStore.create_new(registry, 1)
+    var let_rooms: Array = []
+    for room_id in registry.room_order:
+        if bool(registry.room(room_id).get("let", false)):
+            let_rooms.append(room_id)
+    var max_floors := int((registry.economy.get("building", {}) as Dictionary).get("max_floors", 13))
+    for number in range(1, max_floors + 1):
+        var floor := state.building.floor(number)
+        if floor == null:
+            floor = state.building.add_floor(number)
+        var keep_empty := (not p_all_let) and (number == 2 or number == max_floors)
+        if keep_empty:
+            floor.room_id = "studio"
+            floor.rent = 300
+            floor.condition = 100
+            floor.tenant_id = ""
+            continue
+        if number == 1:
+            # A working lift at street level, so the system events are reachable.
+            floor.room_id = "lift"
+            floor.rent = 0
+            floor.condition = 100
+            floor.tenant_id = ""
+            continue
+        floor.room_id = str(let_rooms[number % let_rooms.size()])
+        floor.rent = 300
+        floor.condition = 100
+        var tenant := Tenant.new()
+        tenant.id = "t%d" % number
+        tenant.name = "Test Tenant"
+        tenant.age = 40
+        tenant.floor_number = number
+        tenant.moved_in_year = 1972 - 40
+        for kind in MEMORY_KINDS:
+            tenant.remember(1972 - 20, str(kind), "Something from twenty years ago.")
+        for kind in ENGINE_MEMORY_KINDS:
+            tenant.remember(1972 - 20, str(kind), "Something from twenty years ago.")
+        state.tenants[tenant.id] = tenant
+        floor.tenant_id = tenant.id
+    return state
+
+
+## Plays the way a player would: resolve what is live, close the day. Runs the
+## whole sixty years so every era is exercised, and reports how much a single
+## decade repeats itself.
+func test_decade_soak(registry: DataRegistry) -> void:
+    current_test = "sixty years of play"
+    var seen := {}
+    var opened := 0
+    var seeds: Array[int] = [7, 23, 4242]
+    var years := 60
+    var days_per_year := int(registry.economy.get("days_per_year", 12))
+    var decade_distinct: Array = []
+    var decade_opened: Array = []
+    for seed_value in seeds:
+        var state := StateStore.create_new(registry, seed_value)
+        var sim := Simulation.new(state, registry)
+        sim.populate()
+        var decade_seen := {}
+        var decade_count := 0
+        var counted := {}
+        for day in range(years * days_per_year):
+            var live: Array = state.active_events.duplicate()
+            for instance in live:
+                var instance_id := str(instance.get("id", ""))
+                if not counted.has(instance_id):
+                    counted[instance_id] = true
+                    opened += 1
+                    decade_count += 1
+                    var def_id := str(instance.get("def_id", ""))
+                    seen[def_id] = int(seen.get(def_id, 0)) + 1
+                    decade_seen[def_id] = true
+                var options: Array = instance.get("options", [])
+                var pick := int(seed_value + opened) % maxi(1, options.size())
+                if not sim.resolve(&"resolve_event", {"event_id": instance_id, "choice_index": pick}):
+                    var kept: Array = []
+                    for other in state.active_events:
+                        if str(other.get("id", "")) != instance_id:
+                            kept.append(other)
+                    state.active_events = kept
+            sim.resolve(&"end_day", {})
+            if (day + 1) % (days_per_year * 10) == 0:
+                decade_distinct.append(decade_seen.size())
+                decade_opened.append(decade_count)
+                decade_seen = {}
+                decade_count = 0
+    print("  soak: %d events resolved across %d runs of sixty years" % [opened, seeds.size()])
+    print("  distinct events per decade: %s" % str(decade_distinct))
+    print("  events resolved per decade: %s" % str(decade_opened))
+    var worst := 0
+    var worst_id := ""
+    for event_id in seen.keys():
+        var count := int(seen[event_id])
+        if count > worst:
+            worst = count
+            worst_id = str(event_id)
+    print("  most repeated event: %s x%d" % [worst_id, worst])
+    var unseen: Array = []
+    for event_id in registry.event_order:
+        if not seen.has(event_id):
+            unseen.append(event_id)
+    print("  never fired in 180 years of play: %s" % str(unseen))
+    _check(seen.size() >= 100, "the pool is actually used: %d distinct fired" % seen.size())
+    _check(opened > 0, "events open at all")
+    var thinnest := 999
+    for count in decade_distinct:
+        thinnest = mini(thinnest, int(count))
+    _check(thinnest >= 55, "the thinnest decade still reaches 55 distinct events: %d" % thinnest)

@@ -5,7 +5,7 @@ extends RefCounted
 
 const LEDGER_LIMIT := 40
 
-var version: int = 1
+var version: int = 2
 var seed_value: int = 1
 var rng_state: int = -1
 var start_calendar_year: int = 1972
@@ -16,6 +16,7 @@ var tenants: Dictionary = {}
 var archive: Array = []
 var ledger: Array = []
 var active_events: Array = []
+var event_last_fired: Dictionary = {}
 var next_tenant_id: int = 1
 var next_event_id: int = 1
 var years_in_debt: int = 0
@@ -86,6 +87,7 @@ func to_dict() -> Dictionary:
         "archive": archive,
         "ledger": ledger,
         "active_events": active_events,
+        "event_last_fired": event_last_fired,
         "next_tenant_id": next_tenant_id,
         "next_event_id": next_event_id,
         "years_in_debt": years_in_debt,
@@ -109,6 +111,7 @@ static func from_dict(data: Dictionary) -> StateStore:
     state.archive = data.get("archive", [])
     state.ledger = data.get("ledger", [])
     state.active_events = data.get("active_events", [])
+    state.event_last_fired = data.get("event_last_fired", {})
     state.next_tenant_id = int(data.get("next_tenant_id", 1))
     state.next_event_id = int(data.get("next_event_id", 1))
     state.years_in_debt = int(data.get("years_in_debt", 0))

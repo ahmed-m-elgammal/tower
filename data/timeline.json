@@ -3,26 +3,65 @@
     {
       "from_calendar_year": 1972,
       "label": "The street is quiet",
+      "label_ar": "الشارع ساكن",
       "rent_index": 1.0,
-      "note": "Diesel, laundry lines, one telephone in the hall."
+      "note": "Diesel, laundry lines, one telephone in the hall.",
+      "note_ar": "سولار، حبال غسيل، تليفون واحد في المدخل.",
+      "tags": ["diesel", "laundry_lines", "shared_telephone", "rationing", "village_arrivals"]
     },
     {
       "from_calendar_year": 1981,
       "label": "The city fills up",
+      "label_ar": "البلد بتتملى",
       "rent_index": 1.5,
-      "note": "New blocks on the next street, and the buses are full by seven."
+      "note": "New blocks on the next street, and the buses are full by seven.",
+      "note_ar": "عمارات جديدة في الشارع اللي جنبنا، والأتوبيس بيتملى الساعة سبعة.",
+      "tags": ["new_blocks", "migration", "gulf_money", "rent_law", "cassettes"]
     },
     {
       "from_calendar_year": 1991,
       "label": "The towers go up",
+      "label_ar": "الأبراج بتبنى",
       "rent_index": 2.2,
-      "note": "Air conditioners in the windows, a dish on every roof."
+      "note": "Air conditioners in the windows, a dish on every roof.",
+      "note_ar": "تكييفات في الشبابيك، وطبق دش على كل سطح.",
+      "tags": ["air_conditioning", "satellite_dishes", "private_telephone", "earthquake", "aluminium"]
     },
     {
       "from_calendar_year": 2002,
       "label": "The old street",
+      "label_ar": "الشارع القديم",
       "rent_index": 3.1,
-      "note": "The shops sell phones now, and the street is loud until two in the morning."
+      "note": "The shops sell phones now, and the street is loud until two in the morning.",
+      "note_ar": "الدكاكين بتبيع موبايلات، والشارع صاحية لحد اتنين بالليل.",
+      "tags": ["mobile_phones", "internet", "gate_and_guard", "gas_main", "late_night_trade"]
+    },
+    {
+      "from_calendar_year": 2011,
+      "label": "The street after the square",
+      "label_ar": "الشارع بعد الميدان",
+      "rent_index": 4.0,
+      "note": "Nobody went to work for eighteen days, and the street came back different.",
+      "note_ar": "محدش راح شغله تمنتاشر يوم، والشارع رجع غير.",
+      "tags": ["eighteen_days", "curfew", "power_cuts", "gas_queues", "devaluation"]
+    },
+    {
+      "from_calendar_year": 2020,
+      "label": "The quiet year",
+      "label_ar": "السنة الهادية",
+      "rent_index": 5.2,
+      "note": "The street emptied for two months, and the delivery bikes came after.",
+      "note_ar": "الشارع فضى شهرين، وبعدها الموتوسيكلات جت.",
+      "tags": ["quiet_street", "delivery_bikes", "prices", "roof_solar", "water_meters"]
+    },
+    {
+      "from_calendar_year": 2028,
+      "label": "The city keeps going",
+      "label_ar": "البلد ماشية",
+      "rent_index": 6.4,
+      "note": "New towers with glass and a gate, and this building still has its stairs.",
+      "note_ar": "أبراج جديدة بزجاج وبوابة، والعمارة دي لسه بسلمها.",
+      "tags": ["new_towers", "glass_and_gates", "solar", "sixty_years", "old_lift"]
     }
   ]
 }
