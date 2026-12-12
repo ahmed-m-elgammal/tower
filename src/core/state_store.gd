@@ -19,6 +19,11 @@ var active_events: Array = []
 ## People at the street door, keyed by the floor they are asking about. They
 ## are not tenants: nothing is owed, charged or counted until one is let in.
 var pending: Dictionary = {}
+## Letters sitting in the boxes, one per floor at most, and the consequences of
+## the ones nobody answered, waiting for their day.
+var post: Array = []
+var post_due: Array = []
+var last_post_day: int = -99
 var event_last_fired: Dictionary = {}
 var next_tenant_id: int = 1
 var next_event_id: int = 1
@@ -96,6 +101,9 @@ func to_dict() -> Dictionary:
         "ledger": ledger,
         "active_events": active_events,
         "pending": pending,
+        "post": post,
+        "post_due": post_due,
+        "last_post_day": last_post_day,
         "event_last_fired": event_last_fired,
         "next_tenant_id": next_tenant_id,
         "next_event_id": next_event_id,
@@ -122,6 +130,9 @@ static func from_dict(data: Dictionary) -> StateStore:
     state.ledger = data.get("ledger", [])
     state.active_events = data.get("active_events", [])
     state.pending = data.get("pending", {})
+    state.post = data.get("post", [])
+    state.post_due = data.get("post_due", [])
+    state.last_post_day = int(data.get("last_post_day", -99))
     state.event_last_fired = data.get("event_last_fired", {})
     state.next_tenant_id = int(data.get("next_tenant_id", 1))
     state.next_event_id = int(data.get("next_event_id", 1))

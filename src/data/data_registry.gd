@@ -14,6 +14,7 @@ const DATA_FILES: Array[String] = [
     "reputation.json",
     "art.json",
     "atmosphere.json",
+    "post.json",
 ]
 
 const KNOWN_EFFECT_OPS: Array[String] = [
@@ -26,6 +27,7 @@ var economy: Dictionary = {}
 var rooms: Dictionary = {}
 var room_order: Array = []
 var archetypes: Dictionary = {}
+var post: Dictionary = {}
 var archetype_order: Array = []
 var names: Dictionary = {}
 var events: Dictionary = {}
@@ -74,6 +76,8 @@ func _assign(file_name: String, parsed: Variant) -> void:
             for entry in parsed:
                 archetypes[str(entry.get("id", ""))] = entry
                 archetype_order.append(str(entry.get("id", "")))
+        "post.json":
+            post = parsed
         "names.json":
             names = parsed
         "events.json":

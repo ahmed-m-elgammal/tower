@@ -114,6 +114,18 @@ func reputation_delta(key: String) -> void:
     )
 
 
+## A straight move on reputation, for effects whose weight is content rather
+## than a named rule. Clamped to the same bounds as a named delta.
+func reputation_shift(amount: int) -> void:
+    if amount == 0:
+        return
+    state.reputation = clampi(
+        state.reputation + amount,
+        int(registry.reputation.get("min", 0)),
+        int(registry.reputation.get("max", 100))
+    )
+
+
 func let_chance() -> float:
     var base := float(registry.reputation.get("let_chance_base", 0.6))
     var per_point := float(registry.reputation.get("let_chance_per_point", 0.01))
@@ -137,6 +149,10 @@ func resolve(intent: StringName, payload: Dictionary) -> bool:
             accepted = _intent_collect_rent(payload)
         &"end_day":
             accepted = _intent_end_day()
+        &"answer_post":
+            accepted = _intent_answer_post(payload)
+        &"ignore_post":
+            accepted = _intent_ignore_post(payload)
         &"admit_tenant":
             accepted = _intent_admit_tenant(payload)
         &"add_floor":
@@ -311,7 +327,113 @@ func _intent_end_day() -> bool:
     if rolled:
         _advance_year()
     _maybe_open_events()
+    _post_step()
     return true
+
+
+## The post: one letter at a time, for a household that is already here. A
+## letter asks for something. Answering costs money now and buys goodwill;
+## ignoring it costs nothing now, which is exactly why it is easy to do, and
+## the bill arrives a month later as a memory and a worse room.
+func _post_step() -> void:
+    var today := _day_index()
+    var due: Array = []
+    for consequence in state.post_due:
+        if int(consequence.get("day", 0)) <= today:
+            due.append(consequence)
+    for consequence in due:
+        state.post_due.erase(consequence)
+        var floor := state.floor(int(consequence.get("floor", 0)))
+        var tenant := state.tenant(str(consequence.get("tenant_id", "")))
+        if floor == null or tenant == null or not tenant.is_active():
+            continue
+        floor.condition = clampi(floor.condition + int(consequence.get("condition", 0)), 0, 100)
+        tenant.mood = clampi(tenant.mood + int(consequence.get("mood", 0)), 0, 100)
+        reputation_shift(int(consequence.get("reputation", 0)))
+        tenant.remember(state.calendar_year(), "unanswered", str(consequence.get("text", "")))
+        notice.emit(registry.fmt("notices.post_consequence", {"name": tenant.name, "text": str(consequence.get("text", ""))}))
+    var cfg: Dictionary = registry.post.get("arrival", {})
+    if today - state.last_post_day < int(cfg.get("min_days_between", 8)):
+        return
+    if today < int(cfg.get("first_letter_after_day", 2)):
+        return
+    if rng.range_i(1, 100) > int(round(float(cfg.get("chance_per_day", 0.35)) * 100.0)):
+        return
+    var candidates: Array = []
+    for tenant in state.active_tenants():
+        var floor := state.floor(tenant.floor_number)
+        if floor == null or _post_on(floor.number) != null:
+            continue
+        candidates.append(tenant)
+    if candidates.is_empty():
+        return
+    var tenant: Tenant = rng.pick(candidates)
+    var kinds: Array = registry.post.get("kinds", [])
+    if kinds.is_empty():
+        return
+    var kind: Dictionary = kinds[0]
+    state.post.append({
+        "floor": tenant.floor_number, "tenant_id": tenant.id, "kind": str(kind.get("id", "")),
+        "opened_day": today, "year": state.calendar_year(),
+    })
+    state.last_post_day = today
+    notice.emit(registry.fmt("notices.post_arrived", {"floor": tenant.floor_number}))
+
+
+## The letter in a floor's box, or null.
+func _post_on(floor_number: int) -> Variant:
+    for letter in state.post:
+        if int(letter.get("floor", 0)) == floor_number:
+            return letter
+    return null
+
+
+func _intent_answer_post(payload: Dictionary) -> bool:
+    var number := int(payload.get("floor", 0))
+    var letter: Variant = _post_on(number)
+    if letter == null:
+        return false
+    var kind := _post_kind(str(letter.get("kind", "")))
+    var cost := int(kind.get("cost", 0))
+    if state.money < cost:
+        notice.emit(registry.fmt("notices.no_money"))
+        return false
+    state.money -= cost
+    state.post.erase(letter)
+    var floor := state.floor(number)
+    var tenant := state.tenant(str(letter.get("tenant_id", "")))
+    var answer: Dictionary = kind.get("answer", {})
+    if floor != null:
+        floor.condition = clampi(floor.condition + int(answer.get("condition", 0)), 0, 100)
+    if tenant != null:
+        tenant.mood = clampi(tenant.mood + int(answer.get("mood", 0)), 0, 100)
+        tenant.remember(state.calendar_year(), "answered", str(kind.get("label", "")))
+    reputation_shift(int(answer.get("reputation", 0)))
+    return true
+
+
+func _intent_ignore_post(payload: Dictionary) -> bool:
+    var number := int(payload.get("floor", 0))
+    var letter: Variant = _post_on(number)
+    if letter == null:
+        return false
+    var kind := _post_kind(str(letter.get("kind", "")))
+    state.post.erase(letter)
+    var ignore: Dictionary = kind.get("ignore", {})
+    state.post_due.append({
+        "day": int(letter.get("opened_day", 0)) + int(ignore.get("delay_days", 30)),
+        "floor": number, "tenant_id": str(letter.get("tenant_id", "")),
+        "mood": int(ignore.get("mood", 0)), "reputation": int(ignore.get("reputation", 0)),
+        "condition": int(ignore.get("condition", 0)), "text": str(ignore.get("text", "")),
+    })
+    return true
+
+
+func _post_kind(kind_id: String) -> Dictionary:
+    for kind in registry.post.get("kinds", []):
+        if str(kind.get("id", "")) == kind_id:
+            return kind
+    return {}
 
 
 func _wear_building() -> void:

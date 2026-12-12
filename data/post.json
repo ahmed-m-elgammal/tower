@@ -1,0 +1,30 @@
+{
+  "_note": "The post. One letter type until this has been seen in play: a tenant asking for something, which the player can answer or not. Ignoring it costs nothing today, which is the point.",
+  "arrival": {
+    "min_days_between": 8,
+    "chance_per_day": 0.35,
+    "first_letter_after_day": 2
+  },
+  "kinds": [
+    {
+      "id": "repair",
+      "label": "A repair",
+      "label_ar": "تصليح",
+      "body": "{name} writes that the window in {room} no longer closes and the rain comes in. He is asking whether it can be seen to.",
+      "body_ar": "{name} بيقول إن شباك {room} مش بيقفل والشتا بيدخل منه، وبيسأل لو ينفع يتصلح.",
+      "cost": 90,
+      "answer": {
+        "mood": 6,
+        "reputation": 2,
+        "condition": 4
+      },
+      "ignore": {
+        "delay_days": 30,
+        "mood": -10,
+        "reputation": -3,
+        "condition": -6,
+        "text": "the window in {room} was never mended and the damp has reached the wall"
+      }
+    }
+  ]
+}

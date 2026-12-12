@@ -454,3 +454,45 @@ func test_decade_soak(registry: DataRegistry) -> void:
     var admitted: bool = door_sim.resolve(&"admit_tenant", {"floor": 3, "index": 0})
     _check(admitted and door_state.active_tenants().size() == 1, "picking one at the door moves them in")
     _check((door_state.pending.get(3, []) as Array).size() == 1, "the other one is still standing there")
+
+    # The post. One letter, in one box, asking for something. Answering costs
+    # money today; ignoring costs nothing today and something a month later.
+    var post_state := StateStore.create_new(registry, 21)
+    var post_sim := Simulation.new(post_state, registry)
+    var post_floor := post_state.floor(2)
+    post_floor.room_id = "studio"
+    post_floor.rent = 300
+    var post_tenant := post_sim.factory.make_applicant(post_state, post_floor)
+    post_sim.roster.move_in(post_tenant, post_floor)
+    post_state.post.append({"floor": 2, "tenant_id": post_tenant.id, "kind": "repair",
+        "opened_day": post_sim._day_index(), "year": post_state.calendar_year()})
+    var post_kind: Dictionary = post_sim._post_kind("repair")
+    var money_before := post_state.money
+    var answered: bool = post_sim.resolve(&"answer_post", {"floor": 2})
+    _check(answered and post_state.post.is_empty(), "a letter that is answered leaves the box")
+    _check(post_state.money == money_before - int(post_kind.get("cost", 0)),
+        "answering costs what the letter said it would: %d" % (money_before - post_state.money))
+
+    var post_state2 := StateStore.create_new(registry, 22)
+    var post_sim2 := Simulation.new(post_state2, registry)
+    var post_floor2 := post_state2.floor(2)
+    post_floor2.room_id = "studio"
+    post_floor2.rent = 300
+    var tenant2 := post_sim2.factory.make_applicant(post_state2, post_floor2)
+    post_sim2.roster.move_in(tenant2, post_floor2)
+    post_state2.post.append({"floor": 2, "tenant_id": tenant2.id, "kind": "repair",
+        "opened_day": post_sim2._day_index(), "year": post_state2.calendar_year()})
+    var money_held := post_state2.money
+    var mood_before := tenant2.mood
+    var ignored: bool = post_sim2.resolve(&"ignore_post", {"floor": 2})
+    _check(ignored and post_state2.money == money_held, "ignoring a letter costs nothing the day it is ignored")
+    _check(post_state2.post_due.size() == 1, "and puts a consequence on the calendar")
+    var delay := int((post_kind.get("ignore", {}) as Dictionary).get("delay_days", 30))
+    for _day in range(delay + 2):
+        post_sim2.resolve(&"end_day", {})
+    _check(post_state2.post_due.is_empty(), "the consequence arrives after %d days, not before" % delay)
+    var memory_found := false
+    for memory in tenant2.memories:
+        if str(memory.get("kind", "")) == "unanswered":
+            memory_found = true
+    _check(memory_found, "and it is remembered by the household, not just a number")
