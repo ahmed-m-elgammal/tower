@@ -28,10 +28,14 @@
       "lift-b"
     ],
     "empty": [
-      "empty"
+      "empty",
+      "empty-b",
+      "empty-c"
     ]
   },
   "band_files": {
+    "empty-b": "assets/art/floor-band-empty-b.png",
+    "empty-c": "assets/art/floor-band-empty-c.png",
     "empty": "assets/art/floor-band-empty.png",
     "lift-b": "assets/art/floor-band-lift-b.png",
     "lift": "assets/art/floor-band-lift.png",
@@ -335,6 +339,314 @@
           "h": 0.4551
         }
       }
+    ],
+    "studio-d": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 123,
+          "y": 58,
+          "w": 490,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0651,
+          "y": 0.1859,
+          "w": 0.2595,
+          "h": 0.4679
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 129,
+          "x1": 607,
+          "y0": 64,
+          "y1": 198
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1654,
+          "y": 62,
+          "w": 144,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.8761,
+          "y": 0.1987,
+          "w": 0.0763,
+          "h": 0.4359
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 1660,
+          "x1": 1792,
+          "y0": 68,
+          "y1": 192
+        }
+      }
+    ],
+    "studio-e": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 123,
+          "y": 58,
+          "w": 490,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0651,
+          "y": 0.1859,
+          "w": 0.2595,
+          "h": 0.4679
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 129,
+          "x1": 607,
+          "y0": 64,
+          "y1": 198
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1654,
+          "y": 62,
+          "w": 144,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.8761,
+          "y": 0.1987,
+          "w": 0.0763,
+          "h": 0.4359
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 1660,
+          "x1": 1792,
+          "y0": 68,
+          "y1": 192
+        }
+      }
+    ],
+    "shop-c": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 123,
+          "y": 58,
+          "w": 490,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0651,
+          "y": 0.1859,
+          "w": 0.2595,
+          "h": 0.4679
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 129,
+          "x1": 607,
+          "y0": 64,
+          "y1": 198
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1654,
+          "y": 62,
+          "w": 144,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.8761,
+          "y": 0.1987,
+          "w": 0.0763,
+          "h": 0.4359
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 1660,
+          "x1": 1792,
+          "y0": 68,
+          "y1": 192
+        }
+      }
+    ],
+    "workshop-c": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 123,
+          "y": 58,
+          "w": 490,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0651,
+          "y": 0.1859,
+          "w": 0.2595,
+          "h": 0.4679
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 129,
+          "x1": 607,
+          "y0": 64,
+          "y1": 198
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1654,
+          "y": 62,
+          "w": 144,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.8761,
+          "y": 0.1987,
+          "w": 0.0763,
+          "h": 0.4359
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 1660,
+          "x1": 1792,
+          "y0": 68,
+          "y1": 192
+        }
+      }
+    ],
+    "lift-b": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 123,
+          "y": 58,
+          "w": 490,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0651,
+          "y": 0.1859,
+          "w": 0.2595,
+          "h": 0.4679
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 129,
+          "x1": 607,
+          "y0": 64,
+          "y1": 198
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1654,
+          "y": 62,
+          "w": 144,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.8761,
+          "y": 0.1987,
+          "w": 0.0763,
+          "h": 0.4359
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 1660,
+          "x1": 1792,
+          "y0": 68,
+          "y1": 192
+        }
+      }
+    ],
+    "empty-b": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 123,
+          "y": 58,
+          "w": 490,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0651,
+          "y": 0.1859,
+          "w": 0.2595,
+          "h": 0.4679
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 129,
+          "x1": 607,
+          "y0": 64,
+          "y1": 198
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1654,
+          "y": 62,
+          "w": 144,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.8761,
+          "y": 0.1987,
+          "w": 0.0763,
+          "h": 0.4359
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 1660,
+          "x1": 1792,
+          "y0": 68,
+          "y1": 192
+        }
+      }
+    ],
+    "empty-c": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 123,
+          "y": 58,
+          "w": 490,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0651,
+          "y": 0.1859,
+          "w": 0.2595,
+          "h": 0.4679
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 129,
+          "x1": 607,
+          "y0": 64,
+          "y1": 198
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1654,
+          "y": 62,
+          "w": 144,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.8761,
+          "y": 0.1987,
+          "w": 0.0763,
+          "h": 0.4359
+        },
+        "transparent_pane_bbox_px": {
+          "x0": 1660,
+          "x1": 1792,
+          "y0": 68,
+          "y1": 192
+        }
+      }
     ]
   },
   "plate_placement": {
@@ -569,8 +881,9 @@
       1024
     ]
   },
-  "_pending": {
-    "empty-b": "reserved, file not delivered; empty cycle draws empty-a on every vacant floor until it lands",
-    "empty-c": "same"
+  "_pending": {},
+  "overlay_files": {
+    "sway_cloth": "assets/art/overlay-sway-cloth.png",
+    "sway_frond": "assets/art/overlay-sway-frond.png"
   }
 }

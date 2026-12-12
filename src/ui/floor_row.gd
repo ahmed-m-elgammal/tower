@@ -38,7 +38,55 @@ class Overlay:
                 draw_rect(rect, Color(glow_color, glow_strength * 0.5), true)
 
 
+## The hanging things: one cloth and one frond, each a single sprite turning
+## about its top-centre anchor, so a rod can stay still while the cloth moves.
+## A row without them has no node running a process, which is most rows.
+class Sway:
+    extends Control
+
+    var items: Array = []
+    var _clock: float = 0.0
+
+    func _ready() -> void:
+        mouse_filter = Control.MOUSE_FILTER_IGNORE
+        set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        set_process(false)
+
+    func clear() -> void:
+        for item in items:
+            (item["node"] as Node).queue_free()
+        items.clear()
+        set_process(false)
+
+    func add(texture: Texture2D, at: Vector2, size_px: float, degrees: float, seconds: float, phase: float) -> void:
+        if texture == null:
+            return
+        var sprite := TextureRect.new()
+        sprite.texture = texture
+        sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+        sprite.position = at
+        sprite.size = Vector2(size_px, size_px)
+        # Top-centre pivot: the sprite hangs from its anchor and swings from there.
+        sprite.pivot_offset = Vector2(size_px * 0.5, 0.0)
+        add_child(sprite)
+        items.append({
+            "node": sprite, "amp": deg_to_rad(degrees),
+            "speed": TAU / maxf(0.1, seconds), "phase": phase,
+        })
+        set_process(true)
+
+    func _process(delta: float) -> void:
+        _clock += delta
+        for item in items:
+            var sprite: Control = item["node"]
+            sprite.rotation = sin(_clock * float(item["speed"]) + float(item["phase"])) * float(item["amp"])
+
+
 var _overlay: Overlay
+var _sway: Sway
 var _interior: RoomInterior
 var _sky: TextureRect
 var _band: TextureRect
@@ -75,6 +123,9 @@ func _build() -> void:
     _band.visible = false
     _band.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(_band)
+
+    _sway = Sway.new()
+    add_child(_sway)
 
     _overlay = Overlay.new()
     add_child(_overlay)
@@ -211,6 +262,28 @@ func _gui_input(event: InputEvent) -> void:
             accept_event()
 
 
+## The hanging overlays. Capped on purpose: every swaying sprite is a draw pass,
+## so a tower of forty cloths is a frame-time problem, not a mood. Every third
+## floor sways, which is three rows in a nine-floor tower.
+func _apply_sway(floor: Floor) -> void:
+    _sway.clear()
+    if not Atmosphere.enabled("sway") or not floor.is_built():
+        return
+    var sway: Dictionary = Atmosphere.sway()
+    var every := maxi(1, int(sway.get("every", 3)))
+    if int(sway.get("max_rows", 3)) <= 0 or floor.number % every != 0:
+        return
+    var rng := RandomNumberGenerator.new()
+    rng.seed = floor.number * 733
+    for slot in (sway.get("slots", []) as Array):
+        var spec: Dictionary = slot
+        var anchor: Dictionary = spec.get("anchor", {})
+        _sway.add(ArtLibrary.sway_texture(str(spec.get("kind", ""))),
+            Vector2(float(anchor.get("x", 0)), float(anchor.get("y", 0))),
+            float(spec.get("size", 56)), float(spec.get("degrees", 1.0)),
+            float(spec.get("seconds", 4.0)), rng.randf_range(0.0, TAU))
+
+
 ## Painted art, when it is there: a band for the room, a city plate behind its
 ## glazing. When a band is missing the coded interior draws instead, so the game
 ## never depends on a file that has not landed.
@@ -239,6 +312,7 @@ func _apply_art(floor: Floor, registry: DataRegistry, light: UILight) -> void:
     else:
         _overlay.wear_density = 0.0
     _overlay.queue_redraw()
+    _apply_sway(floor)
 
     var plate := ArtLibrary.plate_texture(registry, state_year(registry))
     _sky.texture = plate

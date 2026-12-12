@@ -63,6 +63,13 @@ static func glazing_rects(band_id: String) -> Array:
     return out
 
 
+## The overlays that move. Named here with the rest of the art, so the UI never
+## learns a path.
+static func sway_texture(kind: String) -> Texture2D:
+    var files: Dictionary = data().get("overlay_files", {})
+    return _texture(str(files.get("sway_" + kind, "")))
+
+
 static func band_texture(band_id: String) -> Texture2D:
     var files: Dictionary = data().get("band_files", {})
     return _texture(str(files.get(band_id, "")))

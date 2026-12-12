@@ -24,6 +24,12 @@ static func enabled(feature: String) -> bool:
     return bool(features.get(feature, false))
 
 
+## The hanging things that move, and how far. The UI owns the animation; this
+## owns the numbers, so the cap and the degrees are tunable without code.
+static func sway() -> Dictionary:
+    return data().get("sway", {})
+
+
 ## The hour curve is keyed on the light model's own phase, so glow and sky can
 ## never disagree about what time it is.
 static func phase_name(phase: float) -> String:

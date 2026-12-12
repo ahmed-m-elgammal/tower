@@ -8,7 +8,7 @@
     "transitions": true,
     "dust": true,
     "rain": true,
-    "sway": false
+    "sway": true
   },
   "palette": {
     "sky_top": "#846d83",
@@ -99,5 +99,32 @@
     "speed": 900.0,
     "alpha": 0.22,
     "haze_alpha": 0.1
+  },
+  "sway": {
+    "max_rows": 3,
+    "every": 3,
+    "slots": [
+      {
+        "kind": "cloth",
+        "size": 58,
+        "degrees": 1.0,
+        "seconds": 4.6,
+        "anchor": {
+          "x": 612,
+          "y": 20
+        }
+      },
+      {
+        "kind": "frond",
+        "size": 62,
+        "degrees": 2.0,
+        "seconds": 3.6,
+        "anchor": {
+          "x": 24,
+          "y": 4
+        }
+      }
+    ],
+    "_note": "One degree on the cloth, two on the frond. The rod is a separate static sprite: the cloth turns about its top-centre so a still rod stays straight. Every third floor sways, which caps a nine-floor tower at three moving rows."
   }
 }
