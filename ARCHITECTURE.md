@@ -47,6 +47,7 @@ Screens call `Bus.emit_intent(&"build_room", {"floor": 4, "room_id": "studio"})`
 | `resolve_event` | `{event_id: String, choice_index: int}` | Applies the chosen effects, records it in the tenant's history, closes the event |
 | `collect_rent` | `{floor: int}` | Collects arrears from a tenant, at a mood cost |
 | `end_day` | `{}` | Advances the clock, runs the ledger, opens events, ages the building |
+| `add_floor` | `{}` | Adds one floor to the frame, at the escalating cost in `economy.building` |
 | `new_game` | `{seed: int}` | Rebuilds the state from data |
 
 `resolve()` returns `bool`: true if the intent was accepted. A refused intent (not enough money, floor occupied, stale event) emits `notice` and changes nothing. UI treats false as "the tap did nothing" and never needs its own rule copy.
@@ -110,7 +111,17 @@ All files are UTF-8 JSON under `data/`. `DataRegistry` (`src/data/data_registry.
                 {"op": "memory", "kind": "favour", "text": "..."},
                 {"op": "history", "text": "..."}]}]}
 ```
-`{name}`, `{floor}`, `{year}` in `body` and `outcome` are filled from the event's tenant and floor.
+`{name}`, `{floor}`, `{year}`, `{memory}`, `{memory_year}` in `body` and `outcome` are filled from the event's tenant, floor and the memory that made it eligible.
+
+Extra requirement keys, used by the memory and system events:
+
+| Key | Meaning |
+|---|---|
+| `has_system` | a floor holds a room whose `system` equals this value (e.g. `lift`) |
+| `memory_kind` | the tenant must hold a memory of one of these kinds (`favour`, `grudge`, `move_in`, `return`) |
+| `memory_min_age` | that memory must be at least this many years old, so a decision comes back years later |
+
+The selected memory is passed to the body as `{memory}`, which is how a tenant raises something the player actually did.
 
 **Effect ops** (the whole vocabulary; new ops are an architecture change):
 
@@ -140,6 +151,9 @@ All files are UTF-8 JSON under `data/`. `DataRegistry` (`src/data/data_registry.
 | `event_engine.gd` | Selects events that fit the state, templates their text, reports effects | `open_events(state, max_new) -> Array`, `resolve(state, instance, choice_index) -> Dictionary` |
 | `ledger.gd` | Rent in, upkeep out, one line per day | `run_day(state) -> Dictionary` |
 | `archive.gd` | Closes an entry when a tenant leaves, is evicted or dies | `close_entry(state, tenant, reason) -> Dictionary` |
+| `rent.gd` | The one rent rule: era index, a working lift below the floor (+12%), a floor in poor condition (-20%) | `Rent.for_room(registry, state, room_id, floor, condition) -> int`, `Rent.has_lift`, `Rent.lift_serves` |
+
+Rent is **derived, never stored as a decision**: `Simulation.recompute_rents()` runs after a system room is built, after any event resolves, and on every year rollover. A broken lift (condition under 40) drops the premium on every floor above it until it is repaired.
 
 `Tenant` (`src/sim/tenant.gd`) is a plain data object: `id, name, age, job, archetype_id, floor_number, moved_in_year, rent_owed, mood, status, origin, parent_id, memories, relations, history`. Methods `remember(year, kind, text)`, `note(year, text)`, `to_dict()`, `from_dict()`.
 
@@ -179,3 +193,8 @@ One JSON file at `user://tower_save.json`, written by `SaveManager` (`src/core/s
 | `test_determinism` | two simulations from the same seed produce identical state after N days |
 | `test_data_validates` | every data file parses and every cross-reference resolves |
 | `test_build_and_autosave_flow` | building a floor deducts money, lets it, and survives a save/load |
+| `test_cannot_build_on_a_taken_floor` | a built floor refuses a second room and costs nothing |
+| `test_state_consistency` | floors, tenants, archive and live events always describe the same building |
+| `test_lift_changes_rents` | a lift raises rents above it, a broken lift takes the premium away, a repair restores it |
+| `test_add_floor` | the frame grows, the cost escalates, the save keeps it, and max_floors is a wall |
+| `test_memory_surfaces_years_later` | a six-year-old favour makes a tenant eligible and is quoted in the event body |

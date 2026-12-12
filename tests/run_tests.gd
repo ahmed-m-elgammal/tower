@@ -17,6 +17,10 @@ func _initialize() -> void:
     test_determinism()
     test_build_deducts_and_persists()
     test_cannot_build_on_a_taken_floor()
+    test_state_consistency()
+    test_lift_changes_rents()
+    test_add_floor()
+    test_memory_surfaces_years_later()
     print("---")
     print("%d passed, %d failed" % [passes, failures])
     quit(1 if failures > 0 else 0)
@@ -194,3 +198,115 @@ func test_cannot_build_on_a_taken_floor() -> void:
     var accepted := sim.resolve(&"build_room", {"floor": taken.number, "room_id": "shop"})
     _check(not accepted, "a built floor refuses a second room")
     _check(state.money == money_before, "a refused build costs nothing")
+
+
+func test_state_consistency() -> void:
+    current_test = "state consistency"
+    var game := _new_game(71)
+    var state: StateStore = game["state"]
+    var sim: Simulation = game["sim"]
+    _advance(sim, state, state.clock.days_per_year * 2)
+    for floor in state.building.floors:
+        if not floor.is_let():
+            continue
+        var tenant := state.tenant(floor.tenant_id)
+        _check(tenant != null, "floor %d points at a tenant that exists" % floor.number)
+        if tenant != null:
+            _check(tenant.is_active(), "floor %d points at an active tenant" % floor.number)
+            _check(tenant.floor_number == floor.number, "the tenant on floor %d agrees about the floor" % floor.number)
+    var on_a_floor := {}
+    for floor in state.building.floors:
+        if floor.is_let():
+            _check(not on_a_floor.has(floor.tenant_id), "no tenant is on two floors")
+            on_a_floor[floor.tenant_id] = true
+    for tenant in state.active_tenants():
+        _check(on_a_floor.has(tenant.id), "every active tenant has a floor")
+    for entry in state.archive:
+        _check(not on_a_floor.has(str(entry.get("id", ""))), "an archived tenant is not still on a floor")
+    for instance in state.active_events:
+        var tenant_id := str(instance.get("tenant_id", ""))
+        if tenant_id == "":
+            continue
+        var tenant := state.tenant(tenant_id)
+        _check(tenant != null and tenant.is_active(), "an event names a tenant who is still here")
+        if tenant != null:
+            _check(tenant.floor_number == int(instance.get("floor", -1)), "an event's floor is its tenant's floor")
+    var archive_view := sim.archive.open_entries(state)
+    _check(archive_view.size() == on_a_floor.size(), "the archive's live entries match the let floors")
+
+
+func test_lift_changes_rents() -> void:
+    current_test = "lift changes rents"
+    var game := _new_game(83)
+    var state: StateStore = game["state"]
+    var sim: Simulation = game["sim"]
+    state.money = 60000
+    var floor_three := state.floor(3)
+    var tenant_three := state.tenant(floor_three.tenant_id)
+    state.tenants.erase(tenant_three.id)
+    floor_three.tenant_id = ""
+    floor_three.room_id = ""
+    var before := state.floor(4).rent
+    _check(sim.resolve(&"build_room", {"floor": 3, "room_id": "lift"}), "the lift is built")
+    var after := state.floor(4).rent
+    _check(after > before, "floors above a working lift are worth more")
+    state.building.lift_condition = 30
+    sim.recompute_rents()
+    _check(state.floor(4).rent < after, "a broken lift takes the premium away")
+    sim.effects.apply({"op": "building", "target": "lift_condition", "value": 40}, null, null)
+    sim.recompute_rents()
+    _check(state.floor(4).rent == after, "repairing the lift restores the rent")
+
+
+func test_add_floor() -> void:
+    current_test = "add a floor"
+    var game := _new_game(97)
+    var state: StateStore = game["state"]
+    var sim: Simulation = game["sim"]
+    state.money = 60000
+    var before := state.building.floors.size()
+    var cost := sim.floor_cost()
+    _check(sim.resolve(&"add_floor", {}), "a floor is added")
+    _check(state.building.floors.size() == before + 1, "the column is one floor taller")
+    _check(state.money == 60000 - cost, "the frame was paid for")
+    var path := "user://test_floors.json"
+    SaveManager.save_state(state, path)
+    var copy: StateStore = SaveManager.load_state(path)["state"]
+    _check(copy.building.floors.size() == before + 1, "the new floor survives a save")
+    SaveManager.delete_save(path)
+    while state.building.floors.size() < 13:
+        sim.resolve(&"add_floor", {})
+    _check(state.building.floors.size() == 13, "the frame stops at max_floors")
+    _check(not sim.resolve(&"add_floor", {}), "a fourteenth floor is refused")
+
+
+func test_memory_surfaces_years_later() -> void:
+    current_test = "memory surfaces years later"
+    var game := _new_game(101)
+    var state: StateStore = game["state"]
+    var sim: Simulation = game["sim"]
+    var registry: DataRegistry = game["registry"]
+    var tenant: Tenant = state.active_tenants()[0]
+    tenant.memories.append({
+        "year": state.calendar_year() - 6,
+        "kind": "favour",
+        "text": "The landlord sent a plumber the same week the ceiling leaked.",
+    })
+    state.active_events.clear()
+    var definition := registry.event("favour_called_in")
+    var context := sim.events._context(state, definition)
+    _check(not context.is_empty(), "an old favour makes the tenant eligible")
+    var memory: Dictionary = context.get("memory", {})
+    _check(str(memory.get("text", "")).contains("plumber"), "the memory chosen is the one from six years ago")
+    var found := false
+    for _attempt in range(150):
+        state.active_events.clear()
+        var opened := sim.events.open_events(state, 1)
+        if opened.is_empty():
+            continue
+        var instance: Dictionary = opened[0]
+        if str(instance.get("def_id", "")) == "favour_called_in":
+            found = true
+            _check(str(instance.get("body", "")).contains("plumber"), "the event quotes the old decision in words")
+            break
+    _check(found, "the memory event is reachable from the pool")
