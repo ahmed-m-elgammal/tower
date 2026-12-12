@@ -290,6 +290,15 @@ func _sync_horizon() -> void:
     _sky.set_horizon(_roof.global_position.y - _sky.global_position.y)
 
 
+## The lobby is where the building's own business is: if anything is wrong, the
+## player finds it here first, and otherwise it opens the building's record.
+func _on_lobby_tapped() -> void:
+    if not Game.state.active_events.is_empty():
+        debug_open_event()
+        return
+    _open_archive()
+
+
 ## Which floor the lift is standing at: the lowest let floor, which is where a
 ## visitor would get out first. Zero means nobody has called it yet.
 func _lift_floor(state: StateStore) -> int:
@@ -313,7 +322,7 @@ func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
             if floor.number == 0:
                 var strip := LobbyStrip.new()
                 _rows_box.add_child(strip)
-                strip.tapped.connect(_open_archive)
+                strip.tapped.connect(_on_lobby_tapped)
                 rows[floor.number] = strip
                 continue
             var row := FloorRow.new()
@@ -324,7 +333,8 @@ func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
         if floor.number == 0:
             var strip: LobbyStrip = rows.get(0, null)
             if strip != null:
-                strip.refresh(light, str(state.building.name), _lift_floor(state), state.tenants.size())
+                strip.refresh(light, str(state.building.name), _lift_floor(state),
+                    state.tenants.size(), floor.condition)
             continue
         var row: FloorRow = rows.get(floor.number, null)
         if row == null:
