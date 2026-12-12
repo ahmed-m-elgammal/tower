@@ -2,7 +2,7 @@
   {
     "id": "ceiling_leak",
     "title": "The ceiling is wet",
-    "body": "{name} on {floor} says the ceiling above the kitchen has been wet since Tuesday.",
+    "body": "{name} on floor {floor} says the ceiling above the kitchen has been wet since Tuesday.",
     "weight": 3,
     "requires": {
       "tenant": true,
@@ -65,7 +65,7 @@
   {
     "id": "rent_three_weeks",
     "title": "Three weeks short",
-    "body": "{name} on {floor} is three weeks short on the rent and has stopped answering the door.",
+    "body": "{name} on floor {floor} is three weeks short on the rent and has stopped answering the door.",
     "weight": 4,
     "requires": {
       "tenant": true,
@@ -128,7 +128,7 @@
   {
     "id": "noise_complaint",
     "title": "The floor above is loud",
-    "body": "{name} on {floor} says the flat above keeps the radio on until one in the morning.",
+    "body": "{name} on floor {floor} says the flat above keeps the radio on until one in the morning.",
     "weight": 3,
     "requires": {
       "tenant": true,
@@ -188,7 +188,7 @@
   {
     "id": "lift_failing",
     "title": "The lift stops between floors",
-    "body": "The lift has stopped twice this month. {name} on {floor} is carrying water up the stairs.",
+    "body": "The lift has stopped twice this month. {name} on floor {floor} is carrying water up the stairs.",
     "weight": 3,
     "requires": {
       "tenant": true,
@@ -200,10 +200,6 @@
         "cost": 320,
         "outcome": "Two days of noise, then it runs clean for a while.",
         "effects": [
-          {
-            "op": "money",
-            "value": -320
-          },
           {
             "op": "mood",
             "value": 10
@@ -249,7 +245,7 @@
   {
     "id": "wants_a_shop",
     "title": "A counter by the window",
-    "body": "{name} on {floor} wants to knock the front room through and open a shop.",
+    "body": "{name} on floor {floor} wants to knock the front room through and open a shop.",
     "weight": 2,
     "requires": {
       "tenant": true,
@@ -264,10 +260,6 @@
         "cost": 200,
         "outcome": "A sign goes up on Monday. The floor earns like a shop now.",
         "effects": [
-          {
-            "op": "money",
-            "value": -200
-          },
           {
             "op": "convert_room",
             "value": "shop"
@@ -312,7 +304,7 @@
   {
     "id": "family_needs_room",
     "title": "They need another room",
-    "body": "{name} on {floor} has a fourth child coming and no floor left to put them on.",
+    "body": "{name} on floor {floor} has a fourth child coming and no floor left to put them on.",
     "weight": 2,
     "requires": {
       "tenant": true,
@@ -327,10 +319,6 @@
         "cost": 150,
         "outcome": "They move two floors up. The family stays in the building.",
         "effects": [
-          {
-            "op": "money",
-            "value": -150
-          },
           {
             "op": "mood",
             "value": 14
@@ -370,7 +358,7 @@
   {
     "id": "old_debt",
     "title": "You remember me",
-    "body": "{name} on {floor} brings up the winter you let the rent slide, and asks for the same again.",
+    "body": "{name} on floor {floor} brings up the winter you let the rent slide, and asks for the same again.",
     "weight": 2,
     "requires": {
       "tenant": true,
@@ -426,7 +414,7 @@
   {
     "id": "roof_leak",
     "title": "Water in the stairwell",
-    "body": "Rain has been coming through the roof since Thursday. {name} on {floor} has a bucket in the hall.",
+    "body": "Rain has been coming through the roof since Thursday. {name} on floor {floor} has a bucket in the hall.",
     "weight": 2,
     "requires": {
       "tenant": true,
@@ -438,10 +426,6 @@
         "cost": 260,
         "outcome": "The roof holds. The stairwell dries out by Sunday.",
         "effects": [
-          {
-            "op": "money",
-            "value": -260
-          },
           {
             "op": "mood",
             "value": 7
@@ -532,7 +516,7 @@
   {
     "id": "stove_fire",
     "title": "Smoke on the fourth floor",
-    "body": "{name} on {floor} left a pan on the stove. The stairwell smells of burnt oil.",
+    "body": "{name} on floor {floor} left a pan on the stove. The stairwell smells of burnt oil.",
     "weight": 1,
     "requires": {
       "tenant": true,
@@ -544,10 +528,6 @@
         "cost": 120,
         "outcome": "The stairwell is repainted. The smell takes a month to go.",
         "effects": [
-          {
-            "op": "money",
-            "value": -120
-          },
           {
             "op": "mood",
             "value": 3

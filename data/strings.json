@@ -1,0 +1,52 @@
+{
+  "notices": {
+    "moved_in": "{name} moves into floor {floor}.",
+    "built": "Floor {floor} is a {room} now.",
+    "no_money": "Not enough money for that.",
+    "occupied": "That floor is already taken.",
+    "rent_collected": "{name} pays {amount} in arrears.",
+    "year_closed": "{year} is over.",
+    "tenant_left": "{name} left floor {floor}.",
+    "tenant_died": "{name} died at {age}.",
+    "event_opened": "Something on floor {floor} needs you.",
+    "save_failed": "The save did not write.",
+    "game_over": "{reason}",
+    "nothing_to_collect": "Nothing owed on that floor.",
+    "failure": "The building went under in {year}: the ledger ran to {money} and the rent never caught up.",
+    "lift_failing": "The lift is failing."
+  },
+  "archive": {
+    "closing_left": "{name} left floor {floor} in {year}, after {years} years.",
+    "closing_evicted": "{name} was evicted from floor {floor} in {year}.",
+    "closing_deceased": "{name} died in {year}, {years} years after moving in.",
+    "closing_open": "{name} has lived on floor {floor} since {year}.",
+    "moved_in": "{name} moved into floor {floor} in {year}.",
+    "arrears_collected": "Arrears collected.",
+    "returned": "{name} grew up in the building and came back to floor {floor} in {year}.",
+    "still_here": "Still here."
+  },
+  "ui": {
+    "year": "YEAR {year}",
+    "day": "Day {day} of {days}",
+    "money": "{currency} {amount}",
+    "end_day": "Close the day",
+    "rent": "{amount} a year",
+    "vacant": "Empty floor",
+    "rent_owed": "Owes {amount}",
+    "remember": "The building remembers",
+    "archive": "Archive",
+    "close": "Close",
+    "collect": "Collect arrears",
+    "problems": "{count} problems",
+    "floor": "FLOOR {floor}",
+    "no_tenant": "Nobody lives here yet.",
+    "pick_floor": "Tap a room, then an empty floor.",
+    "lived": "{years} years here",
+    "built_by": "Built {year}",
+    "no_memories": "Nothing written down yet.",
+    "game_over": "The building is lost",
+    "new_game": "Start again",
+    "lived_one": "1 year here",
+    "building_line": "{name} · {let} of {floors} let"
+  }
+}
