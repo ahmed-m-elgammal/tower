@@ -65,9 +65,22 @@ static func glazing_rects(band_id: String) -> Array:
 
 ## The overlays that move. Named here with the rest of the art, so the UI never
 ## learns a path.
-static func sway_texture(kind: String) -> Texture2D:
+static func sway_texture(kind: String, cell: int = 0, cells: int = 1) -> Texture2D:
     var files: Dictionary = data().get("overlay_files", {})
-    return _texture(str(files.get("sway_" + kind, "")))
+    var base := _texture(str(files.get("sway_" + kind, "")))
+    if base == null or cells <= 1:
+        return base
+    # A strip of frames: the cell index picks one, so two rooms never show the
+    # same frame and nothing reads as a tiled pattern.
+    var key := "sway_%s_%d_%d" % [kind, cell, cells]
+    if _cache.has(key):
+        return _cache[key] as Texture2D
+    var width := float(base.get_width()) / float(cells)
+    var atlas := AtlasTexture.new()
+    atlas.atlas = base
+    atlas.region = Rect2(float(clampi(cell, 0, cells - 1)) * width, 0.0, width, float(base.get_height()))
+    _cache[key] = atlas
+    return atlas
 
 
 static func band_texture(band_id: String) -> Texture2D:

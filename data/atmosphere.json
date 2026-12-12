@@ -108,16 +108,95 @@
     "slots": [
       {
         "kind": "cloth",
-        "size": 58,
-        "degrees": 1.0,
-        "seconds": 4.6,
+        "band": "studio-a",
         "anchor": {
-          "x": 612,
-          "y": 20
+          "x": 832,
+          "y": 22
         },
-        "on": false,
-        "_why": "no rod yet: the cloth hangs from empty air on a bare wall, so it stays off until a still rod sprite lands",
-        "baked_mean": "#a97751"
+        "pivot": {
+          "x": 928,
+          "y": 35
+        },
+        "size": {
+          "x": 192,
+          "y": 100
+        },
+        "scale": 0.5,
+        "degrees": 0.0,
+        "seconds": 4.6,
+        "baked_mean": "#a97751",
+        "cells": 5,
+        "cell": 2,
+        "on": true
+      },
+      {
+        "kind": "cloth",
+        "band": "empty",
+        "anchor": {
+          "x": 864,
+          "y": 22
+        },
+        "pivot": {
+          "x": 960,
+          "y": 35
+        },
+        "size": {
+          "x": 192,
+          "y": 100
+        },
+        "scale": 0.5,
+        "degrees": 0.0,
+        "seconds": 4.6,
+        "baked_mean": "#a97751",
+        "cells": 5,
+        "cell": 0,
+        "on": true
+      },
+      {
+        "kind": "cloth",
+        "band": "empty-b",
+        "anchor": {
+          "x": 1264,
+          "y": 88
+        },
+        "pivot": {
+          "x": 1360,
+          "y": 101
+        },
+        "size": {
+          "x": 192,
+          "y": 100
+        },
+        "scale": 0.5,
+        "degrees": 0.0,
+        "seconds": 4.6,
+        "baked_mean": "#a97751",
+        "cells": 5,
+        "cell": 3,
+        "on": true
+      },
+      {
+        "kind": "cloth",
+        "band": "empty-c",
+        "anchor": {
+          "x": 864,
+          "y": 96
+        },
+        "pivot": {
+          "x": 960,
+          "y": 109
+        },
+        "size": {
+          "x": 192,
+          "y": 100
+        },
+        "scale": 0.5,
+        "degrees": 0.0,
+        "seconds": 4.6,
+        "baked_mean": "#a97751",
+        "cells": 5,
+        "cell": 4,
+        "on": true
       },
       {
         "kind": "frond",
@@ -131,8 +210,7 @@
         "baked_mean": "#594e2e"
       }
     ],
-    "_note": "One degree on the cloth, two on the frond. The rod is a separate static sprite: the cloth turns about its top-centre so a still rod stays straight. Every third floor sways, which caps a nine-floor tower at three moving rows.",
-    "_baked_note": "cloth #a97751 is the art lane's measured sheet mean (169,119,81); a whole-sprite mean including the rod and highlights measures #d3ac86. frond #594e2e is a whole-sprite mean measured here."
+    "_note": "Cloth placements are per band, in 2x band pixels with a 2x pivot, drawn at half that size. Cells differ per room on purpose: no two rooms may show the same frame."
   },
   "transitions": {
     "day": {

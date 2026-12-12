@@ -883,7 +883,6 @@
   },
   "_pending": {},
   "overlay_files": {
-    "sway_cloth": "assets/art/overlay-sway-cloth.png",
     "sway_frond": "assets/art/overlay-sway-frond.png"
   }
 }

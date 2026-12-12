@@ -58,7 +58,8 @@ class Sway:
         items.clear()
         set_process(false)
 
-    func add(texture: Texture2D, at: Vector2, size_px: float, degrees: float, seconds: float, phase: float, tint: Color = Color.WHITE) -> void:
+    func add(texture: Texture2D, at: Vector2, drawn: Vector2, degrees: float, seconds: float,
+            phase: float, tint: Color = Color.WHITE, pivot: Vector2 = Vector2(-1, -1)) -> void:
         if texture == null:
             return
         var sprite := TextureRect.new()
@@ -68,9 +69,10 @@ class Sway:
         sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
         sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
         sprite.position = at
-        sprite.size = Vector2(size_px, size_px)
-        # Top-centre pivot: the sprite hangs from its anchor and swings from there.
-        sprite.pivot_offset = Vector2(size_px * 0.5, 0.0)
+        sprite.size = drawn
+        # The pivot comes from data: it is where the thing actually hangs from,
+        # in the same space as the anchor. Top-centre is only the fallback.
+        sprite.pivot_offset = pivot if pivot.x >= 0.0 else Vector2(drawn.x * 0.5, 0.0)
         # The room's light, not the light the sprite was painted under.
         sprite.modulate = tint
         add_child(sprite)
@@ -279,18 +281,30 @@ func _apply_sway(floor: Floor, light: UILight) -> void:
         return
     var rng := RandomNumberGenerator.new()
     rng.seed = floor.number * 733
+    # Which band this row wears, so a placement can belong to one room type.
+    var band_id := ArtLibrary.band_id_for(floor.room_id if floor.is_built() else "empty", floor.number)
     for slot in (sway.get("slots", []) as Array):
         var spec: Dictionary = slot
         if not bool(spec.get("on", true)):
             continue
+        var wanted := str(spec.get("band", ""))
+        if wanted != "" and wanted != band_id:
+            continue
         var anchor: Dictionary = spec.get("anchor", {})
+        var pivot: Dictionary = spec.get("pivot", {})
+        var box: Dictionary = spec.get("size", {})
+        var scale := float(spec.get("scale", 0.5))
         var tint := Color.WHITE
         if Atmosphere.enabled("light_fit") and spec.has("baked_mean"):
             tint = UILight.light_fit(light.room_fill(light.wall), Color(str(spec["baked_mean"])))
-        _sway.add(ArtLibrary.sway_texture(str(spec.get("kind", ""))),
-            Vector2(float(anchor.get("x", 0)), float(anchor.get("y", 0))),
-            float(spec.get("size", 56)), float(spec.get("degrees", 1.0)),
-            float(spec.get("seconds", 4.0)), rng.randf_range(0.0, TAU), tint)
+        var at := Vector2(float(anchor.get("x", 0)), float(anchor.get("y", 0))) * scale
+        var drawn := Vector2(float(box.get("x", 96)), float(box.get("y", 50))) * scale
+        var pivot_at := Vector2(-1, -1)
+        if pivot.has("x"):
+            pivot_at = Vector2(float(pivot.get("x", 0)), float(pivot.get("y", 0))) * scale - at
+        _sway.add(ArtLibrary.sway_texture(str(spec.get("kind", "")), int(spec.get("cell", 0)), int(spec.get("cells", 1))),
+            at, drawn, float(spec.get("degrees", 1.0)),
+            float(spec.get("seconds", 4.0)), rng.randf_range(0.0, TAU), tint, pivot_at)
 
 
 ## Painted art, when it is there: a band for the room, a city plate behind its
