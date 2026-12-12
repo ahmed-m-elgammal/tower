@@ -8,7 +8,8 @@
     "transitions": true,
     "dust": true,
     "rain": true,
-    "sway": true
+    "sway": true,
+    "light_fit": true
   },
   "palette": {
     "sky_top": "#846d83",
@@ -115,7 +116,8 @@
           "y": 20
         },
         "on": false,
-        "_why": "no rod yet: the cloth hangs from empty air on a bare wall, so it stays off until a still rod sprite lands"
+        "_why": "no rod yet: the cloth hangs from empty air on a bare wall, so it stays off until a still rod sprite lands",
+        "baked_mean": "#a97751"
       },
       {
         "kind": "frond",
@@ -125,10 +127,12 @@
         "anchor": {
           "x": 24,
           "y": 4
-        }
+        },
+        "baked_mean": "#594e2e"
       }
     ],
-    "_note": "One degree on the cloth, two on the frond. The rod is a separate static sprite: the cloth turns about its top-centre so a still rod stays straight. Every third floor sways, which caps a nine-floor tower at three moving rows."
+    "_note": "One degree on the cloth, two on the frond. The rod is a separate static sprite: the cloth turns about its top-centre so a still rod stays straight. Every third floor sways, which caps a nine-floor tower at three moving rows.",
+    "_baked_note": "cloth #a97751 is the art lane's measured sheet mean (169,119,81); a whole-sprite mean including the rod and highlights measures #d3ac86. frond #594e2e is a whole-sprite mean measured here."
   },
   "transitions": {
     "day": {

@@ -58,7 +58,7 @@ class Sway:
         items.clear()
         set_process(false)
 
-    func add(texture: Texture2D, at: Vector2, size_px: float, degrees: float, seconds: float, phase: float) -> void:
+    func add(texture: Texture2D, at: Vector2, size_px: float, degrees: float, seconds: float, phase: float, tint: Color = Color.WHITE) -> void:
         if texture == null:
             return
         var sprite := TextureRect.new()
@@ -71,6 +71,8 @@ class Sway:
         sprite.size = Vector2(size_px, size_px)
         # Top-centre pivot: the sprite hangs from its anchor and swings from there.
         sprite.pivot_offset = Vector2(size_px * 0.5, 0.0)
+        # The room's light, not the light the sprite was painted under.
+        sprite.modulate = tint
         add_child(sprite)
         items.append({
             "node": sprite, "amp": deg_to_rad(degrees),
@@ -265,7 +267,7 @@ func _gui_input(event: InputEvent) -> void:
 ## The hanging overlays. Capped on purpose: every swaying sprite is a draw pass,
 ## so a tower of forty cloths is a frame-time problem, not a mood. Every third
 ## floor sways, which is three rows in a nine-floor tower.
-func _apply_sway(floor: Floor) -> void:
+func _apply_sway(floor: Floor, light: UILight) -> void:
     _sway.clear()
     if not Atmosphere.enabled("sway") or not floor.is_built():
         return
@@ -280,10 +282,13 @@ func _apply_sway(floor: Floor) -> void:
         if not bool(spec.get("on", true)):
             continue
         var anchor: Dictionary = spec.get("anchor", {})
+        var tint := Color.WHITE
+        if Atmosphere.enabled("light_fit") and spec.has("baked_mean"):
+            tint = UILight.light_fit(light.room_fill(light.wall), Color(str(spec["baked_mean"])))
         _sway.add(ArtLibrary.sway_texture(str(spec.get("kind", ""))),
             Vector2(float(anchor.get("x", 0)), float(anchor.get("y", 0))),
             float(spec.get("size", 56)), float(spec.get("degrees", 1.0)),
-            float(spec.get("seconds", 4.0)), rng.randf_range(0.0, TAU))
+            float(spec.get("seconds", 4.0)), rng.randf_range(0.0, TAU), tint)
 
 
 ## Painted art, when it is there: a band for the room, a city plate behind its
@@ -314,7 +319,7 @@ func _apply_art(floor: Floor, registry: DataRegistry, light: UILight) -> void:
     else:
         _overlay.wear_density = 0.0
     _overlay.queue_redraw()
-    _apply_sway(floor)
+    _apply_sway(floor, light)
 
     var plate := ArtLibrary.plate_texture(registry, state_year(registry))
     _sky.texture = plate

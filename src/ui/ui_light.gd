@@ -93,6 +93,17 @@ func room_fill(tint: Color, warmth: float = 1.0) -> Color:
     return tint.lerp(Color("#5c3a29"), 0.44).lerp(window_glow, 0.09 * room_warmth * warmth)
 
 
+## A placed sprite carries the light it was painted under, which is why one
+## asset used to need a copy per room. Dividing the room's own fill by that
+## baked mean puts the same asset in this room's light. It corrects brightness
+## and cast, not the direction the light comes from.
+static func light_fit(room_light: Color, baked_mean: Color) -> Color:
+    return Color(
+        clampf(room_light.r / maxf(0.02, baked_mean.r), 0.25, 1.9),
+        clampf(room_light.g / maxf(0.02, baked_mean.g), 0.25, 1.9),
+        clampf(room_light.b / maxf(0.02, baked_mean.b), 0.25, 1.9))
+
+
 func pane(unlit: bool) -> Color:
     if unlit:
         return glass.lerp(sky_top, 0.34)
