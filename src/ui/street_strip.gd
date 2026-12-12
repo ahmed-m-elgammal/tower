@@ -5,12 +5,23 @@ extends Control
 
 var light: UILight = UILight.new()
 var calendar_year: int = 1972
+var texture: Texture2D
+## File is 2160x420, drawn 1080x210; the strip keeps that ratio at its own width.
+const STREET_RATIO := 420.0 / 2160.0
 
 
 func _ready() -> void:
     custom_minimum_size = Vector2(0, 128)
+    texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
     mouse_filter = Control.MOUSE_FILTER_IGNORE
     resized.connect(queue_redraw)
+
+
+func set_texture(tex: Texture2D) -> void:
+    if texture == tex:
+        return
+    texture = tex
+    queue_redraw()
 
 
 func setup(p_light: UILight, year: int) -> void:
@@ -22,6 +33,10 @@ func setup(p_light: UILight, year: int) -> void:
 func _draw() -> void:
     var w := size.x
     var h := size.y
+    if texture != null:
+        var painted := w * STREET_RATIO
+        draw_texture_rect(texture, Rect2(0, h - painted, w, painted), false)
+        return
     var kerb := h * 0.42
     draw_rect(Rect2(0, kerb, w, h - kerb), Color("#4d4239"), true)
     draw_rect(Rect2(0, kerb, w, 8), Color("#c0ab92"), true)

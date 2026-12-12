@@ -10,6 +10,8 @@ var seed_value: int = 7
 ## keeps it on the roofline, so the neighbours across the street line up.
 var horizon: float = -1.0
 
+var backdrop: Texture2D
+
 var _last_phase: float = -1.0
 var _last_year: int = -1
 
@@ -17,7 +19,17 @@ var _last_year: int = -1
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_IGNORE
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
     resized.connect(queue_redraw)
+
+
+## The painted city for the era. Drawn instead of the coded skyline when it is
+## there, so a missing file never leaves the tower floating.
+func set_backdrop(tex: Texture2D) -> void:
+    if backdrop == tex:
+        return
+    backdrop = tex
+    queue_redraw()
 
 
 func set_horizon(y: float) -> void:
@@ -42,6 +54,14 @@ func _draw() -> void:
     if w <= 0.0 or h <= 0.0:
         return
     _draw_sky(w, h)
+    if backdrop != null:
+        var painted := w * 0.5
+        # The city's own skyline has to clear the parapet, so the plate's bottom
+        # sits below the roofline and its buildings read above it.
+        var bottom := (horizon + painted * 0.42) if horizon > 0.0 else h
+        draw_texture_rect(backdrop, Rect2(0, bottom - painted, w, painted), false)
+        _draw_haze(w, h)
+        return
     _draw_sun(w, h)
     _draw_clouds(w, h)
     _draw_skyline(w, h)

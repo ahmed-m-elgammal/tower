@@ -177,6 +177,7 @@ func _refresh() -> void:
     var registry := Game.registry
     light = UILight.for_day(state.calendar_year(), state.clock.day, state.clock.days_per_year)
     _sky.set_light(light, state.calendar_year())
+    _sky.set_backdrop(ArtLibrary.backdrop_texture(registry, state.calendar_year()))
     hud.refresh(state, registry, state.active_events.size())
     var era := registry.era_for(state.calendar_year())
     # In Arabic a Latin street name scrambles the line's direction, so the line
@@ -186,6 +187,10 @@ func _refresh() -> void:
         "let": state.building.let_floors().size(),
         "floors": state.building.floors.size(),
     })]
+    _roof.set_texture(ArtLibrary.roof_texture())
+    _street.set_texture(ArtLibrary.street_texture())
+    if _street.texture != null:
+        _street.custom_minimum_size = Vector2(0, 210.0 * 944.0 / 1080.0)
     _roof.setup(light, state.calendar_year())
     _street.setup(light, state.calendar_year())
     _sync_horizon.call_deferred()
@@ -222,6 +227,7 @@ func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
         var row: FloorRow = rows.get(floor.number, null)
         if row == null:
             continue
+        row.set_year(state.calendar_year())
         row.refresh(
             floor,
             state.tenant(floor.tenant_id),

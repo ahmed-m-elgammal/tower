@@ -47,6 +47,7 @@ func make_applicant(state: StateStore, floor: Floor) -> Tenant:
     while _name_in_use(tenant.name, state) and attempts < 24:
         tenant.name = _make_name()
         attempts += 1
+    tenant.gender = _name_gender
     tenant.age = rng.range_i(int(chosen.get("age_min", 20)), int(chosen.get("age_max", 60)))
     tenant.job = str(chosen.get("job", ""))
     tenant.archetype_id = str(chosen.get("id", ""))
@@ -64,6 +65,7 @@ func make_returning(state: StateStore, floor: Floor, parent: Tenant) -> Tenant:
     var tenant := Tenant.new()
     tenant.id = _next_id(state)
     tenant.name = _child_name(parent.name)
+    tenant.gender = _name_gender
     tenant.age = rng.range_i(21, 34)
     var archetype_id := str(rng.pick(registry.archetype_order))
     tenant.archetype_id = archetype_id
@@ -86,8 +88,10 @@ func _next_id(state: StateStore) -> String:
 
 func _make_name() -> String:
     var pool: Array = registry.names.get("first_male", [])
+    _name_gender = "male"
     if rng.chance(0.5):
         pool = registry.names.get("first_female", [])
+        _name_gender = "female"
     var first := str(rng.pick(pool))
     var family := str(rng.pick(registry.names.get("family", [])))
     return (first + " " + family).strip_edges()
@@ -101,12 +105,19 @@ func _name_in_use(candidate: String, state: StateStore) -> bool:
     return false
 
 
+## Set by _make_name and _child_name: the pool a name came from is the only
+## honest source for a tenant's gender.
+var _name_gender: String = ""
+
+
 func _child_name(parent_name: String) -> String:
     var parts := parent_name.split(" ")
     var family := parent_name
     if parts.size() > 1:
         family = " ".join(parts.slice(1))
     var pool: Array = registry.names.get("first_female", [])
+    _name_gender = "female"
     if rng.chance(0.5):
         pool = registry.names.get("first_male", [])
+        _name_gender = "male"
     return (str(rng.pick(pool)) + " " + family).strip_edges()

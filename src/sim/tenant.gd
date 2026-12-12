@@ -5,6 +5,9 @@ extends RefCounted
 
 var id: String = ""
 var name: String = ""
+## Drawn with the name, from the male or female pool, so a portrait can be
+## chosen without guessing from the name later.
+var gender: String = ""
 var age: int = 30
 var job: String = ""
 var archetype_id: String = ""
@@ -40,6 +43,7 @@ func to_dict() -> Dictionary:
     return {
         "id": id,
         "name": name,
+        "gender": gender,
         "age": age,
         "job": job,
         "archetype_id": archetype_id,
@@ -60,6 +64,7 @@ static func from_dict(data: Dictionary) -> Tenant:
     var t := Tenant.new()
     t.id = str(data.get("id", ""))
     t.name = str(data.get("name", ""))
+    t.gender = str(data.get("gender", ""))
     t.age = int(data.get("age", 30))
     t.job = str(data.get("job", ""))
     t.archetype_id = str(data.get("archetype_id", ""))

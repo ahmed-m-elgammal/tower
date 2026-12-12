@@ -1,0 +1,132 @@
+class_name ArtLibrary
+extends RefCounted
+## The one place a painted file is named. Everything about which band a floor
+## wears, which plate an era shows and where the plate sits comes from
+## data/art.json, so swapping art never touches layout code.
+
+static var _cache: Dictionary = {}
+
+
+## The art table comes from DataRegistry, the one place that reads data files,
+## so this layer stays free of file access.
+static func data() -> Dictionary:
+    if Game.registry == null:
+        return {}
+    return Game.registry.art
+
+
+static func _res(path: String) -> String:
+    if path == "" or path.begins_with("res://"):
+        return path
+    return "res://" + path
+
+
+static func _texture(path: String) -> Texture2D:
+    if path == "":
+        return null
+    path = _res(path)
+    if _cache.has(path):
+        return _cache[path]
+    var loaded: Resource = load(path) if ResourceLoader.exists(path) else null
+    var texture: Texture2D = loaded as Texture2D
+    _cache[path] = texture
+    return texture
+
+
+## A floor cycles through the variants of its room, so no two floors in a row
+## wear the same flat. Deterministic: the same floor always looks the same.
+static func band_id_for(room_id: String, floor_number: int) -> String:
+    var variants: Array = (data().get("band_for_room", {}) as Dictionary).get(room_id, [])
+    if variants.is_empty():
+        variants = (data().get("band_for_room", {}) as Dictionary).get("empty", [])
+    var files: Dictionary = data().get("band_files", {})
+    var usable: Array = []
+    for variant in variants:
+        if ResourceLoader.exists(_res(str(files.get(variant, "")))):
+            usable.append(str(variant))
+    if usable.is_empty():
+        return ""
+    return str(usable[(floor_number - 1) % usable.size()])
+
+
+static func band_texture(band_id: String) -> Texture2D:
+    var files: Dictionary = data().get("band_files", {})
+    return _texture(str(files.get(band_id, "")))
+
+
+## The plate for a calendar year: the era's own plate, and one per era by design.
+static func plate_texture(registry: DataRegistry, calendar_year: int) -> Texture2D:
+    var era := registry.era_for(calendar_year)
+    var key := str(int(era.get("from_calendar_year", 0)))
+    var plates: Dictionary = data().get("plates", {})
+    return _texture(str(plates.get(key, "")))
+
+
+static func street_texture() -> Texture2D:
+    return _texture(str((data().get("street", {}) as Dictionary).get("path", "")))
+
+
+static func roof_texture() -> Texture2D:
+    return _texture(str((data().get("roof", {}) as Dictionary).get("path", "")))
+
+
+static func panel_texture() -> Texture2D:
+    return _texture(str((data().get("ui", {}) as Dictionary).get("panel", {}).get("path", "")))
+
+
+static func button_texture() -> Texture2D:
+    return _texture(str((data().get("ui", {}) as Dictionary).get("button", {}).get("path", "")))
+
+
+static func backdrop_texture(registry: DataRegistry, calendar_year: int) -> Texture2D:
+    var era := registry.era_for(calendar_year)
+    var key := str(int(era.get("from_calendar_year", 0)))
+    var backdrops: Dictionary = data().get("backdrops", {})
+    return _texture(str(backdrops.get(key, "")))
+
+
+## The painted portrait for a tenant: age band from data, gender from the sim.
+## A tenant without a gender (an old save) gets no portrait, and the badge draws
+## the coded stand-in instead.
+static func portrait_texture(tenant: Tenant) -> Texture2D:
+    if tenant == null or tenant.gender == "":
+        return null
+    var map: Dictionary = data().get("portraits", {})
+    var band := ""
+    for row in (map.get("bands", []) as Array):
+        var bounds: Array = row
+        if tenant.age >= int(bounds[0]) and tenant.age <= int(bounds[1]):
+            band = str(bounds[2])
+            break
+    if band == "":
+        return null
+    var files: Dictionary = map.get("files", {})
+    return _texture(str(files.get("%s-%s" % [band, tenant.gender], "")))
+
+
+## Where the plate sits inside a floor row, in design pixels, and how far a floor
+## may shift it. Both come from the manifest through data/art.json.
+static func plate_rect() -> Rect2:
+    var placement: Dictionary = data().get("plate_placement", {})
+    var row: Dictionary = data().get("row", {})
+    var scale := float(row.get("band_scale", 0.5))
+    var plate_size := Vector2(1929, 146)
+    var size := plate_size * scale
+    var origin := Vector2(float(placement.get("x", 0)), float(placement.get("y", 0))) * scale
+    return Rect2(origin, size)
+
+
+static func max_floor_offset() -> float:
+    var placement: Dictionary = data().get("plate_placement", {})
+    var row: Dictionary = data().get("row", {})
+    return float(placement.get("max_offset", 0)) * float(row.get("band_scale", 0.5))
+
+
+## A deterministic shift per floor so no two windows show the same slice.
+static func floor_offset(floor_number: int) -> float:
+    var budget := max_floor_offset()
+    if budget <= 0.0:
+        return 0.0
+    var steps := 17
+    var step := (floor_number * 7) % steps
+    return -budget + (2.0 * budget) * (float(step) / float(steps - 1))

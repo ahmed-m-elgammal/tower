@@ -5,12 +5,23 @@ extends Control
 
 var light: UILight = UILight.new()
 var calendar_year: int = 1972
+var texture: Texture2D
 
 
 func _ready() -> void:
     custom_minimum_size = Vector2(0, 92)
+    texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
     mouse_filter = Control.MOUSE_FILTER_IGNORE
     resized.connect(queue_redraw)
+
+
+## Painted roof when it has landed; the coded silhouette when it has not.
+func set_texture(tex: Texture2D) -> void:
+    if texture == tex:
+        return
+    texture = tex
+    custom_minimum_size = Vector2(0, 140) if tex != null else Vector2(0, 92)
+    queue_redraw()
 
 
 func setup(p_light: UILight, year: int) -> void:
@@ -22,6 +33,9 @@ func setup(p_light: UILight, year: int) -> void:
 func _draw() -> void:
     var w := size.x
     var h := size.y
+    if texture != null:
+        draw_texture_rect(texture, Rect2(0, 0, w, h), false)
+        return
     var base := h - 10.0
     var ink := Color(light.silhouette, 0.55)
     var dark := Color(light.silhouette, 0.78)

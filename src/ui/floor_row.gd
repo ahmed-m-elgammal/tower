@@ -9,6 +9,8 @@ signal tapped(floor_number: int)
 var floor_number: int = 0
 
 var _interior: RoomInterior
+var _sky: TextureRect
+var _band: TextureRect
 var _plate: Label
 var _name: Label
 var _job: Label
@@ -26,6 +28,23 @@ func _ready() -> void:
 
 
 func _build() -> void:
+    _sky = TextureRect.new()
+    _sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _sky.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    _sky.stretch_mode = TextureRect.STRETCH_SCALE
+    _sky.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+    _sky.visible = false
+    add_child(_sky)
+
+    _band = TextureRect.new()
+    _band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    _band.stretch_mode = TextureRect.STRETCH_SCALE
+    _band.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+    _band.visible = false
+    _band.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    add_child(_band)
+
     _interior = RoomInterior.new()
     add_child(_interior)
 
@@ -102,6 +121,7 @@ func _build() -> void:
 func refresh(floor: Floor, tenant: Tenant, registry: DataRegistry, has_event: bool, selected: bool, light: UILight) -> void:
     floor_number = floor.number
     _plate.text = str(floor.number)
+    _apply_art(floor, registry)
 
     var room := registry.room(floor.room_id)
     var built := not room.is_empty()
@@ -155,3 +175,42 @@ func _gui_input(event: InputEvent) -> void:
         if touch.pressed:
             tapped.emit(floor_number)
             accept_event()
+
+
+## Painted art, when it is there: a band for the room, a city plate behind its
+## glazing. When a band is missing the coded interior draws instead, so the game
+## never depends on a file that has not landed.
+func _apply_art(floor: Floor, registry: DataRegistry) -> void:
+    var room_id := floor.room_id if floor.is_built() else "empty"
+    var band_id := ArtLibrary.band_id_for(room_id, floor.number)
+    var band := ArtLibrary.band_texture(band_id)
+    _band.texture = band
+    _band.visible = band != null
+    _band.flip_h = UIDir.is_rtl()
+    _interior.visible = band == null
+
+    var plate := ArtLibrary.plate_texture(registry, state_year(registry))
+    _sky.texture = plate
+    _sky.visible = plate != null and band != null
+    if not _sky.visible:
+        return
+    var rect := ArtLibrary.plate_rect()
+    var offset := ArtLibrary.floor_offset(floor.number)
+    if UIDir.is_rtl():
+        offset = -offset
+    _sky.position = Vector2(rect.position.x + offset, rect.position.y)
+    _sky.size = rect.size
+    _sky.flip_h = floor.number % 2 == 0
+
+
+## The calendar year is the row's business only through the plate, so it is set
+## once per refresh by the screen.
+var _year: int = 1972
+
+
+func set_year(year: int) -> void:
+    _year = year
+
+
+func state_year(_registry: DataRegistry) -> int:
+    return _year

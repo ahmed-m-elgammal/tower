@@ -1,0 +1,358 @@
+{
+  "_note": "Presentation data. The only file in the project that names an art file. Sizes and rules come from the asset manifest.",
+  "row": {
+    "width": 944,
+    "height": 156,
+    "band_scale": 0.5
+  },
+  "band_for_room": {
+    "studio": [
+      "studio-a"
+    ],
+    "shop": [
+      "shop"
+    ],
+    "workshop": [],
+    "lift": [
+      "lift"
+    ],
+    "empty": [
+      "empty"
+    ]
+  },
+  "band_files": {
+    "studio-a": "assets/art/floor-band-studio-a.png",
+    "studio-b": "assets/art/floor-band-studio-b.png",
+    "studio-c": "assets/art/floor-band-studio-c.png",
+    "shop": "assets/art/floor-band-shop.png",
+    "workshop": "assets/art/floor-band-workshop.png",
+    "lift": "assets/art/floor-band-lift.png",
+    "empty": "assets/art/floor-band-empty.png"
+  },
+  "glazing": {
+    "studio-a": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 123,
+          "y": 58,
+          "w": 490,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0651,
+          "y": 0.1859,
+          "w": 0.2595,
+          "h": 0.4679
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1654,
+          "y": 62,
+          "w": 144,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.8761,
+          "y": 0.1987,
+          "w": 0.0763,
+          "h": 0.4359
+        }
+      }
+    ],
+    "studio-b": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 121,
+          "y": 58,
+          "w": 481,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0641,
+          "y": 0.1859,
+          "w": 0.2548,
+          "h": 0.4679
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1643,
+          "y": 62,
+          "w": 141,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.8702,
+          "y": 0.1987,
+          "w": 0.0747,
+          "h": 0.4359
+        }
+      }
+    ],
+    "studio-c": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 121,
+          "y": 58,
+          "w": 481,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0641,
+          "y": 0.1859,
+          "w": 0.2548,
+          "h": 0.4679
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1635,
+          "y": 62,
+          "w": 144,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.866,
+          "y": 0.1987,
+          "w": 0.0763,
+          "h": 0.4359
+        }
+      }
+    ],
+    "shop": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 121,
+          "y": 58,
+          "w": 483,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0641,
+          "y": 0.1859,
+          "w": 0.2558,
+          "h": 0.4679
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1635,
+          "y": 62,
+          "w": 144,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.866,
+          "y": 0.1987,
+          "w": 0.0763,
+          "h": 0.4359
+        }
+      }
+    ],
+    "workshop": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 122,
+          "y": 58,
+          "w": 488,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0646,
+          "y": 0.1859,
+          "w": 0.2585,
+          "h": 0.4679
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1654,
+          "y": 62,
+          "w": 143,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.8761,
+          "y": 0.1987,
+          "w": 0.0757,
+          "h": 0.4359
+        }
+      }
+    ],
+    "lift": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 122,
+          "y": 58,
+          "w": 481,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0646,
+          "y": 0.1859,
+          "w": 0.2548,
+          "h": 0.4679
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1634,
+          "y": 62,
+          "w": 141,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.8655,
+          "y": 0.1987,
+          "w": 0.0747,
+          "h": 0.4359
+        }
+      }
+    ],
+    "empty": [
+      {
+        "id": "A",
+        "pixels": {
+          "x": 121,
+          "y": 58,
+          "w": 480,
+          "h": 146
+        },
+        "fraction": {
+          "x": 0.0641,
+          "y": 0.1859,
+          "w": 0.2542,
+          "h": 0.4679
+        }
+      },
+      {
+        "id": "B",
+        "pixels": {
+          "x": 1636,
+          "y": 62,
+          "w": 141,
+          "h": 136
+        },
+        "fraction": {
+          "x": 0.8665,
+          "y": 0.1987,
+          "w": 0.0747,
+          "h": 0.4359
+        }
+      }
+    ]
+  },
+  "plate_placement": {
+    "x": -5,
+    "y": 58,
+    "max_offset": 126
+  },
+  "plates": {
+    "1972": "assets/art/city-plate-1972.png",
+    "1981": "assets/art/city-plate-1981.png",
+    "1991": "assets/art/city-plate-1991.png",
+    "2002": "assets/art/city-plate-2002.png",
+    "2011": "assets/art/city-plate-2011.png",
+    "2020": "assets/art/city-plate-2020.png",
+    "2028": "assets/art/city-plate-2028.png"
+  },
+  "backdrops": {
+    "1972": "assets/art/city-backdrop-1972.png",
+    "1981": "assets/art/city-backdrop-1981.png",
+    "1991": "assets/art/city-backdrop-1991.png",
+    "2002": "assets/art/city-backdrop-1991.png",
+    "2011": "assets/art/city-backdrop-2011.png",
+    "2020": "assets/art/city-backdrop-2020.png",
+    "2028": "assets/art/city-backdrop-2020.png"
+  },
+  "street": {
+    "path": "assets/art/base-street.png",
+    "file_size": [
+      2160,
+      420
+    ],
+    "design_height_at_944": 184
+  },
+  "roof": {
+    "path": "assets/art/roof-parapet.png",
+    "file_size": [
+      1888,
+      280
+    ],
+    "design_size": [
+      944,
+      140
+    ]
+  },
+  "ui": {
+    "panel": {
+      "path": "assets/art/ui-panel-parchment.png",
+      "slice": 72
+    },
+    "button": {
+      "path": "assets/art/ui-button-gold.png",
+      "slice": [
+        56,
+        40
+      ]
+    }
+  },
+  "_held": {
+    "reason": "bands held by owner review: canvas-edge strip in last 13 rows, or no alpha",
+    "ids": [
+      "floor-band-shop-b",
+      "floor-band-workshop-b",
+      "floor-band-workshop",
+      "floor-band-studio-b",
+      "floor-band-studio-c"
+    ]
+  },
+  "portraits": {
+    "files": {
+      "young-female": "assets/art/portrait-young-woman.png",
+      "young-male": "assets/art/portrait-young-man-2.png",
+      "30s-female": "assets/art/portrait-woman-30s.png",
+      "30s-male": "assets/art/portrait-man-30s.png",
+      "50s-female": "assets/art/portrait-woman-50s.png",
+      "50s-male": "assets/art/portrait-man-50s.png",
+      "old-female": "assets/art/portrait-old-woman.png",
+      "old-male": "assets/art/portrait-old-man.png"
+    },
+    "bands": [
+      [
+        0,
+        29,
+        "young"
+      ],
+      [
+        30,
+        49,
+        "30s"
+      ],
+      [
+        50,
+        69,
+        "50s"
+      ],
+      [
+        70,
+        200,
+        "old"
+      ]
+    ],
+    "note": "Portrait chosen by the tenant's age band and gender. Gender is a simulation attribute set when the name is drawn, not a content field."
+  }
+}
