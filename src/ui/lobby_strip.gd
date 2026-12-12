@@ -17,6 +17,8 @@ var condition: int = 100
 ## Who is standing at the door and which floor they are asking about.
 var applicants: Array = []
 var applicant_floor: int = 0
+## Art review only. Normal play has exactly two interactive slots.
+var debug_cast: PackedStringArray = []
 
 ## The band is painted, not a child node. A child Control draws after its
 ## parent's own drawing, so a TextureRect child would sit on top of the address,
@@ -95,6 +97,10 @@ func _draw() -> void:
             var centre: Vector2 = dots[index]
             draw_circle(centre, 9.0 * scale, Color(light.window_glow, 0.9))
             draw_circle(centre, 9.0 * scale, Color(light.wall_shade, 0.5), false, 1.5)
+    for i in range(debug_cast.size()):
+        var id := debug_cast[i]
+        var foot := Vector2(w * (float(i) + 0.8) / (float(debug_cast.size()) + 0.6), h - 7.0)
+        _draw_figure(id, "cast_%s" % id, foot)
     # The people at the door. Two of them, standing in front of the street door
     # with what a person can see from across the road: who they are and what
     # they offer. What they are not saying comes after the door opens.
@@ -108,14 +114,7 @@ func _draw() -> void:
             # until then. Both stand on the same anchor, so swapping the art in
             # does not move anybody.
             var figure_id := str(person.get("figure", "01"))
-            var art := ArtLibrary.door_figure_frame(figure_id, 0)
-            if art != null:
-                var fig_size := ArtLibrary.door_figure_size()
-                var fig_foot := ArtLibrary.door_figure_foot()
-                var origin := foot - fig_foot
-                draw_texture_rect(art, Rect2(origin, fig_size), false,
-                    ArtLibrary.door_tint(str(person.get("id", ""))))
-            else:
+            if not _draw_figure(figure_id, str(person.get("id", "")), foot):
                 var coats := [Color(0.19, 0.15, 0.13, 0.92), Color(0.16, 0.22, 0.24, 0.92)]
                 var coat: Color = coats[index % coats.size()]
                 var rim := Color(0.99, 0.93, 0.80, 0.55)
@@ -147,6 +146,15 @@ func _draw() -> void:
             var spot := Vector2(rng.randf() * w, rng.randf() * h)
             draw_rect(Rect2(spot, Vector2(rng.randf_range(3.0, 9.0), rng.randf_range(2.0, 5.0))),
                 Color(0.16, 0.13, 0.10, 0.25 * neglect), true)
+
+
+func _draw_figure(id: String, household_id: String, foot: Vector2) -> bool:
+    var texture := ArtLibrary.door_figure_frame(id, 0)
+    if texture == null:
+        return false
+    draw_texture_rect(texture, Rect2(foot - ArtLibrary.door_figure_foot(id, 0), ArtLibrary.door_figure_size()),
+        false, ArtLibrary.door_tint(household_id))
+    return true
 
 
 ## The stand-in room, drawn only until a painted band lands.

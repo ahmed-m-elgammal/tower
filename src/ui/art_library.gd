@@ -135,9 +135,15 @@ static func door_figure_frame(figure_id: String, frame: int) -> AtlasTexture:
 
 
 ## Where the foot sits inside a frame, in design pixels.
-static func door_figure_foot() -> Vector2:
-    var foot: Dictionary = (data().get("door_figures", {}) as Dictionary).get("foot", {})
-    return Vector2(float(foot.get("x", 32)), float(foot.get("y", 188))) * band_scale()
+static func door_figure_foot(figure_id: String, frame: int = 0) -> Vector2:
+    var cfg: Dictionary = data().get("door_figures", {})
+    var foot: Dictionary = cfg.get("foot", {})
+    var override: Dictionary = cfg.get("feet", {}).get(figure_id, {})
+    var x := float(override.get("x", foot.get("x", 0)))
+    var frame_x: Array = override.get("frame_x", [])
+    if not frame_x.is_empty():
+        x = float(frame_x[posmod(frame, frame_x.size())])
+    return Vector2(x, float(override.get("y", foot.get("y", 0)))) * band_scale()
 
 
 ## The size a figure is drawn at, in design pixels.

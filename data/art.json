@@ -1025,11 +1025,16 @@
       "x": 32,
       "y": 188
     },
+    "feet": {
+      "04": { "x": 28.5, "frame_x": [28.5, 28.5, 28.5, 27.5] }
+    },
     "files": {
       "01": "assets/art/door-figure-01.png",
       "03": "assets/art/door-figure-03.png",
       "04": "assets/art/door-figure-04.png",
-      "02": "assets/art/door-figure-02.png"
+      "02": "assets/art/door-figure-02.png",
+      "05": "assets/art/door-figure-05.png",
+      "06": "assets/art/door-figure-06.png"
     },
     "tints": [
       [
