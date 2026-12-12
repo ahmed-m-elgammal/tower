@@ -543,3 +543,22 @@ func test_decade_soak(registry: DataRegistry) -> void:
         "a spelled part comes back in Arabic and an unspelled one stays Latin")
     _check(name_registry.name_text("Abdel Aziz Hassanein") == "Abdel Aziz Hassanein",
         "a part with no spelling is never guessed at, even a two-word one")
+
+    # Every given name against every family name, with a marker spelling on
+    # every part, so a boundary that gets swallowed shows up as a name that is
+    # not a name rather than as a spelling somebody has to notice years later.
+    var split_registry := DataRegistry.new()
+    split_registry.load_all()
+    var marker: Dictionary = {}
+    for part in split_registry.names.get("first_male", []) + split_registry.names.get("first_female", []) + split_registry.names.get("family", []):
+        marker[str(part)] = "[" + str(part) + "]"
+    split_registry.names["ar"] = marker
+    split_registry.set_locale("ar")
+    var swallowed: Array = []
+    for first in split_registry.names.get("first_male", []):
+        for family in split_registry.names.get("family", []):
+            var got := split_registry.name_text(str(first) + " " + str(family))
+            var want := "[" + str(first) + "] [" + str(family) + "]"
+            if got != want and swallowed.size() < 5:
+                swallowed.append("%s -> %s" % [want, got])
+    _check(swallowed.is_empty(), "no given name and family name are ever read as one part: %s" % str(swallowed))
