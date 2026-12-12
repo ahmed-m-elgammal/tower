@@ -376,6 +376,10 @@ func _post_step() -> void:
         "floor": tenant.floor_number, "tenant_id": tenant.id, "kind": str(kind.get("id", "")),
         "opened_day": today, "year": state.calendar_year(),
     })
+    # The consequence is on the calendar from the moment the letter lands, not
+    # from the moment the player declines it. Ignoring has to be the thing he
+    # did not do, so it cannot be an intent the UI fires.
+    _schedule_post_consequence(tenant, kind, today)
     state.last_post_day = today
     notice.emit(registry.fmt("notices.post_arrived", {"floor": tenant.floor_number}))
 
@@ -386,6 +390,24 @@ func _post_on(floor_number: int) -> Variant:
         if int(letter.get("floor", 0)) == floor_number:
             return letter
     return null
+
+
+func _schedule_post_consequence(tenant: Tenant, kind: Dictionary, today: int) -> void:
+    var ignore: Dictionary = kind.get("ignore", {})
+    state.post_due.append({
+        "day": today + int(ignore.get("delay_days", 30)),
+        "floor": tenant.floor_number, "tenant_id": tenant.id,
+        "mood": int(ignore.get("mood", 0)), "reputation": int(ignore.get("reputation", 0)),
+        "condition": int(ignore.get("condition", 0)), "text": str(ignore.get("text", "")),
+    })
+
+
+func _cancel_post_consequence(floor_number: int) -> void:
+    var kept: Array = []
+    for consequence in state.post_due:
+        if int(consequence.get("floor", 0)) != floor_number:
+            kept.append(consequence)
+    state.post_due = kept
 
 
 func _intent_answer_post(payload: Dictionary) -> bool:
@@ -400,6 +422,8 @@ func _intent_answer_post(payload: Dictionary) -> bool:
         return false
     state.money -= cost
     state.post.erase(letter)
+    # Answering is the only thing that takes the bill off the calendar.
+    _cancel_post_consequence(number)
     var floor := state.floor(number)
     var tenant := state.tenant(str(letter.get("tenant_id", "")))
     var answer: Dictionary = kind.get("answer", {})
@@ -417,15 +441,10 @@ func _intent_ignore_post(payload: Dictionary) -> bool:
     var letter: Variant = _post_on(number)
     if letter == null:
         return false
-    var kind := _post_kind(str(letter.get("kind", "")))
+    # Taking the letter out of the box without answering it changes nothing:
+    # the consequence was scheduled when the letter arrived. This intent exists
+    # for a player who clears the paper away, and it is deliberately a no-op.
     state.post.erase(letter)
-    var ignore: Dictionary = kind.get("ignore", {})
-    state.post_due.append({
-        "day": int(letter.get("opened_day", 0)) + int(ignore.get("delay_days", 30)),
-        "floor": number, "tenant_id": str(letter.get("tenant_id", "")),
-        "mood": int(ignore.get("mood", 0)), "reputation": int(ignore.get("reputation", 0)),
-        "condition": int(ignore.get("condition", 0)), "text": str(ignore.get("text", "")),
-    })
     return true
 
 

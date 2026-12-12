@@ -466,10 +466,12 @@ func test_decade_soak(registry: DataRegistry) -> void:
     post_sim.roster.move_in(post_tenant, post_floor)
     post_state.post.append({"floor": 2, "tenant_id": post_tenant.id, "kind": "repair",
         "opened_day": post_sim._day_index(), "year": post_state.calendar_year()})
+    post_sim._schedule_post_consequence(post_tenant, post_sim._post_kind("repair"), post_sim._day_index())
     var post_kind: Dictionary = post_sim._post_kind("repair")
     var money_before := post_state.money
     var answered: bool = post_sim.resolve(&"answer_post", {"floor": 2})
     _check(answered and post_state.post.is_empty(), "a letter that is answered leaves the box")
+    _check(post_state.post_due.is_empty(), "and the bill comes off the calendar with it")
     _check(post_state.money == money_before - int(post_kind.get("cost", 0)),
         "answering costs what the letter said it would: %d" % (money_before - post_state.money))
 
@@ -482,11 +484,12 @@ func test_decade_soak(registry: DataRegistry) -> void:
     post_sim2.roster.move_in(tenant2, post_floor2)
     post_state2.post.append({"floor": 2, "tenant_id": tenant2.id, "kind": "repair",
         "opened_day": post_sim2._day_index(), "year": post_state2.calendar_year()})
+    post_sim2._schedule_post_consequence(tenant2, post_sim2._post_kind("repair"), post_sim2._day_index())
     var money_held := post_state2.money
     var mood_before := tenant2.mood
     var ignored: bool = post_sim2.resolve(&"ignore_post", {"floor": 2})
     _check(ignored and post_state2.money == money_held, "ignoring a letter costs nothing the day it is ignored")
-    _check(post_state2.post_due.size() == 1, "and puts a consequence on the calendar")
+    _check(post_state2.post_due.size() == 1, "and leaves the consequence it arrived with on the calendar")
     var delay := int((post_kind.get("ignore", {}) as Dictionary).get("delay_days", 30))
     for _day in range(delay + 2):
         post_sim2.resolve(&"end_day", {})
