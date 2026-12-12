@@ -38,6 +38,12 @@ func populate() -> void:
         return
     var let_floors := int((registry.economy.get("building", {}) as Dictionary).get("start_let_floors", 6))
     for floor in state.building.floors:
+        if floor.number < 1:
+            # The ground floor is the building's own: built, worn, never let.
+            floor.room_id = "lobby"
+            floor.rent = 0
+            floor.condition = 100
+            continue
         if floor.number > let_floors:
             break
         floor.room_id = "shop" if floor.number == 1 else "studio"
@@ -182,7 +188,7 @@ func floor_cost() -> int:
     var cfg: Dictionary = registry.economy.get("building", {})
     var base := int(cfg.get("floor_cost", 2400))
     var step := int(cfg.get("floor_cost_step", 400))
-    var extra := maxi(0, state.building.floors.size() - int(cfg.get("start_floors", 9)))
+    var extra := maxi(0, state.building.floors.size() - int(cfg.get("start_floors", 9)) - 1)
     return base + step * extra
 
 
@@ -197,7 +203,8 @@ func _intent_add_floor() -> bool:
         notice.emit(registry.fmt("notices.no_money"))
         return false
     state.money -= cost
-    var number := state.building.floors.size() + 1
+    # Floors run 0..N, so the next one is the current count.
+    var number := state.building.floors.size()
     state.building.add_floor(number)
     notice.emit(registry.fmt("notices.floor_added", {"floor": number, "cost": cost}))
     return true

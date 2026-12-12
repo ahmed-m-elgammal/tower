@@ -63,6 +63,10 @@ func _ready() -> void:
 
 func build_rooms(registry: DataRegistry) -> void:
     for room_id in registry.room_order:
+        # A room that is part of the building rather than something the player
+        # builds never appears as a choice. The lift stays buildable.
+        if not bool(registry.room(room_id).get("build", true)):
+            continue
         var button := RoomButton.new()
         _rooms_box.add_child(button)
         button.setup(registry.room(room_id), UIStrings.currency(registry))

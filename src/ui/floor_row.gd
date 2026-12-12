@@ -292,16 +292,18 @@ func _apply_sway(floor: Floor, light: UILight) -> void:
             continue
         var anchor: Dictionary = spec.get("anchor", {})
         var pivot: Dictionary = spec.get("pivot", {})
-        var box: Dictionary = spec.get("size", {})
-        var scale := float(spec.get("scale", 0.5))
+        # A slot may give a square size or an explicit box; both are data.
+        var raw_size: Variant = spec.get("size", 56)
+        var box: Dictionary = raw_size if raw_size is Dictionary else {"x": raw_size, "y": raw_size}
+        var size_scale := float(spec.get("scale", 0.5))
         var tint := Color.WHITE
         if Atmosphere.enabled("light_fit") and spec.has("baked_mean"):
             tint = UILight.light_fit(light.room_fill(light.wall), Color(str(spec["baked_mean"])))
-        var at := Vector2(float(anchor.get("x", 0)), float(anchor.get("y", 0))) * scale
-        var drawn := Vector2(float(box.get("x", 96)), float(box.get("y", 50))) * scale
+        var at := Vector2(float(anchor.get("x", 0)), float(anchor.get("y", 0))) * size_scale
+        var drawn := Vector2(float(box.get("x", 96)), float(box.get("y", 50))) * size_scale
         var pivot_at := Vector2(-1, -1)
         if pivot.has("x"):
-            pivot_at = Vector2(float(pivot.get("x", 0)), float(pivot.get("y", 0))) * scale - at
+            pivot_at = Vector2(float(pivot.get("x", 0)), float(pivot.get("y", 0))) * size_scale - at
         _sway.add(ArtLibrary.sway_texture(str(spec.get("kind", "")), int(spec.get("cell", 0)), int(spec.get("cells", 1))),
             at, drawn, float(spec.get("degrees", 1.0)),
             float(spec.get("seconds", 4.0)), rng.randf_range(0.0, TAU), tint, pivot_at)

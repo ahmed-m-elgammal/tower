@@ -31,6 +31,9 @@
       "empty",
       "empty-b",
       "empty-c"
+    ],
+    "lobby": [
+      "lobby"
     ]
   },
   "band_files": {
@@ -49,7 +52,8 @@
     "studio-e": "assets/art/floor-band-studio-e.png",
     "workshop-b": "assets/art/floor-band-workshop-b.png",
     "workshop-c": "assets/art/floor-band-workshop-c.png",
-    "workshop": "assets/art/floor-band-workshop.png"
+    "workshop": "assets/art/floor-band-workshop.png",
+    "lobby": "assets/art/floor-band-lobby.png"
   },
   "glazing": {
     "studio-a": [
@@ -881,7 +885,9 @@
       1024
     ]
   },
-  "_pending": {},
+  "_pending": {
+    "lobby": "reserved id for the painted ground floor; until it lands the lobby draws itself in code"
+  },
   "overlay_files": {
     "sway_frond": "assets/art/overlay-sway-frond.png"
   }

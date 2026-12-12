@@ -25,6 +25,7 @@ var _archive: ArchiveScreen
 var _archive_holder: Control
 var _toast: Label
 var _weather: Weather
+var _lobby: LobbyStrip
 var _fade: ColorRect
 var _last_day: int = -1
 var _last_year: int = -1
@@ -261,7 +262,8 @@ func _refresh() -> void:
     _caption.text = "%s  ·  %s" % [UIStrings.field(era, "note"), UIStrings.text(registry, "ui.building_line", {
         "name": "" if UIDir.is_rtl() else str(state.building.name).to_upper(),
         "let": state.building.let_floors().size(),
-        "floors": state.building.floors.size(),
+        # Floor zero is the lobby, so it is not one of the building's lettings.
+        "floors": state.building.floors.size() - 1,
     })]
     _roof.set_texture(ArtLibrary.roof_texture())
     _street.set_texture(ArtLibrary.street_texture())
@@ -288,20 +290,42 @@ func _sync_horizon() -> void:
     _sky.set_horizon(_roof.global_position.y - _sky.global_position.y)
 
 
+## Which floor the lift is standing at: the lowest let floor, which is where a
+## visitor would get out first. Zero means nobody has called it yet.
+func _lift_floor(state: StateStore) -> int:
+    for floor in state.building.floors:
+        if floor.is_built():
+            return floor.number
+    return 0
+
+
 func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
     var floors: Array = state.building.floors.duplicate()
     floors.reverse()
     if rows.size() != floors.size():
         for child in _rows_box.get_children():
-            if child is FloorRow:
+            if child is FloorRow or child is LobbyStrip:
                 child.queue_free()
         rows.clear()
         for floor in floors:
+            # The ground floor draws as the lobby, not as a tenant's room: no
+            # rent line, no card, and a tap that opens the building's own record.
+            if floor.number == 0:
+                var strip := LobbyStrip.new()
+                _rows_box.add_child(strip)
+                strip.tapped.connect(_open_archive)
+                rows[floor.number] = strip
+                continue
             var row := FloorRow.new()
             _rows_box.add_child(row)
             row.tapped.connect(_on_floor_tapped)
             rows[floor.number] = row
     for floor in floors:
+        if floor.number == 0:
+            var strip: LobbyStrip = rows.get(0, null)
+            if strip != null:
+                strip.refresh(light, str(state.building.name), _lift_floor(state), state.tenants.size())
+            continue
         var row: FloorRow = rows.get(floor.number, null)
         if row == null:
             continue

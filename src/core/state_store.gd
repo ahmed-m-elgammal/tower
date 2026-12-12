@@ -37,6 +37,9 @@ static func create_new(registry: DataRegistry, p_seed: int) -> StateStore:
     state.building = Building.new()
     state.building.name = str(building_data.get("name", ""))
     var start_floors := int(building_data.get("start_floors", 9))
+    # Floor zero is the ground floor: the lobby, which is a real plate with its
+    # own condition and upkeep, and never a letting.
+    state.building.add_floor(0)
     for number in range(1, start_floors + 1):
         state.building.add_floor(number)
     return state

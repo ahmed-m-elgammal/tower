@@ -83,6 +83,13 @@ static func sway_texture(kind: String, cell: int = 0, cells: int = 1) -> Texture
     return atlas
 
 
+## The ground floor's band, when it lands. Until then the lobby strip draws
+## itself, so the building has an entrance before it has a painting of one.
+static func lobby_texture() -> Texture2D:
+    var files: Dictionary = data().get("band_files", {})
+    return _texture(str(files.get("lobby", "")))
+
+
 static func band_texture(band_id: String) -> Texture2D:
     var files: Dictionary = data().get("band_files", {})
     return _texture(str(files.get(band_id, "")))
