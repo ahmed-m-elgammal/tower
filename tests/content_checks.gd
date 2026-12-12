@@ -33,6 +33,7 @@ func run(registry: DataRegistry) -> Dictionary:
     test_arabic_strings(registry)
     test_every_event_is_reachable(registry)
     test_decade_soak(registry)
+    test_lift_reachability(registry)
     return {"passes": passes, "failures": failures, "messages": messages}
 
 
@@ -339,6 +340,69 @@ func _synthetic_building(registry: DataRegistry, p_all_let: bool) -> StateStore:
 ## Plays the way a player would: resolve what is live, close the day. Runs the
 ## whole sixty years so every era is exercised, and reports how much a single
 ## decade repeats itself.
+## The four lift events are gated on the building having a lift. Nothing in a
+## soak that makes no build choices can reach them, so this plays the way a
+## player does: build the shaft, keep the floors let, and let the years run.
+## It also proves no event repeats faster than its own cooldown allows.
+func test_lift_reachability(registry: DataRegistry) -> void:
+    current_test = "the lift, and how often a problem comes back"
+    var lift_ids: Array[String] = ["lift_failing", "second_lift_petition", "the_lift_quote", "the_lift_contract"]
+    var fired := {}
+    for id in lift_ids:
+        fired[id] = 0
+    var too_soon: Array = []
+    var last_year := {}
+    var days_per_year := int(registry.economy.get("days_per_year", 12))
+    var default_cooldown := int((registry.economy.get("events", {}) as Dictionary).get("default_cooldown_years", 6))
+    for seed_value in [7, 23, 4242, 11, 99]:
+        var state := StateStore.create_new(registry, seed_value)
+        var sim := Simulation.new(state, registry)
+        sim.populate()
+        last_year = {}
+        sim.resolve(&"build_room", {"floor": 9, "room_id": "lift"})
+        sim.resolve(&"build_room", {"floor": 7, "room_id": "studio"})
+        for day in range(60 * days_per_year):
+            var live: Array = state.active_events.duplicate()
+            for instance in live:
+                var instance_id := str(instance.get("id", ""))
+                var def_id := str(instance.get("def_id", ""))
+                if fired.has(def_id):
+                    fired[def_id] = int(fired[def_id]) + 1
+                var year := state.calendar_year()
+                var cooldown := int(registry.event(def_id).get("cooldown_years", default_cooldown))
+                if cooldown > 0 and last_year.has(def_id):
+                    var gap := year - int(last_year[def_id])
+                    if gap < cooldown and too_soon.size() < 4:
+                        too_soon.append("%s after %d years, cooldown %d" % [def_id, gap, cooldown])
+                last_year[def_id] = year
+                var options: Array = instance.get("options", [])
+                var pick := (day + instance_id.length()) % maxi(1, options.size())
+                if not sim.resolve(&"resolve_event", {"event_id": instance_id, "choice_index": pick}):
+                    var kept: Array = []
+                    for other in state.active_events:
+                        if str(other.get("id", "")) != instance_id:
+                            kept.append(other)
+                    state.active_events = kept
+            sim.resolve(&"end_day", {})
+            state.reputation = 50
+            for floor in state.building.floors:
+                if not floor.is_let() and floor.is_built():
+                    var applicant := sim.factory.make_applicant(state, floor)
+                    if applicant != null:
+                        sim.roster.move_in(applicant, floor)
+            for number in state.pending.keys():
+                var waiting: Array = state.pending.get(number, [])
+                if not waiting.is_empty():
+                    sim.resolve(&"admit_tenant", {"floor": int(number), "index": 0})
+    print("  lift events in five sixty-year runs with a shaft built: %s" % str(fired))
+    var unreached: Array = []
+    for id in lift_ids:
+        if int(fired[id]) == 0:
+            unreached.append(id)
+    _check(unreached.is_empty(), "every lift event is reachable once the shaft is built: %s" % str(unreached))
+    _check(too_soon.is_empty(), "no event comes back before its cooldown is up: %s" % str(too_soon))
+
+
 func test_decade_soak(registry: DataRegistry) -> void:
     current_test = "sixty years of play"
     var seen := {}
