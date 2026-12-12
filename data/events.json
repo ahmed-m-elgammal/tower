@@ -192,7 +192,8 @@
     "weight": 3,
     "requires": {
       "tenant": true,
-      "min_floor": 4
+      "min_floor": 4,
+      "has_system": "lift"
     },
     "choices": [
       {
@@ -555,6 +556,116 @@
           {
             "op": "history",
             "text": "Warned the building after a stove fire."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "favour_called_in",
+    "title": "You said you would remember",
+    "body": "{name} on floor {floor} brings it up without raising their voice: {memory}",
+    "weight": 4,
+    "requires": {
+      "tenant": true,
+      "memory_kind": [
+        "favour"
+      ],
+      "memory_min_age": 3
+    },
+    "choices": [
+      {
+        "label": "Honour it",
+        "cost": 120,
+        "outcome": "{name} takes the money and does not count it.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 12
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The old favour was honoured when it was called in."
+          },
+          {
+            "op": "history",
+            "text": "An old favour was honoured."
+          }
+        ]
+      },
+      {
+        "label": "The books are tight",
+        "cost": 0,
+        "outcome": "{name} nods, and writes it down somewhere you cannot see.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -16
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "Called in an old favour and was refused."
+          },
+          {
+            "op": "history",
+            "text": "An old favour was refused."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grudge_surfaces",
+    "title": "Somebody has not forgotten",
+    "body": "{name} on floor {floor} has not let it go: {memory}",
+    "weight": 4,
+    "requires": {
+      "tenant": true,
+      "memory_kind": [
+        "grudge"
+      ],
+      "memory_min_age": 3
+    },
+    "choices": [
+      {
+        "label": "Make it right",
+        "cost": 200,
+        "outcome": "{name} lets you pay for it, and says nothing for a week.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": 18
+          },
+          {
+            "op": "memory",
+            "kind": "favour",
+            "text": "The old grudge was paid off in the end."
+          },
+          {
+            "op": "history",
+            "text": "An old grudge was settled with money."
+          }
+        ]
+      },
+      {
+        "label": "Let it stand",
+        "cost": 0,
+        "outcome": "It stands. {name} keeps the record, and so does the building.",
+        "effects": [
+          {
+            "op": "mood",
+            "value": -10
+          },
+          {
+            "op": "memory",
+            "kind": "grudge",
+            "text": "The grudge was left to stand."
+          },
+          {
+            "op": "history",
+            "text": "An old grudge was left to stand."
           }
         ]
       }

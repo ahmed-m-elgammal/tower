@@ -34,6 +34,11 @@ func close(tenant: Tenant, floor: Floor, reason: String) -> void:
     archive.close_entry(state, tenant, reason)
     if floor != null:
         floor.tenant_id = ""
+    var kept: Array = []
+    for instance in state.active_events:
+        if str(instance.get("tenant_id", "")) != tenant.id:
+            kept.append(instance)
+    state.active_events = kept
     if reason == "deceased":
         notice.emit(registry.fmt("notices.tenant_died", {"name": tenant.name, "age": tenant.age}))
     else:
@@ -56,7 +61,7 @@ func let_returning() -> void:
         return
     if not target.is_built():
         target.room_id = "studio"
-        target.rent = int(round(float(registry.room("studio").get("base_rent", 0)) * registry.rent_index(state.calendar_year()) / 10.0)) * 10
+        target.rent = Rent.for_room(registry, state, "studio", target.number, target.condition)
         target.condition = 100
     move_in(factory.make_returning(state, target, parent), target)
 

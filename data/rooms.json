@@ -57,6 +57,7 @@
     "tags": [
       "system"
     ],
-    "description": "Takes the stairs out of the rent. Every floor above it earns more."
+    "description": "Takes the stairs out of the rent. Every floor above it earns more, until it breaks.",
+    "system": "lift"
   }
 ]

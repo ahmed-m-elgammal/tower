@@ -13,7 +13,10 @@
     "game_over": "{reason}",
     "nothing_to_collect": "Nothing owed on that floor.",
     "failure": "The building went under in {year}: the ledger ran to {money} and the rent never caught up.",
-    "lift_failing": "The lift is failing."
+    "lift_failing": "The lift is failing.",
+    "floor_added": "Floor {floor} is ready. The frame cost {cost}.",
+    "no_more_floors": "The frame will not take another floor.",
+    "lift_broken": "The lift has given up. The top floors are worth less until it is repaired."
   },
   "archive": {
     "closing_left": "{name} left floor {floor} in {year}, after {years} years.",
@@ -47,6 +50,7 @@
     "game_over": "The building is lost",
     "new_game": "Start again",
     "lived_one": "1 year here",
-    "building_line": "{name} · {let} of {floors} let"
+    "building_line": "{name} · {let} of {floors} let",
+    "raise_floor": "+ FLOOR · {amount}"
   }
 }

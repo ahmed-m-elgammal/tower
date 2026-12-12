@@ -41,7 +41,7 @@ func populate() -> void:
         if floor.number > let_floors:
             break
         floor.room_id = "shop" if floor.number == 1 else "studio"
-        floor.rent = rent_for(floor.room_id)
+        floor.rent = rent_for(floor.room_id, floor.number, 100)
         floor.condition = 100
         var tenant := factory.make_applicant(state, floor)
         if tenant != null:
@@ -50,9 +50,16 @@ func populate() -> void:
     events.open_events(state, target)
 
 
-func rent_for(room_id: String) -> int:
-    var base := float(registry.room(room_id).get("base_rent", 0))
-    return int(round(base * registry.rent_index(state.calendar_year()) / 10.0)) * 10
+func rent_for(room_id: String, floor_number: int = 0, condition: int = 100) -> int:
+    return Rent.for_room(registry, state, room_id, floor_number, condition)
+
+
+## Rents are a derived value, never a stored decision: recompute after anything
+## that changes the era, the lift or a floor's condition.
+func recompute_rents() -> void:
+    for floor in state.building.floors:
+        if floor.is_built():
+            floor.rent = Rent.for_room(registry, state, floor.room_id, floor.number, floor.condition)
 
 
 ## The one write path. Returns false when the intent is refused.
@@ -67,6 +74,8 @@ func resolve(intent: StringName, payload: Dictionary) -> bool:
             accepted = _intent_collect_rent(payload)
         &"end_day":
             accepted = _intent_end_day()
+        &"add_floor":
+            accepted = _intent_add_floor()
         _:
             accepted = false
     if accepted:
@@ -92,13 +101,15 @@ func _intent_build_room(payload: Dictionary) -> bool:
         return false
     state.money -= cost
     floor.room_id = room_id
-    floor.rent = rent_for(room_id)
+    floor.rent = rent_for(room_id, floor.number, 100)
     floor.condition = 100
     notice.emit(registry.fmt("notices.built", {"floor": floor.number, "room": str(room.get("label", ""))}))
     if bool(room.get("let", false)):
         var tenant := factory.make_applicant(state, floor)
         if tenant != null:
             roster.move_in(tenant, floor)
+    else:
+        recompute_rents()
     return true
 
 
@@ -126,8 +137,34 @@ func _intent_resolve_event(payload: Dictionary) -> bool:
     var floor := state.floor(int(instance.get("floor", 0)))
     for effect in choice.get("effects", []):
         effects.apply(effect, tenant, floor)
+    recompute_rents()
     state.active_events.remove_at(index)
     notice.emit(str(result.get("outcome", "")))
+    return true
+
+
+func floor_cost() -> int:
+    var cfg: Dictionary = registry.economy.get("building", {})
+    var base := int(cfg.get("floor_cost", 2400))
+    var step := int(cfg.get("floor_cost_step", 400))
+    var extra := maxi(0, state.building.floors.size() - int(cfg.get("start_floors", 9)))
+    return base + step * extra
+
+
+func _intent_add_floor() -> bool:
+    var cfg: Dictionary = registry.economy.get("building", {})
+    var max_floors := int(cfg.get("max_floors", 13))
+    if state.building.floors.size() >= max_floors:
+        notice.emit(registry.fmt("notices.no_more_floors"))
+        return false
+    var cost := floor_cost()
+    if state.money < cost:
+        notice.emit(registry.fmt("notices.no_money"))
+        return false
+    state.money -= cost
+    var number := state.building.floors.size() + 1
+    state.building.add_floor(number)
+    notice.emit(registry.fmt("notices.floor_added", {"floor": number, "cost": cost}))
     return true
 
 
@@ -165,7 +202,12 @@ func _wear_building() -> void:
     for floor in state.building.floors:
         if floor.is_built():
             floor.condition = clampi(floor.condition - decay, 0, 100)
-    state.building.set_system("lift_condition", state.building.lift_condition - 1)
+    if Rent.has_lift(registry, state):
+        var before := state.building.lift_condition
+        state.building.set_system("lift_condition", before - 1)
+        if before >= Rent.LIFT_MIN_CONDITION and state.building.lift_condition < Rent.LIFT_MIN_CONDITION:
+            recompute_rents()
+            notice.emit(registry.fmt("notices.lift_broken"))
     state.building.set_system("roof_condition", state.building.roof_condition - 1)
 
 
@@ -191,6 +233,7 @@ func _advance_year() -> void:
         elif tenant.mood < int(cfg.get("leave_mood", 18)) or tenant.rent_owed >= leave_owed:
             roster.close(tenant, floor, "left")
     _let_empty_floors()
+    recompute_rents()
     _check_failure()
     notice.emit(registry.fmt("notices.year_closed", {"year": year}))
 

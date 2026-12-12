@@ -54,7 +54,7 @@ func apply(effect: Dictionary, tenant: Tenant, floor: Floor) -> void:
         "convert_room":
             if floor != null:
                 floor.room_id = str(value)
-                floor.rent = int(round(float(registry.room(floor.room_id).get("base_rent", 0)) * registry.rent_index(year) / 10.0)) * 10
+                floor.rent = Rent.for_room(registry, state, floor.room_id, floor.number, floor.condition)
         "let_returning_tenant":
             roster.let_returning()
         "notice":

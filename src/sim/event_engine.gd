@@ -85,7 +85,18 @@ func _context(state: StateStore, definition: Dictionary) -> Dictionary:
     var max_floor := int(requires.get("max_floor", 99))
     var room_tags: Array = requires.get("room_tags", [])
     var min_years := int(requires.get("min_years_in_building", 0))
+    var memory_kinds: Array = requires.get("memory_kind", [])
+    var memory_min_age := int(requires.get("memory_min_age", 0))
+    if requires.has("has_system"):
+        var wanted := str(requires.get("has_system", ""))
+        var present := false
+        for floor in state.building.floors:
+            if str(registry.room(floor.room_id).get("system", "")) == wanted:
+                present = true
+        if not present:
+            return {}
     var floors: Array = []
+    var matched_memories: Dictionary = {}
     for floor in state.building.floors:
         if floor.number < min_floor or floor.number > max_floor:
             continue
@@ -107,6 +118,11 @@ func _context(state: StateStore, definition: Dictionary) -> Dictionary:
                 continue
             if tenant.years_in_building(year) < min_years:
                 continue
+            if not memory_kinds.is_empty():
+                var memory := _match_memory(tenant, memory_kinds, year, memory_min_age)
+                if memory.is_empty():
+                    continue
+                matched_memories[floor.number] = memory
         floors.append(floor)
     if floors.is_empty():
         return {}
@@ -116,16 +132,35 @@ func _context(state: StateStore, definition: Dictionary) -> Dictionary:
         tenant_on_floor = state.tenant(picked.tenant_id)
     if needs_tenant and tenant_on_floor == null:
         return {}
-    return {"floor": picked, "tenant": tenant_on_floor}
+    return {
+        "floor": picked,
+        "tenant": tenant_on_floor,
+        "memory": matched_memories.get(picked.number, {}),
+    }
+
+
+## The most recent memory of a wanted kind that is old enough to be raised again.
+func _match_memory(tenant: Tenant, kinds: Array, year: int, min_age: int) -> Dictionary:
+    var found: Dictionary = {}
+    for entry in tenant.memories:
+        if not kinds.has(str(entry.get("kind", ""))):
+            continue
+        if int(entry.get("year", 0)) > year - min_age:
+            continue
+        found = entry
+    return found
 
 
 func _instantiate(state: StateStore, definition: Dictionary, context: Dictionary) -> Dictionary:
     var floor: Floor = context.get("floor", null)
     var tenant: Tenant = context.get("tenant", null)
+    var memory: Dictionary = context.get("memory", {})
     var vars := {
         "name": tenant.name if tenant != null else "",
         "floor": floor.number if floor != null else 0,
         "year": state.calendar_year(),
+        "memory": str(memory.get("text", "")),
+        "memory_year": int(memory.get("year", 0)),
     }
     var options: Array = []
     for choice in definition.get("choices", []):
