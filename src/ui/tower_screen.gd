@@ -7,8 +7,15 @@ var hud: HudBar
 var tray: BuildTray
 var rows: Dictionary = {}
 var selected_room: String = ""
+var light: UILight = UILight.new()
 
+var _sky: SkyBackdrop
+var _building: VBoxContainer
 var _rows_box: VBoxContainer
+var _roof: RoofStrip
+var _street: StreetStrip
+var _scroll: ScrollContainer
+var _caption: Label
 var _overlay: Control
 var _dim: ColorRect
 var _center: CenterContainer
@@ -16,14 +23,13 @@ var _tenant_card: TenantCard
 var _event_card: EventCard
 var _archive: ArchiveScreen
 var _archive_holder: Control
-var _caption: Label
-var _era_note: Label
 var _toast: Label
 var _toast_left: float = 0.0
 
 
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    layout_direction = UIDir.layout()
     theme = UITheme.build_theme()
     _build()
     Bus.state_changed.connect(_on_state_changed)
@@ -32,22 +38,20 @@ func _ready() -> void:
 
 
 func _build() -> void:
-    var background := ColorRect.new()
-    background.color = UITheme.CREAM
-    background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    add_child(background)
+    _sky = SkyBackdrop.new()
+    add_child(_sky)
 
     var margin := MarginContainer.new()
     margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    for side in ["left", "right"]:
-        margin.add_theme_constant_override("margin_" + side, 40)
-    margin.add_theme_constant_override("margin_top", 32)
-    margin.add_theme_constant_override("margin_bottom", 32)
+    margin.add_theme_constant_override("margin_left", 28)
+    margin.add_theme_constant_override("margin_right", 28)
+    margin.add_theme_constant_override("margin_top", 26)
+    margin.add_theme_constant_override("margin_bottom", 22)
     add_child(margin)
 
     var column := VBoxContainer.new()
-    column.add_theme_constant_override("separation", 18)
+    column.add_theme_constant_override("separation", 12)
+    column.layout_direction = UIDir.layout()
     margin.add_child(column)
 
     hud = HudBar.new()
@@ -55,23 +59,43 @@ func _build() -> void:
     hud.archive_pressed.connect(_open_archive)
     hud.problems_pressed.connect(_open_event)
 
-    var scroll := ScrollContainer.new()
-    scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-    scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-    column.add_child(scroll)
+    _scroll = ScrollContainer.new()
+    _scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    _scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    _scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+    column.add_child(_scroll)
+
+    var inset := MarginContainer.new()
+    inset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    inset.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    inset.add_theme_constant_override("margin_left", 40)
+    inset.add_theme_constant_override("margin_right", 40)
+    _scroll.add_child(inset)
+
+    _building = VBoxContainer.new()
+    _building.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    _building.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    _building.alignment = BoxContainer.ALIGNMENT_END
+    _building.add_theme_constant_override("separation", 0)
+    inset.add_child(_building)
+
+    _caption = UITheme.label("", UITheme.T_SMALL, UITheme.INK)
+    _caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    _caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _caption.add_theme_stylebox_override("normal", UITheme.strip(Color(UITheme.PAPER, 0.88), 14))
+    _building.add_child(_caption)
+
+    _roof = RoofStrip.new()
+    _building.add_child(_roof)
 
     _rows_box = VBoxContainer.new()
     _rows_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    _rows_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    _rows_box.alignment = BoxContainer.ALIGNMENT_END
-    _rows_box.add_theme_constant_override("separation", 12)
-    scroll.add_child(_rows_box)
-    _era_note = UITheme.label("", 20, UITheme.INK_SOFT)
-    _era_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    _rows_box.add_child(_era_note)
-    _caption = UITheme.label("", 20, UITheme.INK_SOFT, UITheme.bold())
-    _rows_box.add_child(_caption)
+    _rows_box.add_theme_constant_override("separation", 0)
+    _rows_box.layout_direction = UIDir.layout()
+    _building.add_child(_rows_box)
+
+    _street = StreetStrip.new()
+    _building.add_child(_street)
 
     tray = BuildTray.new()
     column.add_child(tray)
@@ -85,7 +109,7 @@ func _build() -> void:
     add_child(_overlay)
 
     _dim = ColorRect.new()
-    _dim.color = Color(UITheme.INK, 0.45)
+    _dim.color = Color(UITheme.INK, 0.42)
     _dim.mouse_filter = Control.MOUSE_FILTER_STOP
     _dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     _dim.visible = false
@@ -116,15 +140,15 @@ func _build() -> void:
     _archive.closed.connect(_close_archive)
     _archive_holder.add_child(_archive)
 
-    _toast = UITheme.label("", 24, UITheme.CREAM)
+    _toast = UITheme.label("", UITheme.T_SMALL, UITheme.CREAM)
     _toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     _toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     _toast.add_theme_stylebox_override("normal", UITheme.box(UITheme.INK, 18))
     _toast.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
     _toast.offset_left = 60
     _toast.offset_right = -60
-    _toast.offset_top = -230
-    _toast.offset_bottom = -150
+    _toast.offset_top = -236
+    _toast.offset_bottom = -156
     _toast.visible = false
     _overlay.add_child(_toast)
 
@@ -145,13 +169,18 @@ func _refresh() -> void:
     if state == null:
         return
     var registry := Game.registry
+    light = UILight.for_day(state.calendar_year(), state.clock.day, state.clock.days_per_year)
+    _sky.set_light(light, state.calendar_year())
     hud.refresh(state, registry, state.active_events.size())
-    _era_note.text = str(registry.era_for(state.calendar_year()).get("note", ""))
-    _caption.text = registry.fmt("ui.building_line", {
+    var era := registry.era_for(state.calendar_year())
+    _caption.text = "%s  ·  %s" % [str(era.get("note", "")), registry.fmt("ui.building_line", {
         "name": str(state.building.name).to_upper(),
         "let": state.building.let_floors().size(),
         "floors": state.building.floors.size(),
-    })
+    })]
+    _roof.setup(light, state.calendar_year())
+    _street.setup(light, state.calendar_year())
+    _sync_horizon.call_deferred()
     _sync_rows(state, registry)
     tray.refresh(state, registry, selected_room)
     if _tenant_card.visible and state.active_tenants().is_empty():
@@ -160,15 +189,22 @@ func _refresh() -> void:
         _show_game_over(state)
 
 
+## The sky's street line follows the roofline, so the neighbours across the
+## street stand at the same height as the building.
+func _sync_horizon() -> void:
+    if _sky == null or _roof == null:
+        return
+    _sky.set_horizon(_roof.global_position.y - _sky.global_position.y)
+
+
 func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
     var floors: Array = state.building.floors.duplicate()
     floors.reverse()
     if rows.size() != floors.size():
         for child in _rows_box.get_children():
-            if child is FloorRow or child is RoofStrip:
+            if child is FloorRow:
                 child.queue_free()
         rows.clear()
-        _rows_box.add_child(RoofStrip.new())
         for floor in floors:
             var row := FloorRow.new()
             _rows_box.add_child(row)
@@ -183,7 +219,8 @@ func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
             state.tenant(floor.tenant_id),
             registry,
             _event_on_floor(state, floor.number),
-            selected_room != "" and not floor.is_built()
+            selected_room != "" and not floor.is_built(),
+            light
         )
 
 
@@ -228,7 +265,7 @@ func _open_event() -> void:
     var state := Game.state
     if state.active_events.is_empty():
         return
-    _event_card.open(state.active_events[0], Game.registry)
+    _event_card.open(state.active_events[0], Game.registry, 0, state.active_events.size())
     _tenant_card.visible = false
     _event_card.visible = true
     _dim.visible = true
@@ -278,15 +315,17 @@ func _show_game_over(state: StateStore) -> void:
         return
     var panel := PanelContainer.new()
     panel.name = "GameOver"
-    panel.add_theme_stylebox_override("panel", UITheme.box(UITheme.PANEL, 28, UITheme.ALERT, 4))
+    panel.add_theme_stylebox_override("panel", UITheme.paper(28, Color(UITheme.ALERT, 0.45), true, 30))
+    panel.layout_direction = UIDir.layout()
     var column := VBoxContainer.new()
     column.add_theme_constant_override("separation", 16)
-    var title := UITheme.display_label(Game.registry.fmt("ui.game_over"), 44, UITheme.ALERT)
-    var reason := UITheme.label(state.game_over_reason, 26, UITheme.INK)
+    column.layout_direction = UIDir.layout()
+    var title := UITheme.display_label(Game.registry.fmt("ui.game_over"), UITheme.T_TITLE, UITheme.ALERT)
+    title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    var reason := UITheme.label(state.game_over_reason, UITheme.T_BODY, UITheme.INK)
     reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    var again := Button.new()
-    again.text = Game.registry.fmt("ui.new_game")
-    again.custom_minimum_size = Vector2(0, 96)
+    var again := UITheme.gold_button(96)
+    again.text = UIStrings.text(Game.registry, "ui.game_over.again")
     again.pressed.connect(func() -> void: Bus.emit_intent(&"new_game", {}))
     column.add_child(title)
     column.add_child(reason)

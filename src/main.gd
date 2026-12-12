@@ -9,10 +9,15 @@ func _ready() -> void:
     if Game.boot_error != "":
         _show_boot_error(Game.boot_error)
         return
+    var args := OS.get_cmdline_user_args()
+    # Reading direction comes from data; the flag exists for the RTL proof capture.
+    if Game.registry != null:
+        UIDir.set_language(str(Game.registry.economy.get("language", "en")))
+    if args.has("--rtl"):
+        UIDir.force_rtl = true
     screen = TowerScreen.new()
     add_child(screen)
     screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    var args := OS.get_cmdline_user_args()
     if args.has("--shot"):
         _capture(args)
 
