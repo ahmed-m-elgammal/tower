@@ -1,0 +1,33 @@
+; Engine configuration file.
+; THE TOWER - portrait building sim. Godot 4.7.2, Compatibility renderer.
+
+config_version=5
+
+[application]
+
+config/name="The Tower"
+config/description="One column, one thumb, sixty years, and every floor has a life in it."
+run/main_scene="res://src/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Bus="*res://src/core/event_bus.gd"
+Game="*res://src/core/game.gd"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=2340
+window/size/window_width_override=540
+window/size/window_height_override=1170
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0

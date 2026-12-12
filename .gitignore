@@ -1,0 +1,16 @@
+# Godot
+.godot/
+*.translation
+export_presets.cfg
+# Builds
+build/
+*.apk
+*.aab
+*.ipa
+*.pck
+# OS / editor
+.DS_Store
+*.swp
+# Local secrets - never commit a token
+.env
+*.token
