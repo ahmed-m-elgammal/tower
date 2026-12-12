@@ -14,6 +14,10 @@ var backdrop: Texture2D
 
 var _last_phase: float = -1.0
 var _last_year: int = -1
+## The plate's own colour where it stops, sampled once, so the sky below it can
+## carry on from the same colour instead of meeting it at a hard line.
+var _plate_edge: Color = Color(0, 0, 0, 0)
+var _plate_edge_ready := false
 
 
 func _ready() -> void:
@@ -60,12 +64,48 @@ func _draw() -> void:
         # sits below the roofline and its buildings read above it.
         var bottom := (horizon + painted * 0.42) if horizon > 0.0 else h
         draw_texture_rect(backdrop, Rect2(0, bottom - painted, w, painted), false)
+        _draw_below_plate(w, h, bottom)
         _draw_haze(w, h)
         return
     _draw_sun(w, h)
     _draw_clouds(w, h)
     _draw_skyline(w, h)
     _draw_haze(w, h)
+
+
+## The sky has to keep going after the panorama stops. The plate's own bottom
+## colour is sampled once and the gradient below it starts there, so the eye
+## finds no edge: without this the evening sky is a flat slab under a straight
+## line, which reads as a missing texture.
+func _draw_below_plate(w: float, h: float, top: float) -> void:
+    if top >= h - 1.0:
+        return
+    var from := _plate_colour()
+    var points := PackedVector2Array([Vector2(0, top), Vector2(w, top), Vector2(w, h), Vector2(0, h)])
+    var colours := PackedColorArray([from, from, light.sky_bottom, light.sky_bottom])
+    draw_polygon(points, colours)
+
+
+func _plate_colour() -> Color:
+    if _plate_edge_ready:
+        return _plate_edge
+    _plate_edge_ready = true
+    if backdrop == null:
+        return light.sky_bottom
+    var image := backdrop.get_image()
+    if image == null:
+        return light.sky_bottom
+    var row := maxi(0, image.get_height() - 1)
+    var total := Color(0, 0, 0, 0)
+    var count := 0
+    for x in range(0, image.get_width(), 12):
+        total += image.get_pixel(x, row)
+        count += 1
+    if count > 0:
+        _plate_edge = total / float(count)
+    else:
+        _plate_edge = light.sky_bottom
+    return _plate_edge
 
 
 func _draw_sky(w: float, h: float) -> void:

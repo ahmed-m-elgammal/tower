@@ -30,6 +30,7 @@ var window_glow: Color = Color("#ffd79a")
 var lit_bias: float = 0.0
 var room_warmth: float = 0.6
 var phase: float = 0.0
+var season: String = ""
 
 
 ## day runs 1..days_per_year: the light moves as the player closes the days.
@@ -58,6 +59,17 @@ static func for_day(calendar_year: int, day: int, days_per_year: int) -> UILight
     light.room_warmth = 0.35 + 0.45 * t
     light.apply_era(calendar_year)
     return light
+
+
+## The season's own tint, applied on top of the hour and the era. Kept out of
+## for_day so this file stays a pure value: the caller reads the season from
+## data and hands the numbers in, and the tests never need the data layer.
+func apply_season(warmth: float, haze_mix: float, season_name: String = "") -> void:
+    var toward := Color("#f6c98f") if warmth >= 0.0 else Color("#9db4cf")
+    sky_top = sky_top.lerp(toward, absf(warmth))
+    sky_bottom = sky_bottom.lerp(toward, absf(warmth) * 0.8)
+    haze = haze.lerp(toward, haze_mix)
+    season = season_name
 
 
 ## The decade is the second half of the light: soot, then sodium streetlight.

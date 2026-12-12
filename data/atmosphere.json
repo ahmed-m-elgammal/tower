@@ -112,7 +112,9 @@
         "anchor": {
           "x": 612,
           "y": 20
-        }
+        },
+        "on": false,
+        "_why": "no rod yet: the cloth hangs from empty air on a bare wall, so it stays off until a still rod sprite lands"
       },
       {
         "kind": "frond",

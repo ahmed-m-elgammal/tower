@@ -6,6 +6,8 @@ extends RefCounted
 ##
 ## Nothing in this file draws. It answers questions; the UI asks them.
 
+const SEASONS := ["spring", "summer", "autumn", "winter"]
+
 const DAY := "day"
 const EVENING := "evening"
 const NIGHT := "night"
@@ -59,8 +61,11 @@ static func season(day: int, days_per_year: int) -> Dictionary:
     var table: Dictionary = data().get("seasons", {})
     if table.is_empty() or days_per_year <= 0:
         return {"name": "", "warmth": 0.0, "haze": 0.0}
-    var names: Array = table.keys()
-    names.sort()
+    # Fixed order, not alphabetical: autumn would otherwise open the year.
+    var names: Array = []
+    for name in SEASONS:
+        if table.has(name):
+            names.append(name)
     var index := int(floor(float(day - 1) / float(days_per_year) * float(names.size()))) % names.size()
     var name := str(names[maxi(index, 0)])
     var entry: Dictionary = table[name]

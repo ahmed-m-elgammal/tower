@@ -277,6 +277,8 @@ func _apply_sway(floor: Floor) -> void:
     rng.seed = floor.number * 733
     for slot in (sway.get("slots", []) as Array):
         var spec: Dictionary = slot
+        if not bool(spec.get("on", true)):
+            continue
         var anchor: Dictionary = spec.get("anchor", {})
         _sway.add(ArtLibrary.sway_texture(str(spec.get("kind", ""))),
             Vector2(float(anchor.get("x", 0)), float(anchor.get("y", 0))),

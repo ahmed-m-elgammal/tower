@@ -176,6 +176,10 @@ func _refresh() -> void:
         return
     var registry := Game.registry
     light = UILight.for_day(state.calendar_year(), state.clock.day, state.clock.days_per_year)
+    if Atmosphere.enabled("season_light"):
+        var season := Atmosphere.season(state.clock.day, state.clock.days_per_year)
+        light.apply_season(float(season.get("warmth", 0.0)), float(season.get("haze", 0.0)),
+            str(season.get("name", "")))
     _sky.set_light(light, state.calendar_year())
     _sky.set_backdrop(ArtLibrary.backdrop_texture(registry, state.calendar_year()))
     hud.refresh(state, registry, state.active_events.size())
