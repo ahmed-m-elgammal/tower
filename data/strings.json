@@ -91,6 +91,11 @@
       "later": "Later",
       "counter": "{index} of {count}",
       "no_money": "Not enough for that."
+    },
+    "title": {
+      "start": "New tower",
+      "continue": "Continue",
+      "subtitle": "One building. Fifty years. Everyone who lived in it."
     }
   }
 }

@@ -3,6 +3,7 @@ extends Control
 ## The screenshot harness at the bottom is a dev tool, not part of the game.
 
 var screen: TowerScreen = null
+var title: TitleScreen = null
 
 
 func _ready() -> void:
@@ -22,11 +23,35 @@ func _ready() -> void:
         _load_arabic_strings()
     elif args.has("--rtl"):
         UIDir.force_rtl = true
+    # The capture harness goes straight to the building; a player meets the
+    # front door first.
+    if not args.has("--shot") or args.has("--title"):
+        title = TitleScreen.new()
+        add_child(title)
+        title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        title.entered.connect(_on_title_entered)
+        if args.has("--shot"):
+            _capture(args)
+        return
+    _open_tower()
+    _capture(args)
+
+
+func _on_title_entered(start_new: bool) -> void:
+    if start_new:
+        Game.new_game(0)
+    else:
+        Game.reload()
+    if title != null:
+        title.queue_free()
+        title = null
+    _open_tower()
+
+
+func _open_tower() -> void:
     screen = TowerScreen.new()
     add_child(screen)
     screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    if args.has("--shot"):
-        _capture(args)
 
 
 ## The Arabic mirror, loaded for the language capture. A real locale switch

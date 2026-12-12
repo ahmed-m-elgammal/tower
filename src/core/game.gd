@@ -8,6 +8,9 @@ var state: StateStore
 var sim: Simulation
 var save_path: String = "user://tower_save.json"
 var boot_error: String = ""
+## Whether a save file existed before boot created anything: the title screen's
+## Continue door is only honest if the player really is resuming.
+var resumed_from_save: bool = false
 
 
 func _ready() -> void:
@@ -21,6 +24,7 @@ func _ready() -> void:
     var save_data: Dictionary = registry.economy.get("save", {})
     save_path = str(save_data.get("file", save_path))
     Bus.intent_emitted.connect(_on_intent)
+    resumed_from_save = SaveManager.has_save(save_path)
     _load_or_new()
 
 
@@ -39,6 +43,13 @@ func _load_or_new() -> void:
             _adopt(loaded["state"])
             return
     new_game(0)
+
+
+## The title screen's Continue: read the save again, or start fresh if the file
+## is gone. Same path boot takes.
+func reload() -> void:
+    resumed_from_save = SaveManager.has_save(save_path)
+    _load_or_new()
 
 
 func new_game(p_seed: int = 0) -> void:

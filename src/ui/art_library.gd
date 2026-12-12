@@ -70,6 +70,10 @@ static func roof_texture() -> Texture2D:
     return _texture(str((data().get("roof", {}) as Dictionary).get("path", "")))
 
 
+static func title_texture() -> Texture2D:
+    return _texture(str((data().get("title", {}) as Dictionary).get("path", "")))
+
+
 static func panel_texture() -> Texture2D:
     return _texture(str((data().get("ui", {}) as Dictionary).get("panel", {}).get("path", "")))
 
