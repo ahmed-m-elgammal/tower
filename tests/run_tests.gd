@@ -24,6 +24,7 @@ func _initialize() -> void:
     test_event_cooldown()
     test_vacating_choice_leaves_other_events()
     _run_content_checks()
+    UITests.new().run(_ui_report)
     print("---")
     print("%d passed, %d failed" % [passes, failures])
     quit(1 if failures > 0 else 0)
@@ -52,6 +53,11 @@ func _new_game(seed_value: int) -> Dictionary:
     var sim := Simulation.new(state, registry)
     sim.populate()
     return {"registry": registry, "state": state, "sim": sim}
+
+
+func _ui_report(test_name: String, passed: bool, message: String) -> void:
+    current_test = test_name
+    _check(passed, message)
 
 
 func _check(condition: bool, message: String) -> void:

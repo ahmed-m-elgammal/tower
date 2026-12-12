@@ -1,7 +1,7 @@
 class_name BuildTray
 extends PanelContainer
 ## The thumb arc: today's ledger line, the four rooms, and the one button that
-## ends the day. Nothing in here is ever more than one tap from the bottom.
+## closes the day. Nothing in here is more than one tap from the bottom.
 
 signal room_chosen(room_id: String)
 signal end_day_pressed
@@ -18,20 +18,25 @@ var _raise: Button
 
 
 func _ready() -> void:
-    custom_minimum_size = Vector2(0, 400)
-    add_theme_stylebox_override("panel", UITheme.box(UITheme.PANEL, 28, Color(UITheme.INK, 0.12), 2))
+    custom_minimum_size = Vector2(0, 392)
+    layout_direction = UIDir.layout()
+    var style := UITheme.paper(30, UITheme.PAPER_EDGE, true, 22)
+    style.content_margin_top = 18
+    add_theme_stylebox_override("panel", style)
     var column := VBoxContainer.new()
-    column.add_theme_constant_override("separation", 14)
+    column.add_theme_constant_override("separation", 12)
+    column.layout_direction = UIDir.layout()
     add_child(column)
 
     var ledger_row := HBoxContainer.new()
-    ledger_row.add_theme_constant_override("separation", 26)
-    _rent_label = UITheme.label("", 20, UITheme.OK)
-    _upkeep_label = UITheme.label("", 20, UITheme.ALERT)
-    _net_label = UITheme.label("", 20, UITheme.INK, UITheme.bold())
-    _hint = UITheme.label("", 18, UITheme.INK_SOFT)
+    ledger_row.add_theme_constant_override("separation", 22)
+    ledger_row.layout_direction = UIDir.layout()
+    _rent_label = UITheme.label("", UITheme.T_MICRO, UITheme.OK, UITheme.bold_for_script())
+    _upkeep_label = UITheme.label("", UITheme.T_MICRO, UITheme.ALERT, UITheme.bold_for_script())
+    _net_label = UITheme.number_label("", UITheme.T_MICRO, UITheme.INK, false)
+    _hint = UITheme.label("", UITheme.T_MICRO, UITheme.BRICK, UITheme.bold_for_script())
     _hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    _hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+    _hint.horizontal_alignment = UIDir.align_end()
     _raise = Button.new()
     _raise.text = ""
     _raise.custom_minimum_size = Vector2(260, 58)
@@ -45,19 +50,13 @@ func _ready() -> void:
     column.add_child(ledger_row)
 
     var rooms := HBoxContainer.new()
-    rooms.add_theme_constant_override("separation", 14)
+    rooms.add_theme_constant_override("separation", 12)
+    rooms.layout_direction = UIDir.layout()
     _rooms_box = rooms
     column.add_child(rooms)
 
-    _end_day = Button.new()
-    _end_day.text = "CLOSE THE DAY"
-    _end_day.custom_minimum_size = Vector2(0, 104)
-    _end_day.add_theme_font_size_override("font_size", 30)
-    _end_day.add_theme_stylebox_override("normal", UITheme.box(UITheme.INK, 22))
-    _end_day.add_theme_stylebox_override("hover", UITheme.box(UITheme.TEAL, 22))
-    _end_day.add_theme_stylebox_override("pressed", UITheme.box(UITheme.TEAL.darkened(0.2), 22))
-    _end_day.add_theme_color_override("font_color", UITheme.CREAM)
-    _end_day.add_theme_color_override("font_hover_color", UITheme.CREAM)
+    _end_day = UITheme.ink_button(100)
+    _end_day.text = UIStrings.text(Game.registry, "ui.end_day").to_upper() if Game.registry != null else "CLOSE THE DAY"
     _end_day.pressed.connect(func() -> void: end_day_pressed.emit())
     column.add_child(_end_day)
 
@@ -87,12 +86,14 @@ func refresh(state: StateStore, registry: DataRegistry, selected_room: String) -
                 rent += int(round(float(floor.rent) / float(days)))
             if floor.is_built():
                 upkeep += int(registry.room(floor.room_id).get("upkeep", 0))
-    _rent_label.text = "RENT IN %s%d" % [currency, rent]
-    _upkeep_label.text = "UPKEEP %s%d" % [currency, upkeep]
+    _rent_label.text = UIStrings.text(registry, "ui.tray.rent_in", {"amount": UIDir.money(currency, rent)}).to_upper()
+    _upkeep_label.text = UIStrings.text(registry, "ui.tray.upkeep", {"amount": UIDir.money(currency, upkeep)}).to_upper()
     var net := rent - upkeep
-    _net_label.text = "TODAY %+d" % net
+    _net_label.text = UIStrings.text(registry, "ui.tray.today", {
+        "amount": UIDir.signed_money(currency, net),
+    }).to_upper()
     _net_label.add_theme_color_override("font_color", UITheme.OK if net >= 0 else UITheme.ALERT)
-    _hint.text = registry.fmt("ui.pick_floor") if selected_room != "" else ""
+    _hint.text = UIStrings.text(registry, "ui.tray.pick_floor") if selected_room != "" else ""
     for room_id in _buttons.keys():
         var button: RoomButton = _buttons[room_id]
         button.restyle(room_id == selected_room)

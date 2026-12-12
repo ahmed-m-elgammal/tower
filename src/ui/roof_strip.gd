@@ -1,20 +1,41 @@
 class_name RoofStrip
 extends Control
-## The roofline. Parapet, stair head, water tank, antenna: the top of a building
-## rather than the top of a list.
+## The roofline: parapet, stair head, water tank, aerial. One extra silhouette
+## per decade, so 1972 and 1991 do not have the same roof.
+
+var light: UILight = UILight.new()
+var calendar_year: int = 1972
+
 
 func _ready() -> void:
-    custom_minimum_size = Vector2(0, 88)
+    custom_minimum_size = Vector2(0, 92)
     mouse_filter = Control.MOUSE_FILTER_IGNORE
+    resized.connect(queue_redraw)
+
+
+func setup(p_light: UILight, year: int) -> void:
+    light = p_light
+    calendar_year = year
+    queue_redraw()
 
 
 func _draw() -> void:
-    var width := size.x
-    var base := size.y - 8.0
-    draw_rect(Rect2(0, base, width, 8), Color(UITheme.INK, 0.20), true)
-    draw_rect(Rect2(44, base - 46, 104, 46), Color(UITheme.INK, 0.13), true)
-    draw_rect(Rect2(width - 214, base - 66, 62, 66), Color(UITheme.INK, 0.16), true)
-    draw_rect(Rect2(width - 206, base - 80, 46, 14), Color(UITheme.INK, 0.16), true)
-    draw_line(Vector2(width - 84, base), Vector2(width - 84, base - 84), Color(UITheme.INK, 0.22), 4.0)
-    draw_line(Vector2(width - 96, base - 66), Vector2(width - 84, base - 78), Color(UITheme.INK, 0.22), 3.0)
-    draw_line(Vector2(width - 72, base - 66), Vector2(width - 84, base - 78), Color(UITheme.INK, 0.22), 3.0)
+    var w := size.x
+    var h := size.y
+    var base := h - 10.0
+    var ink := Color(light.silhouette, 0.55)
+    var dark := Color(light.silhouette, 0.78)
+    draw_rect(Rect2(0, base, w, 10), Color(light.wall_shade, 0.5), true)
+    draw_rect(Rect2(0, base - 22, w, 22), Color(light.wall, 0.92), true)
+    draw_rect(Rect2(0, base - 26, w, 6), Color(UITheme.CREAM, 0.30), true)
+    draw_rect(Rect2(w * 0.30, base - 62, w * 0.16, 34), ink, true)
+    draw_rect(Rect2(w * 0.34, base - 70, w * 0.08, 9), dark, true)
+    draw_rect(Rect2(w * 0.66, base - 56, w * 0.09, 28), ink, true)
+    draw_line(Vector2(w * 0.70, base - 56), Vector2(w * 0.70, base - 92), dark, 4.0)
+    draw_line(Vector2(w * 0.68, base - 78), Vector2(w * 0.72, base - 78), dark, 3.0)
+    if calendar_year >= 1991:
+        draw_circle(Vector2(w * 0.22, base - 40), 13.0, dark)
+        draw_line(Vector2(w * 0.22, base - 27), Vector2(w * 0.22, base - 12), dark, 4.0)
+    if calendar_year >= 2002:
+        for index in range(3):
+            draw_rect(Rect2(w * (0.46 + 0.05 * float(index)), base - 44, 26.0, 16.0), Color(UITheme.TEAL, 0.6), true)
