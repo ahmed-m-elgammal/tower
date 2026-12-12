@@ -63,8 +63,32 @@ static func glazing_rects(band_id: String) -> Array:
     return out
 
 
+## The painted gate of a band that has one, in design pixels, for the glow that
+## says the car is standing there.
+static func gate_rects(band_id: String) -> Array:
+    var scale := float((data().get("row", {}) as Dictionary).get("band_scale", 0.5))
+    var table: Dictionary = data().get("gates", {})
+    var out: Array = []
+    for row in (table.get(band_id, []) as Array):
+        var pixels: Dictionary = (row as Dictionary).get("pixels", {})
+        out.append(Rect2(float(pixels.get("x", 0)) * scale, float(pixels.get("y", 0)) * scale,
+            float(pixels.get("w", 0)) * scale, float(pixels.get("h", 0)) * scale))
+    return out
+
+
 ## The overlays that move. Named here with the rest of the art, so the UI never
 ## learns a path.
+## Every cell of a strip, in order, so a placement can play the frames rather
+## than sit on one of them.
+static func sway_frames(kind: String, cells: int) -> Array:
+    var out: Array = []
+    if cells <= 1:
+        return out
+    for index in range(cells):
+        out.append(sway_texture(kind, index, cells))
+    return out
+
+
 static func sway_texture(kind: String, cell: int = 0, cells: int = 1) -> Texture2D:
     var files: Dictionary = data().get("overlay_files", {})
     var base := _texture(str(files.get("sway_" + kind, "")))

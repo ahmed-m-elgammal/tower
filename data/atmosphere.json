@@ -210,7 +210,9 @@
         "baked_mean": "#594e2e"
       }
     ],
-    "_note": "Cloth placements are per band, in 2x band pixels with a 2x pivot, drawn at half that size. Cells differ per room on purpose: no two rooms may show the same frame."
+    "_note": "Cloth placements are per band, in 2x band pixels with a 2x pivot, drawn at half that size. Cells differ per room on purpose: no two rooms may show the same frame.",
+    "frame_seconds": 0.14,
+    "_frames_note": "The cloth is a five-cell strip: 0-1-2-3-4-3-2-1 ping-pong at 140 ms, each placement starting on its own cell so no two rooms share a frame."
   },
   "transitions": {
     "day": {

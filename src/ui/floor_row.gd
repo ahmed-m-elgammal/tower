@@ -59,7 +59,8 @@ class Sway:
         set_process(false)
 
     func add(texture: Texture2D, at: Vector2, drawn: Vector2, degrees: float, seconds: float,
-            phase: float, tint: Color = Color.WHITE, pivot: Vector2 = Vector2(-1, -1)) -> void:
+            phase: float, tint: Color = Color.WHITE, pivot: Vector2 = Vector2(-1, -1),
+            frames: Array = [], frame_seconds: float = 0.0, start_cell: int = 0) -> void:
         if texture == null:
             return
         var sprite := TextureRect.new()
@@ -79,6 +80,8 @@ class Sway:
         items.append({
             "node": sprite, "amp": deg_to_rad(degrees),
             "speed": TAU / maxf(0.1, seconds), "phase": phase,
+            "frames": frames, "frame_seconds": maxf(0.01, frame_seconds),
+            "frame_clock": float(start_cell) * maxf(0.01, frame_seconds),
         })
         set_process(true)
 
@@ -87,6 +90,15 @@ class Sway:
         for item in items:
             var sprite: Control = item["node"]
             sprite.rotation = sin(_clock * float(item["speed"]) + float(item["phase"])) * float(item["amp"])
+            var frames: Array = item["frames"]
+            if frames.size() > 1:
+                # Ping-pong, so the cloth returns the way it went.
+                item["frame_clock"] = float(item["frame_clock"]) + delta
+                var step := int(floor(float(item["frame_clock"]) / float(item["frame_seconds"])))
+                var span := frames.size() * 2 - 2
+                var at := step % span
+                var index := at if at < frames.size() else span - at
+                sprite.texture = frames[clampi(index, 0, frames.size() - 1)]
 
 
 var _overlay: Overlay
@@ -276,8 +288,10 @@ func _apply_sway(floor: Floor, light: UILight) -> void:
     if not Atmosphere.enabled("sway"):
         return
     var sway: Dictionary = Atmosphere.sway()
-    var every := maxi(1, int(sway.get("every", 3)))
-    if int(sway.get("max_rows", 3)) <= 0 or floor.number % every != 0:
+    # The cap is a budget handed down by the screen, because which rows may
+    # animate depends on which of them have a placement at all: a floor with a
+    # cloth on its band matters more than every third floor.
+    if not sway_allowed:
         return
     var rng := RandomNumberGenerator.new()
     rng.seed = floor.number * 733
@@ -304,9 +318,12 @@ func _apply_sway(floor: Floor, light: UILight) -> void:
         var pivot_at := Vector2(-1, -1)
         if pivot.has("x"):
             pivot_at = Vector2(float(pivot.get("x", 0)), float(pivot.get("y", 0))) * size_scale - at
-        _sway.add(ArtLibrary.sway_texture(str(spec.get("kind", "")), int(spec.get("cell", 0)), int(spec.get("cells", 1))),
+        var cells := int(spec.get("cells", 1))
+        _sway.add(ArtLibrary.sway_texture(str(spec.get("kind", "")), int(spec.get("cell", 0)), cells),
             at, drawn, float(spec.get("degrees", 1.0)),
-            float(spec.get("seconds", 4.0)), rng.randf_range(0.0, TAU), tint, pivot_at)
+            float(spec.get("seconds", 4.0)), rng.randf_range(0.0, TAU), tint, pivot_at,
+            ArtLibrary.sway_frames(str(spec.get("kind", "")), cells),
+            float(sway.get("frame_seconds", 0.0)), int(spec.get("cell", 0)))
 
 
 ## Painted art, when it is there: a band for the room, a city plate behind its
@@ -322,7 +339,12 @@ func _apply_art(floor: Floor, registry: DataRegistry, light: UILight) -> void:
     _interior.visible = band == null
 
     _overlay.seed_value = floor.number * 977
-    if Atmosphere.enabled("window_glow"):
+    if lift_here and band_id == "lift":
+        # The gate itself, not the windows: the car is at this floor.
+        _overlay.glow_rects = ArtLibrary.gate_rects("lift")
+        _overlay.glow_color = Color("#ffe7b4")
+        _overlay.glow_strength = 0.85
+    elif Atmosphere.enabled("window_glow"):
         var glow := Atmosphere.glow(light.phase)
         _overlay.glow_rects = ArtLibrary.glazing_rects(band_id)
         _overlay.glow_color = glow["color"]
@@ -366,8 +388,24 @@ func _last_year(registry: DataRegistry) -> int:
 var _year: int = 1972
 
 
+var lift_here: bool = false
+## Set by the tower screen: this row is inside the animation budget.
+var sway_allowed: bool = false
+
+
 func set_year(year: int) -> void:
     _year = year
+
+
+## The car is standing at this floor: its gate is lit, which is the only sign in
+## the building that the shaft is running while the player is looking at it.
+func set_lift_here(here: bool) -> void:
+    if lift_here == here:
+        return
+    lift_here = here
+    queue_redraw()
+    if _overlay != null:
+        _overlay.queue_redraw()
 
 
 func state_year(_registry: DataRegistry) -> int:

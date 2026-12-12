@@ -26,6 +26,7 @@ var _archive_holder: Control
 var _toast: Label
 var _weather: Weather
 var _lobby: LobbyStrip
+var _sway_budget: Dictionary = {}
 var _fade: ColorRect
 var _last_day: int = -1
 var _last_year: int = -1
@@ -308,7 +309,44 @@ func _lift_floor(state: StateStore) -> int:
     return 0
 
 
+## Which rows may animate. A row whose band has a placement is worth a slot
+## before a row that only carries the frond, and the budget is the cap in data:
+## each swaying sprite is a draw pass.
+func _compute_sway_budget(state: StateStore) -> void:
+    _sway_budget.clear()
+    if not Atmosphere.enabled("sway"):
+        return
+    var sway: Dictionary = Atmosphere.sway()
+    var budget := int(sway.get("max_rows", 3))
+    if budget <= 0:
+        return
+    var placed: Array = []
+    var rest: Array = []
+    for floor in state.building.floors:
+        if floor.number < 1:
+            continue
+        var band := ArtLibrary.band_id_for(floor.room_id if floor.is_built() else "empty", floor.number)
+        var has_placement := false
+        for slot in (sway.get("slots", []) as Array):
+            if str((slot as Dictionary).get("band", "")) == band:
+                has_placement = true
+                break
+        if has_placement:
+            placed.append(floor.number)
+        else:
+            rest.append(floor.number)
+    for number in placed:
+        if _sway_budget.size() >= budget:
+            return
+        _sway_budget[number] = true
+    for number in rest:
+        if _sway_budget.size() >= budget:
+            return
+        _sway_budget[number] = true
+
+
 func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
+    _compute_sway_budget(state)
     var floors: Array = state.building.floors.duplicate()
     floors.reverse()
     if rows.size() != floors.size():
@@ -340,6 +378,8 @@ func _sync_rows(state: StateStore, registry: DataRegistry) -> void:
         if row == null:
             continue
         row.set_year(state.calendar_year())
+        row.set_lift_here(floor.number == state.building.lift_floor)
+        row.sway_allowed = _sway_budget.has(floor.number)
         row.refresh(
             floor,
             state.tenant(floor.tenant_id),
