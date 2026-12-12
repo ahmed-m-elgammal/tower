@@ -41,7 +41,10 @@ func _ready() -> void:
     if bench_wanted:
         Game.new_game(0)
     _open_tower()
-    _capture(args)
+    # The capture harness ends the process, so it must never run on the web: a
+    # bench would take one screenshot and quit before a single frame was timed.
+    if args.has("--shot"):
+        _capture(args)
 
 
 func _on_title_entered(start_new: bool) -> void:
