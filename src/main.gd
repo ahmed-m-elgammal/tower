@@ -79,6 +79,20 @@ func _show_boot_error(message: String) -> void:
 func _capture(args: PackedStringArray) -> void:
     await get_tree().process_frame
     await get_tree().process_frame
+    for index in range(args.size()):
+        if args[index] == "--day" and index + 1 < args.size():
+            Game.state.clock.day = int(args[index + 1])
+            screen.refresh_now()
+    for index in range(args.size()):
+        if args[index] == "--rooms" and index + 1 < args.size():
+            var wanted: PackedStringArray = args[index + 1].split(",")
+            for slot in range(wanted.size()):
+                var forced := Game.state.floor(slot + 1)
+                if forced == null:
+                    continue
+                forced.room_id = wanted[slot]
+                forced.rent = Rent.for_room(Game.registry, Game.state, forced.room_id, forced.number, forced.condition)
+            screen.refresh_now()
     if args.has("--card"):
         screen.debug_open_card()
     if args.has("--event"):

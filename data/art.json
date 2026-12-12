@@ -28,26 +28,24 @@
       "lift-b"
     ],
     "empty": [
-      "empty",
-      "empty-b",
-      "empty-c"
+      "empty"
     ]
   },
   "band_files": {
+    "empty": "assets/art/floor-band-empty.png",
+    "lift-b": "assets/art/floor-band-lift-b.png",
+    "lift": "assets/art/floor-band-lift.png",
+    "shop-b": "assets/art/floor-band-shop-b.png",
+    "shop-c": "assets/art/floor-band-shop-c.png",
+    "shop": "assets/art/floor-band-shop.png",
     "studio-a": "assets/art/floor-band-studio-a.png",
     "studio-b": "assets/art/floor-band-studio-b.png",
     "studio-c": "assets/art/floor-band-studio-c.png",
-    "shop": "assets/art/floor-band-shop.png",
-    "workshop": "assets/art/floor-band-workshop.png",
-    "lift": "assets/art/floor-band-lift.png",
-    "empty": "assets/art/floor-band-empty.png",
     "studio-d": "assets/art/floor-band-studio-d.png",
     "studio-e": "assets/art/floor-band-studio-e.png",
-    "shop-c": "assets/art/floor-band-shop-c.png",
+    "workshop-b": "assets/art/floor-band-workshop-b.png",
     "workshop-c": "assets/art/floor-band-workshop-c.png",
-    "lift-b": "assets/art/floor-band-lift-b.png",
-    "empty-b": "assets/art/floor-band-empty-b.png",
-    "empty-c": "assets/art/floor-band-empty-c.png"
+    "workshop": "assets/art/floor-band-workshop.png"
   },
   "glazing": {
     "studio-a": [
@@ -572,7 +570,7 @@
     ]
   },
   "_pending": {
-    "empty-b": "reserved id, file not delivered yet; that floor draws the coded interior until it lands",
+    "empty-b": "reserved, file not delivered; empty cycle draws empty-a on every vacant floor until it lands",
     "empty-c": "same"
   }
 }
