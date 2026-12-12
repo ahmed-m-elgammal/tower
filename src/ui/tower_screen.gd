@@ -78,6 +78,7 @@ func _build() -> void:
     tray.build_rooms(Game.registry)
     tray.room_chosen.connect(_on_room_chosen)
     tray.end_day_pressed.connect(_on_end_day)
+    tray.raise_floor_pressed.connect(_on_raise_floor)
 
     _overlay = Control.new()
     _overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -263,6 +264,11 @@ func _on_end_day() -> void:
     _refresh()
     if not Game.state.active_events.is_empty() and not Game.state.game_over:
         _open_event()
+
+
+func _on_raise_floor() -> void:
+    Bus.emit_intent(&"add_floor", {})
+    _refresh()
 
 
 func _show_toast(text: String) -> void:
